@@ -144,9 +144,11 @@ Live runs in Claude Code on Haiku: a forced push was held before it ran; the out
 
 ## Not measured and not tested
 
+- Whether the model itself reasons better. taskoutfit does not change the model; the comparisons above concern finished tasks. The rules for answers added in version 0.13.0 have no comparison with and without them.
+- The effect of those rules on use: the general rules at the start of a chat grew from 2,329 to 4,429 characters, about 500 tokens at four characters per token, once per chat.
+- The instructions for chats on websites: how far they improve the answers of any service. The texts were not pasted into the settings of the services; menu names and limits come from their help pages and, for Grok, from guides by third parties. Published limits were found for ChatGPT only.
 - The guard, the choice of the model, shorter output and continuation in other programs with a real model. Only the guard was tried in a program itself, Copilot CLI; the rest is simulated in `tests/plugins.py`.
 - Moving from another plugin on a real installation: the order of commands, the return and the refusals were tested with a stand-in for `claude`. The tables in [SWITCHING.md](SWITCHING.md) compare descriptions and files, not results.
-
 - The message that asks an AI to install taskoutfit in programs other than Claude Code. In Claude Code it was run on Sonnet in a separate profile: the plugin was installed, set up and reported. A chat without tools was run on Haiku: it said that nothing could be installed and went on by the rules. In both the program was allowed to run the commands beforehand or had none; ChatGPT and Gemini on their websites were not tried.
 - This English version on more than eight kinds of live tasks.
 - The first setup as a live conversation: its commands were tested, the talk was not. The installer in a terminal was gone through by a script that answered its questions.

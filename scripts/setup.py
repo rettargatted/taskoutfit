@@ -14,7 +14,7 @@ setup.py remember "<rule>" [--topic design]   keep a correction, for all connect
 setup.py backup                    copy the Claude settings now
 setup.py export <folder>           copy the skills for other agents, usually to ~/.agents/skills
 setup.py rules                     print the working rules, to paste into the rules file of another agent
-setup.py chat <folder>             for chats on websites: short rules to paste and skills to upload
+setup.py chat <folder>             for chats on websites: instructions to paste and skills to upload
 setup.py team <folder>             ready settings files for a company, with the version pinned
 setup.py reset                     forget the answers, back to defaults
 setup.py remove [--yes]            show, and with --yes delete, everything taskoutfit keeps about you"""
@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import connect, home, improve, intake
+import chats, connect, home, improve, intake
 
 TWINS = {  # skills that do the same: the person's own one stays, ours is switched off
     "plan": r"^(superpowers:)?(brainstorming|writing-plans)$|^speckit",
@@ -143,12 +143,15 @@ def chat(folder):
     root = Path(folder).expanduser() / "taskoutfit-for-chats"
     if root.exists():
         sys.exit(f"{root} already exists, nothing was changed")
-    home.write(root / "rules-to-paste.txt", home.rule("Short") + "\n")
+    own = [line for line in home.text(home.CORRECTIONS).splitlines() if line.startswith("- ")] if home.has("memory") else []
+    for key in chats.SERVICES:
+        home.write(root / f"{key}.txt", chats.text(key, own) + "\n")
     for name, files in connect.portable().items():
         with zipfile.ZipFile(root / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
             for path, body in files.items():
                 z.writestr(f"{name}/{path}", body)
-    print(f"{root}\nrules-to-paste.txt: paste into the custom instructions of the chat.\n"
+    print(f"{root}\n*.txt: the instructions for each service, paste them where its page says: https://github.com/rettargatted/taskoutfit/tree/main/docs/chats\n"
+          + (f"The {len(own)} saved general corrections are in the texts as far as they fit: read them before pasting, the service will see them.\n" if own else "") +
           "*.zip: skills, upload them where the service lets you add your own (claude.ai: Settings → Capabilities → Skills; Gemini: Customize → Skills).")
 
 

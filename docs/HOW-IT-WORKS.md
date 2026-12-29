@@ -4,7 +4,7 @@ taskoutfit consists of Python scripts attached to six Claude Code hook events, f
 
 ## The start of a chat
 
-**`SessionStart`** gives Claude the standing rules from `prompts/rules.md`, your answers from the setup and your saved corrections: 3,000 to 5,000 characters as a rule, 9,500 at most. Corrections on one topic, such as design, are only named, and read when a task is about it. On the very first message it also asks Claude to run the setup, once.
+**`SessionStart`** gives Claude the standing rules from `prompts/rules.md`, your answers from the setup and your saved corrections: 5,000 to 7,000 characters as a rule, 9,500 at most. Corrections on one topic, such as design, are only named, and read when a task is about it. On the very first message it also asks Claude to run the setup, once.
 
 The setup (`skills/setup`, `scripts/setup.py`) reads the language, your rules, hooks, skills, plugins and the names of connectors, never their keys. Where an existing tool performs the function of a component, that component is switched off. Everything it writes goes into its own folder, `taskoutfit` inside your Claude settings folder.
 
@@ -30,7 +30,7 @@ flowchart TD
 
 1. **`UserPromptSubmit`** runs before Claude sees your message. Commands (`/…`), very short replies ("ok", "continue") and Claude Code's own notifications are let through at once, with no model call. For the rest, everything below is decided without your part; there is no mode to switch:
    - *How much checking?* A model gives two labels: how much work it is and what a mistake would cost. If you said how to run the work (quicker, or more carefully), it adds a third, which lowers or raises the level. The code, not the model, turns the labels into a level. If you say that a result just handed over is wrong, this counts as a costly mistake, so the correction gets rules and a check even when the first attempt was an ordinary task.
-   - *Anything at all?* Questions and ordinary tasks (levels 0 and 1) go to your chat without additions; the start of the chat brings one short instruction to work in few steps.  The general rules of work arrive together with the first task of level 2 or higher, not at the start of the chat.
+   - *Anything at all?* Questions and ordinary tasks (levels 0 and 1) go to your chat without additions; the start of the chat brings one short instruction to work in few steps.  The rules on how to answer (language, order, sources, doubt, honest judgement) arrive at the start of every chat; the rules of work arrive with the first task of level 2 or higher.
    - *Which model answers?* The script writes down what the request needs, and `hooks/model.js` picks the model: [table](#which-model-answers).
    - *Is a brief worth it?* A quick filter drops the obvious cases, a precise one labels the kind of request, its size and how much you have already described. A brief is written only for something new, of at least medium size, that you left mostly open. If the thing cannot be made without facts only you know, you get up to three questions instead.
    - *Which field is it?* `scripts/fields.py` selects up to two sets of professional rules from the 13 standards and 142 profession cards in `fields/` by the wording of the message. If the wording identifies no profession, the model that sets the level also receives the list of names and may choose one card, within the same call. The agents check the result against the "Checks" table of each set.
@@ -143,7 +143,7 @@ Ordinary messages that the plugin handles itself, without a model.
 | `taskoutfit off memory` / `on memory` | one part, by its plain name: checks, briefs, professional rules, working rules, corrections, my skills, tool offers, planner, prompt writer, strict check, model choice, guard, short output, continuation, backups |
 | `taskoutfit status` | check the setup, see how many tasks ran |
 
-In a terminal, from the plugin's folder: `python3 scripts/setup.py` shows its own commands, among them `export <folder>` (skills for other agents), `rules` (the working rules as text for another agent's rules file), `connect` and `disconnect` (other AI programs), `chat <folder>` (rules and skills for a chat on a website), `team <folder>`, `backup` and `remove`.
+In a terminal, from the plugin's folder: `python3 scripts/setup.py` shows its own commands, among them `export <folder>` (skills for other agents), `rules` (the working rules as text for another agent's rules file), `connect` and `disconnect` (other AI programs), `chat <folder>` (instructions and skills for chats on websites), `team <folder>`, `backup` and `remove`.
 
 ## In other AI programs
 
@@ -159,7 +159,7 @@ The native plugins are described in [Plugins for other programs](PLUGINS.md). Th
 
 The block holds the working rules, what to do with a short request, and your saved corrections. All files are checked before the first is changed, the original is copied, and a file you edited inside our block is not overwritten. There is no program that enforces the checks there, as there is in Claude Code: the AI follows them as rules.
 
-For a chat on a website, `setup.py chat <folder>` makes short rules to paste and skills to upload.
+For a chat on a website there is a ready text per service in [docs/chats](chats/README.md), made by `scripts/chats.py` from the same rules; nothing has to be installed. `setup.py chat <folder>` writes those texts and the skills to upload into a folder and adds your saved general corrections, so that the chats follow them too; ask for "the text for my ChatGPT". Read it before pasting: the service will see it.
 
 ## For a team
 
@@ -177,6 +177,7 @@ See [For a team or a company](TEAMS.md).
 | `scripts/intake.py` | model calls, brief, facts about the project |
 | `scripts/home.py`, `setup.py` | parts, answers, corrections, list of skills, copies; setup, export, removal |
 | `install.py` | setup in a terminal, for people without Claude Code or with several programs |
+| `scripts/chats.py` | the instructions for chats on websites, one text per service |
 | `scripts/connect.py` | other AI programs: rules files, common skills, taking them out |
 | `scripts/team.py` | settings files for a team |
 | `scripts/tools.py`, `tools/catalogue.json` | the checked list of skills and connectors |

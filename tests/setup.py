@@ -121,7 +121,7 @@ for d in out.iterdir():
         for link in re.findall(r"\]\((?!https?:|#)([^)#]+)", f.read_text(encoding="utf-8")): assert (f.parent / link).is_file(), (f, link)
 assert len(list((out / "professional-rules/references").glob("*.md"))) == 15 and len(list((out / "professional-rules/references/methods").glob("*.md"))) == 142
 assert "smallest complete change" in run("rules") and "TASKOUTFIT" not in run("rules")
-run("chat", str(T)); assert "already exists" in run("chat", str(T), code=1) and len((T / "taskoutfit-for-chats/rules-to-paste.txt").read_text()) < 1500
+run("chat", str(T)); assert "already exists" in run("chat", str(T), code=1) and len((T / "taskoutfit-for-chats/chatgpt-free.txt").read_text()) <= 1500 and "## My own rules" in (T / "taskoutfit-for-chats/claude.txt").read_text() and (T / "taskoutfit-for-chats/first-message.txt").read_text().rstrip().endswith("wait for my request.")
 
 # the skills inside the plugin
 for f in (ROOT / "skills").glob("*/SKILL.md"):

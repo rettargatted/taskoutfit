@@ -3,7 +3,7 @@
 
 <h1 align="center">taskoutfit</h1>
 
-<p align="center"><b>AI सहायकों के लिए गुणवत्ता की परत। यह काम को स्पष्ट करती है, संबंधित पेशे के नियम लागू करती है और काम पूरा बताने से पहले परिणाम की जाँच करती है।</b></p>
+<p align="center"><b>AI प्रोग्रामों के लिए एक संपूर्ण कार्य प्रणाली, एक ही इंस्टॉलेशन में: निर्देश, पेशेवर नियम, कौशल, स्वतंत्र जाँच, स्मृति, सुरक्षा और मॉडल का चयन।</b></p>
 
 <p align="center" id="languages">
 <a href="../../README.md">English</a> · <a href="../../docs/i18n/uk.md">Українська</a> · <a href="../../README.ru.md">Русский</a> · <a href="../../docs/i18n/zh.md">简体中文</a> · <a href="../../docs/i18n/es.md">Español</a> · <a href="../../docs/i18n/pt.md">Português (Brasil)</a> · <a href="../../docs/i18n/fr.md">Français</a> · <a href="../../docs/i18n/de.md">Deutsch</a> · <a href="../../docs/i18n/ja.md">日本語</a> · <a href="../../docs/i18n/ko.md">한국어</a> · <b>हिन्दी</b> · <a href="../../docs/i18n/it.md">Italiano</a>
@@ -25,6 +25,43 @@ https://raw.githubusercontent.com/rettargatted/taskoutfit/main/INSTALL.md पढ
 ```
 
 वेबसाइट पर चलने वाली चैट प्रोग्राम इंस्टॉल नहीं कर सकती। वहाँ यही पाठ वर्तमान चैट पर नियम लागू करता है।
+
+## एक इंस्टॉलेशन, पूरी प्रणाली
+
+सभी भाग मिलकर काम करते हैं: अनुरोध का स्तर तय करता है कि कौन से भाग शामिल होंगे, इसलिए सरल प्रश्न पर बाकी भागों का खर्च नहीं आता।
+
+| भाग | कंप्यूटर के प्रोग्राम | वेबसाइट की चैट |
+|---|---|---|
+| निर्देश: लक्ष्य समझना, स्पष्ट उत्तर देना, कुछ न गढ़ना, सौंपने से पहले जाँचना | हाँ | हाँ, पाठ पेस्ट करके |
+| पाँच स्तर: अनुरोध पर कितना ध्यान दिया जाए | हाँ | – |
+| 142 पेशों और कार्यों के लिए नियम और 426 विधियाँ | हाँ | जहाँ स्वीकार हों वहाँ अपलोड के लिए कौशल |
+| कौशल: योजना, प्रॉम्प्ट, विस्तृत समीक्षा, आपकी सेटिंग में सुधार | हाँ | जहाँ स्वीकार हों वहाँ अपलोड के लिए कौशल |
+| महत्वपूर्ण कार्य की स्वतंत्र जाँच | हाँ | – |
+| स्मृति: आपके सुधार और वह स्थान जहाँ चैट रुकी थी | हाँ | – |
+| सुरक्षा: विनाशकारी कमांड आपकी स्वीकृति की प्रतीक्षा करते हैं, सेटिंग की प्रतियाँ | हाँ | – |
+| उपयुक्त मॉडल का चयन | Claude Code, Gemini CLI और OpenCode में | – |
+
+सभी भाग Claude Code में काम करते हैं; बाकी हर प्रोग्राम क्या समर्थन करता है: [PLUGINS](../PLUGINS.md)। प्रणाली मॉडल को स्वयं नहीं बदलती; क्या मापा गया और क्या नहीं: [MEASUREMENTS](../MEASUREMENTS.md)।
+
+## वेबसाइट और ऐप की चैट
+
+न टर्मिनल चाहिए, न इंस्टॉलेशन: अपनी सेवा खोलें, तैयार पाठ कॉपी करें और उसे सेटिंग में पेस्ट करें।
+
+| सेवा | पाठ | कहाँ पेस्ट करें | सीमा, अक्षर |
+|---|---|---|---|
+| ChatGPT, Free और Go | [खोलें और कॉपी करें](../chats/chatgpt-free.md) | Settings → Personalization → Custom instructions | 1,500 |
+| ChatGPT, सशुल्क प्लान | [खोलें और कॉपी करें](../chats/chatgpt.md) | Settings → Personalization → Custom instructions | 5,000 |
+| Claude | [खोलें और कॉपी करें](../chats/claude.md) | Settings → Your Claude → Instructions | प्रकाशित नहीं |
+| Gemini | [खोलें और कॉपी करें](../chats/gemini.md) | Settings → Personal Intelligence → Instructions for Gemini | प्रकाशित नहीं |
+| Microsoft Copilot | [खोलें और कॉपी करें](../chats/copilot.md) | Chat settings → Personalization → Custom instructions | प्रकाशित नहीं |
+| Grok | [खोलें और कॉपी करें](../chats/grok.md) | Settings → Customize → Custom instructions | 4,000, अनौपचारिक |
+| DeepSeek | [खोलें और कॉपी करें](../chats/deepseek.md) | नई चैट का पहला संदेश | कोई फ़ील्ड नहीं मिला |
+| Perplexity | [खोलें और कॉपी करें](../chats/perplexity.md) | All settings → Personalization → Custom instructions | प्रकाशित नहीं |
+| Qwen Chat | [खोलें और कॉपी करें](../chats/qwen.md) | Settings → Personalization | प्रकाशित नहीं |
+| Mistral Vibe (Le Chat) | [खोलें और कॉपी करें](../chats/mistral.md) | Context → Instructions | प्रकाशित नहीं |
+| कोई भी अन्य चैट | [खोलें और कॉपी करें](../chats/first-message.md) | नई चैट का पहला संदेश | |
+
+पाठ अंग्रेज़ी में है, चैट आपकी भाषा में उत्तर देती है। वेबसाइट की चैट को केवल नियम मिलते हैं; स्तर और स्वतंत्र जाँच कंप्यूटर के प्रोग्रामों में काम करते हैं। यही पाठ फ़ाइलों के रूप में, और उन सेवाओं के लिए कौशल जो उन्हें स्वीकार करती हैं: [docs/chats](../chats/README.md), [releases](https://github.com/rettargatted/taskoutfit/releases/latest)
 
 ## मैन्युअल इंस्टॉलेशन
 
@@ -155,18 +192,6 @@ agy plugin install ~/taskoutfit-antigravity
 ```bash
 git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
 python3 ~/taskoutfit/install.py
-```
-
-</details>
-
-<details>
-<summary><b>वेबसाइट पर चैट: ChatGPT, Gemini, Claude</b></summary>
-
-ये कमांड `taskoutfit-for-chats` फ़ोल्डर बनाते हैं, जिसमें चैट की सेटिंग के लिए संक्षिप्त नियम और उन सेवाओं में अपलोड करने के लिए कौशल होते हैं जो इसकी अनुमति देती हैं।
-
-```bash
-git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
-python3 ~/taskoutfit/scripts/setup.py chat ~
 ```
 
 </details>

@@ -3,7 +3,7 @@
 
 <h1 align="center">taskoutfit</h1>
 
-<p align="center"><b>Рівень якості для ШІ-асистентів. Визначає завдання, застосовує правила відповідної професії та перевіряє результат, перш ніж повідомити про його готовність.</b></p>
+<p align="center"><b>Повна робоча система для ШІ-програм, яка ставиться одним встановленням: інструкції, правила професій, навички, незалежні перевірки, пам’ять, захист і вибір моделі.</b></p>
 
 <p align="center" id="languages">
 <a href="../../README.md">English</a> · <b>Українська</b> · <a href="../../README.ru.md">Русский</a> · <a href="../../docs/i18n/zh.md">简体中文</a> · <a href="../../docs/i18n/es.md">Español</a> · <a href="../../docs/i18n/pt.md">Português (Brasil)</a> · <a href="../../docs/i18n/fr.md">Français</a> · <a href="../../docs/i18n/de.md">Deutsch</a> · <a href="../../docs/i18n/ja.md">日本語</a> · <a href="../../docs/i18n/ko.md">한국어</a> · <a href="../../docs/i18n/hi.md">हिन्दी</a> · <a href="../../docs/i18n/it.md">Italiano</a>
@@ -25,6 +25,43 @@
 ```
 
 Чат на сайті не може встановлювати програми. У ньому цей самий текст застосовує правила до поточного чату.
+
+## Одне встановлення — вся система
+
+Частини працюють разом: рівень запиту визначає, які з них беруть участь, тому просте запитання не оплачує решту.
+
+| Частина | Програми на комп’ютері | Чати на сайтах |
+|---|---|---|
+| Інструкції: зрозуміти мету, відповісти ясно, не вигадувати, перевірити перед здачею | так | так, вставленням тексту |
+| П’ять рівнів: скільки уваги отримує запит | так | – |
+| Правила й 426 методів для 142 професій і завдань | так | навички для завантаження, де їх приймають |
+| Навички: планування, промпти, розширена перевірка, покращення Ваших налаштувань | так | навички для завантаження, де їх приймають |
+| Незалежна перевірка важливої роботи | так | – |
+| Пам’ять: Ваші поправки й місце, де зупинився чат | так | – |
+| Захист: руйнівні команди чекають на Вашу згоду, копії налаштувань | так | – |
+| Вибір відповідної моделі | у Claude Code, Gemini CLI та OpenCode | – |
+
+Усі частини працюють у Claude Code; що підтримує кожна з решти програм: [PLUGINS](../PLUGINS.md). Саму модель система не змінює; що виміряно, а що ні: [MEASUREMENTS](../MEASUREMENTS.md).
+
+## Чати на сайтах і в застосунках
+
+Термінал і встановлення не потрібні: відкрийте свій сервіс, скопіюйте готовий текст і вставте його в налаштування.
+
+| Сервіс | Текст | Куди вставити | Ліміт, знаків |
+|---|---|---|---|
+| ChatGPT, Free і Go | [Відкрити й скопіювати](../chats/chatgpt-free.md) | Settings → Personalization → Custom instructions | 1,500 |
+| ChatGPT, платні тарифи | [Відкрити й скопіювати](../chats/chatgpt.md) | Settings → Personalization → Custom instructions | 5,000 |
+| Claude | [Відкрити й скопіювати](../chats/claude.md) | Settings → Your Claude → Instructions | не опубліковано |
+| Gemini | [Відкрити й скопіювати](../chats/gemini.md) | Settings → Personal Intelligence → Instructions for Gemini | не опубліковано |
+| Microsoft Copilot | [Відкрити й скопіювати](../chats/copilot.md) | Chat settings → Personalization → Custom instructions | не опубліковано |
+| Grok | [Відкрити й скопіювати](../chats/grok.md) | Settings → Customize → Custom instructions | 4 000, неофіційно |
+| DeepSeek | [Відкрити й скопіювати](../chats/deepseek.md) | перше повідомлення нового чату | поле не знайдено |
+| Perplexity | [Відкрити й скопіювати](../chats/perplexity.md) | All settings → Personalization → Custom instructions | не опубліковано |
+| Qwen Chat | [Відкрити й скопіювати](../chats/qwen.md) | Settings → Personalization | не опубліковано |
+| Mistral Vibe (Le Chat) | [Відкрити й скопіювати](../chats/mistral.md) | Context → Instructions | не опубліковано |
+| Будь-який інший чат | [Відкрити й скопіювати](../chats/first-message.md) | перше повідомлення нового чату | |
+
+Текст англійською, чат відповідає Вашою мовою. Чат на сайті отримує лише правила; рівні й незалежні перевірки працюють у програмах на комп’ютері. Ті самі тексти файлами та навички для завантаження там, де сервіс їх приймає: [docs/chats](../chats/README.md), [releases](https://github.com/rettargatted/taskoutfit/releases/latest)
 
 ## Встановлення вручну
 
@@ -155,18 +192,6 @@ agy plugin install ~/taskoutfit-antigravity
 ```bash
 git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
 python3 ~/taskoutfit/install.py
-```
-
-</details>
-
-<details>
-<summary><b>Чати на сайтах: ChatGPT, Gemini, Claude</b></summary>
-
-Команди створюють папку `taskoutfit-for-chats` зі стислими правилами для налаштувань чату й навичками для завантаження, якщо сервіс їх підтримує.
-
-```bash
-git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
-python3 ~/taskoutfit/scripts/setup.py chat ~
 ```
 
 </details>

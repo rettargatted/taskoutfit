@@ -3,7 +3,7 @@
 
 <h1 align="center">taskoutfit</h1>
 
-<p align="center"><b>面向 AI 助手的质量层：先明确任务，再应用相应职业的规则，并在报告完成之前核查结果。</b></p>
+<p align="center"><b>面向 AI 程序的完整工作系统，一次安装即可使用：指令、职业规则、技能、独立检查、记忆、保护和模型选择。</b></p>
 
 <p align="center" id="languages">
 <a href="../../README.md">English</a> · <a href="../../docs/i18n/uk.md">Українська</a> · <a href="../../README.ru.md">Русский</a> · <b>简体中文</b> · <a href="../../docs/i18n/es.md">Español</a> · <a href="../../docs/i18n/pt.md">Português (Brasil)</a> · <a href="../../docs/i18n/fr.md">Français</a> · <a href="../../docs/i18n/de.md">Deutsch</a> · <a href="../../docs/i18n/ja.md">日本語</a> · <a href="../../docs/i18n/ko.md">한국어</a> · <a href="../../docs/i18n/hi.md">हिन्दी</a> · <a href="../../docs/i18n/it.md">Italiano</a>
@@ -25,6 +25,43 @@
 ```
 
 网站上的聊天无法安装程序。在那里，同一段文字会将规则应用于当前对话。
+
+## 一次安装，完整系统
+
+各部分协同工作：请求的级别决定哪些部分参与，因此简单问题不会为其他部分付出用量。
+
+| 部分 | 电脑上的程序 | 网站上的聊天 |
+|---|---|---|
+| 指令：理解目标、清楚回答、不编造、交付前检查 | 是 | 是，粘贴文字即可 |
+| 五个级别：请求获得多少检查 | 是 | – |
+| 适用于 142 种职业和任务的规则及 426 种方法 | 是 | 可在支持的服务中上传技能 |
+| 技能：规划、提示词、深入审查、改进您的设置 | 是 | 可在支持的服务中上传技能 |
+| 对重要工作的独立检查 | 是 | – |
+| 记忆：您的更正以及对话停止的位置 | 是 | – |
+| 保护：破坏性命令等待您的同意，并备份设置 | 是 | – |
+| 选择合适的模型 | 在 Claude Code、Gemini CLI 和 OpenCode 中 | – |
+
+所有部分均可在 Claude Code 中使用；其他各程序支持的内容：[PLUGINS](../PLUGINS.md)。系统不会改变模型本身；哪些已测量、哪些未测量：[MEASUREMENTS](../MEASUREMENTS.md)。
+
+## 网站和应用中的聊天
+
+无需终端，无需安装：打开您使用的服务，复制现成的文字，粘贴到设置中。
+
+| 服务 | 文字 | 粘贴位置 | 字符上限 |
+|---|---|---|---|
+| ChatGPT, Free 和 Go | [打开并复制](../chats/chatgpt-free.md) | Settings → Personalization → Custom instructions | 1,500 |
+| ChatGPT, 付费套餐 | [打开并复制](../chats/chatgpt.md) | Settings → Personalization → Custom instructions | 5,000 |
+| Claude | [打开并复制](../chats/claude.md) | Settings → Your Claude → Instructions | 未公布 |
+| Gemini | [打开并复制](../chats/gemini.md) | Settings → Personal Intelligence → Instructions for Gemini | 未公布 |
+| Microsoft Copilot | [打开并复制](../chats/copilot.md) | Chat settings → Personalization → Custom instructions | 未公布 |
+| Grok | [打开并复制](../chats/grok.md) | Settings → Customize → Custom instructions | 4,000（非官方） |
+| DeepSeek | [打开并复制](../chats/deepseek.md) | 新对话的第一条消息 | 未找到相应栏位 |
+| Perplexity | [打开并复制](../chats/perplexity.md) | All settings → Personalization → Custom instructions | 未公布 |
+| Qwen Chat | [打开并复制](../chats/qwen.md) | Settings → Personalization | 未公布 |
+| Mistral Vibe (Le Chat) | [打开并复制](../chats/mistral.md) | Context → Instructions | 未公布 |
+| 其他任何聊天 | [打开并复制](../chats/first-message.md) | 新对话的第一条消息 | |
+
+文字为英文，聊天会用您的语言回答。网站上的聊天只获得规则；级别和独立检查在电脑上的程序中运行。相同文字的文件，以及可在支持的服务中上传的技能： [docs/chats](../chats/README.md), [releases](https://github.com/rettargatted/taskoutfit/releases/latest)
 
 ## 手动安装
 
@@ -155,18 +192,6 @@ agy plugin install ~/taskoutfit-antigravity
 ```bash
 git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
 python3 ~/taskoutfit/install.py
-```
-
-</details>
-
-<details>
-<summary><b>网站上的聊天：ChatGPT、Gemini、Claude</b></summary>
-
-这些命令会创建文件夹 `taskoutfit-for-chats` ，其中包含用于聊天设置的简明规则，以及可在支持的服务中上传的技能。
-
-```bash
-git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
-python3 ~/taskoutfit/scripts/setup.py chat ~
 ```
 
 </details>

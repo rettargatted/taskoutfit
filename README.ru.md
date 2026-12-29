@@ -2,7 +2,7 @@
 
 <h1 align="center">taskoutfit</h1>
 
-<p align="center"><b>Система контроля качества для ИИ-помощников. Определяет задачу, применяет правила соответствующей профессии и проверяет результат до того, как он будет назван готовым.</b></p>
+<p align="center"><b>Полная рабочая система для ИИ-программ, которая ставится одной установкой: инструкции, правила профессий, навыки, независимые проверки, память, защита и выбор модели.</b></p>
 
 <p align="center" id="languages">
 <a href="README.md">English</a> · <a href="docs/i18n/uk.md">Українська</a> · <b>Русский</b> · <a href="docs/i18n/zh.md">简体中文</a> · <a href="docs/i18n/es.md">Español</a> · <a href="docs/i18n/pt.md">Português (Brasil)</a> · <a href="docs/i18n/fr.md">Français</a> · <a href="docs/i18n/de.md">Deutsch</a> · <a href="docs/i18n/ja.md">日本語</a> · <a href="docs/i18n/ko.md">한국어</a> · <a href="docs/i18n/hi.md">हिन्दी</a> · <a href="docs/i18n/it.md">Italiano</a>
@@ -31,8 +31,45 @@
 </p>
 
 <p align="center">
-<a href="#установка">Установка</a> · <a href="#принцип-работы">Принцип работы</a> · <a href="#профессии-и-задачи">Профессии</a> · <a href="#существующие-настройки">Существующие настройки</a> · <a href="#совместимость">Совместимость</a> · <a href="#для-организаций">Для организаций</a>
+<a href="#установка">Установка</a> · <a href="#чаты-на-сайтах-и-в-приложениях">ChatGPT, Gemini и другие чаты</a> · <a href="#принцип-работы">Принцип работы</a> · <a href="#профессии-и-задачи">Профессии</a> · <a href="#существующие-настройки">Существующие настройки</a> · <a href="#совместимость">Совместимость</a> · <a href="#для-организаций">Для организаций</a>
 </p>
+
+## Одна установка — вся система
+
+Части работают вместе: уровень запроса определяет, какие из них участвуют, поэтому простой вопрос не оплачивает остальные.
+
+| Часть | Программы на компьютере | Чаты на сайтах |
+|---|---|---|
+| Инструкции: понять цель, ответить ясно, не выдумывать, проверить перед сдачей | да | да, вставкой текста |
+| Пять уровней: сколько внимания получает запрос | да | – |
+| Правила и 426 методов для 142 профессий и задач | да | навыки для загрузки, где их принимают |
+| Навыки: планирование, промпты, расширенная проверка, улучшение Ваших настроек | да | навыки для загрузки, где их принимают |
+| Независимая проверка важной работы | да | – |
+| Память: Ваши поправки и место, где остановился чат | да | – |
+| Защита: разрушительные команды ждут Вашего согласия, копии настроек | да | – |
+| Выбор подходящей модели | в Claude Code, Gemini CLI и OpenCode | – |
+
+Все части работают в Claude Code; что поддерживает каждая из остальных программ: [PLUGINS](docs/PLUGINS.md). Саму модель система не меняет; что измерено, а что нет: [MEASUREMENTS](docs/MEASUREMENTS.md).
+
+## Чаты на сайтах и в приложениях
+
+Терминал и установка не нужны: откройте свой сервис, скопируйте готовый текст и вставьте его в настройки.
+
+| Сервис | Текст | Куда вставить | Лимит, знаков |
+|---|---|---|---|
+| ChatGPT, Free, Go | [Открыть и скопировать](docs/chats/chatgpt-free.md) | Settings → Personalization → Custom instructions | 1,500 |
+| ChatGPT, платные тарифы | [Открыть и скопировать](docs/chats/chatgpt.md) | Settings → Personalization → Custom instructions | 5,000 |
+| Claude | [Открыть и скопировать](docs/chats/claude.md) | Settings → Your Claude → Instructions | не опубликован |
+| Gemini | [Открыть и скопировать](docs/chats/gemini.md) | Settings → Personal Intelligence → Instructions for Gemini | не опубликован |
+| Microsoft Copilot | [Открыть и скопировать](docs/chats/copilot.md) | Chat settings → Personalization → Custom instructions | не опубликован |
+| Grok | [Открыть и скопировать](docs/chats/grok.md) | Settings → Customize → Custom instructions | 4 000, неофициально |
+| DeepSeek | [Открыть и скопировать](docs/chats/deepseek.md) | первое сообщение нового чата | поле не найдено |
+| Perplexity | [Открыть и скопировать](docs/chats/perplexity.md) | All settings → Personalization → Custom instructions | не опубликован |
+| Qwen Chat | [Открыть и скопировать](docs/chats/qwen.md) | Settings → Personalization | не опубликован |
+| Mistral Vibe (Le Chat) | [Открыть и скопировать](docs/chats/mistral.md) | Context → Instructions | не опубликован |
+| Любой другой чат | [Открыть и скопировать](docs/chats/first-message.md) | первое сообщение нового чата | |
+
+Текст на английском, чат отвечает на Вашем языке. Чат на сайте получает только правила; уровни и независимые проверки работают в программах на компьютере. Те же тексты файлами и навыки для загрузки там, где сервис их принимает: [docs/chats](docs/chats/README.md), [releases](https://github.com/rettargatted/taskoutfit/releases/latest)
 
 ## Установка вручную
 
@@ -164,18 +201,6 @@ agy plugin install ~/taskoutfit-antigravity
 ```bash
 git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
 python3 ~/taskoutfit/install.py
-```
-
-</details>
-
-<details>
-<summary><b>Чаты на сайтах: ChatGPT, Gemini, Claude</b></summary>
-
-Команды создают папку `taskoutfit-for-chats` с краткими правилами для настроек чата и навыками для загрузки, если сервис их поддерживает.
-
-```bash
-git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
-python3 ~/taskoutfit/scripts/setup.py chat ~
 ```
 
 </details>
@@ -372,6 +397,7 @@ taskoutfit распространяется бесплатно. В чате Clau
 | Документ | Содержание |
 |---|---|
 | [Техническое описание](docs/HOW-IT-WORKS.md) | Устройство, уровни, параметры, команды, файлы |
+| [Инструкции для чатов](docs/chats/README.md) | Тексты для вставки в ChatGPT, Claude, Gemini и другие чаты |
 | [Плагины для других программ](docs/PLUGINS.md) | Установка, возможности и статус для девяти программ |
 | [Переход с другого проекта](docs/SWITCHING.md) | Двенадцать проектов: что чем заменяется и чего нет |
 | [Профессии и задачи](docs/PROFESSIONS.md) | Все 142 карточки с русскими названиями |

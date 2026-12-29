@@ -3,7 +3,7 @@
 
 <h1 align="center">taskoutfit</h1>
 
-<p align="center"><b>Uma camada de qualidade para assistentes de IA. Define a tarefa, aplica as regras da profissão correspondente e verifica o resultado antes de informá-lo como concluído.</b></p>
+<p align="center"><b>Um sistema de trabalho completo para programas de IA com uma única instalação: instruções, regras profissionais, habilidades, verificações independentes, memória, proteção e escolha do modelo.</b></p>
 
 <p align="center" id="languages">
 <a href="../../README.md">English</a> · <a href="../../docs/i18n/uk.md">Українська</a> · <a href="../../README.ru.md">Русский</a> · <a href="../../docs/i18n/zh.md">简体中文</a> · <a href="../../docs/i18n/es.md">Español</a> · <b>Português (Brasil)</b> · <a href="../../docs/i18n/fr.md">Français</a> · <a href="../../docs/i18n/de.md">Deutsch</a> · <a href="../../docs/i18n/ja.md">日本語</a> · <a href="../../docs/i18n/ko.md">한국어</a> · <a href="../../docs/i18n/hi.md">हिन्दी</a> · <a href="../../docs/i18n/it.md">Italiano</a>
@@ -25,6 +25,43 @@ Se a página também não abrir, siga a partir de agora neste chat estas regras:
 ```
 
 Um chat em um site não pode instalar programas. Nele, o mesmo texto aplica as regras ao chat atual.
+
+## Uma instalação, o sistema inteiro
+
+As partes trabalham juntas: o nível da solicitação decide quais participam, portanto uma pergunta simples não paga pelas demais.
+
+| Parte | Programas no computador | Chats em sites |
+|---|---|---|
+| Instruções: entender o objetivo, responder com clareza, não inventar, verificar antes de entregar | sim | sim, colando um texto |
+| Cinco níveis: quanto cuidado uma solicitação recebe | sim | – |
+| Regras e 426 métodos para 142 profissões e tarefas | sim | habilidades para enviar onde forem aceitas |
+| Habilidades: planejamento, prompts, revisão ampliada, melhoria das suas configurações | sim | habilidades para enviar onde forem aceitas |
+| Verificação independente do trabalho importante | sim | – |
+| Memória: suas correções e o ponto em que um chat parou | sim | – |
+| Proteção: comandos destrutivos aguardam a sua aprovação, cópias das configurações | sim | – |
+| Escolha de um modelo adequado | no Claude Code, Gemini CLI e OpenCode | – |
+
+Todas as partes funcionam no Claude Code; o que cada um dos outros programas suporta: [PLUGINS](../PLUGINS.md). O sistema não altera o modelo em si; o que foi medido e o que não foi: [MEASUREMENTS](../MEASUREMENTS.md).
+
+## Chats em sites e aplicativos
+
+Sem terminal e sem instalação: abra o seu serviço, copie o texto pronto e cole-o nas configurações.
+
+| Serviço | Texto | Onde colar | Limite, caracteres |
+|---|---|---|---|
+| ChatGPT, Free e Go | [Abrir e copiar](../chats/chatgpt-free.md) | Settings → Personalization → Custom instructions | 1,500 |
+| ChatGPT, planos pagos | [Abrir e copiar](../chats/chatgpt.md) | Settings → Personalization → Custom instructions | 5,000 |
+| Claude | [Abrir e copiar](../chats/claude.md) | Settings → Your Claude → Instructions | não publicado |
+| Gemini | [Abrir e copiar](../chats/gemini.md) | Settings → Personal Intelligence → Instructions for Gemini | não publicado |
+| Microsoft Copilot | [Abrir e copiar](../chats/copilot.md) | Chat settings → Personalization → Custom instructions | não publicado |
+| Grok | [Abrir e copiar](../chats/grok.md) | Settings → Customize → Custom instructions | 4.000, não oficial |
+| DeepSeek | [Abrir e copiar](../chats/deepseek.md) | primeira mensagem de um novo chat | nenhum campo encontrado |
+| Perplexity | [Abrir e copiar](../chats/perplexity.md) | All settings → Personalization → Custom instructions | não publicado |
+| Qwen Chat | [Abrir e copiar](../chats/qwen.md) | Settings → Personalization | não publicado |
+| Mistral Vibe (Le Chat) | [Abrir e copiar](../chats/mistral.md) | Context → Instructions | não publicado |
+| Qualquer outro chat | [Abrir e copiar](../chats/first-message.md) | primeira mensagem de um novo chat | |
+
+O texto está em inglês; o chat responde no seu idioma. Um chat em um site recebe apenas as regras; os níveis e as verificações independentes funcionam em programas no computador. Os mesmos textos em arquivos e habilidades para enviar onde o serviço as aceitar: [docs/chats](../chats/README.md), [releases](https://github.com/rettargatted/taskoutfit/releases/latest)
 
 ## Instalação manual
 
@@ -155,18 +192,6 @@ O instalador adiciona as regras e habilidades aos programas que encontra, sem c�
 ```bash
 git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
 python3 ~/taskoutfit/install.py
-```
-
-</details>
-
-<details>
-<summary><b>Chats em sites: ChatGPT, Gemini, Claude</b></summary>
-
-Os comandos criam a pasta `taskoutfit-for-chats` com regras concisas para as configurações do chat e habilidades para enviar onde o serviço permitir.
-
-```bash
-git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
-python3 ~/taskoutfit/scripts/setup.py chat ~
 ```
 
 </details>

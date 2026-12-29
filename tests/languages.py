@@ -5,7 +5,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-import build, home
+import build, chats, home
 
 bad = []
 
@@ -51,11 +51,20 @@ LINK = "https://raw.githubusercontent.com/rettargatted/taskoutfit/main/INSTALL.m
 for name, body in pages.items():
     blocks = re.findall(r"```text\n(.*?)\n```", body, re.S)
     check(f"{name}: one message for the AI, before every other command", len(blocks) == 1 and blocks[0].count("\n") == 5 and LINK in blocks[0] and f"{build.REPO}\n" in blocks[0] and body.index(blocks[0]) < body.index("claude plugin install"), blocks)
-    folded = body.split(blocks[0])[1].split("\n## ")[1] if blocks else ""
-    check(f"{name}: the other ways are folded sections below it", folded.count("<details>") == folded.count("</details>") >= 12 and "<details open" not in body, folded.count("<details>"))
+    folded = body.split(blocks[0])[1].split("\n## ")[3] if blocks else ""
+    check(f"{name}: the other ways are folded sections below it", folded.count("<details>") == folded.count("</details>") >= 11 and "<details open" not in body, folded.count("<details>"))
     check(f"{name}: every program has its section and commands", not [c for c in commands if c not in folded], [c for c in commands if c not in folded])
+for name, body in pages.items():
+    part = body.split("\n## ")[3]
+    check(f"{name}: the text for every chat, without a terminal", all(f"chats/{k}.md)" in part for k in chats.SERVICES) and "```" not in part)
+assert "- NEW" in chats.text("chatgpt-free", ["- " + "old " * 40, "- NEW"]) and len(chats.text("chatgpt-free", ["- " + "x" * 300] * 5)) < 1500
+for key, s in chats.SERVICES.items():
+    text = chats.text(key)
+    check(f"chats/{key}: the page is up to date and has the text", (ROOT / f"docs/chats/{key}.md").read_text(encoding="utf-8") == chats.page(key) and f"```text\n{text}\n```" in chats.page(key))
+    check(f"chats/{key}: the text fits the field", len(text) + 1 <= (s[3] or 4000), len(text))
+    check(f"chats/{key}: nothing of a program on the computer", not re.search(r"(?i)taskoutfit|CLAUDE\.md|plugin", text))
 guide = (ROOT / "INSTALL.md").read_text(encoding="utf-8")
-check("INSTALL.md: the rules are the current ones", home.rule("Short").strip() in guide)
+check("INSTALL.md: the rules are the current ones", home.rule("Full").strip() in guide)
 missing = [c for c in commands if c not in guide and not c.startswith("<b>")]
 check("INSTALL.md: the commands of docs/PLUGINS.md", not missing, missing)
 check("INSTALL.md: every program of docs/PLUGINS.md", set(re.findall(r"^### (.+)", installing, re.M)) <= set(re.findall(r"^### (.+)", guide, re.M)))

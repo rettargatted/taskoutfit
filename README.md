@@ -2,7 +2,7 @@
 
 <h1 align="center">taskoutfit</h1>
 
-<p align="center"><b>A quality layer for AI assistants. It defines the task, applies the rules of the relevant profession and verifies the result before it is reported as complete.</b></p>
+<p align="center"><b>A complete working system for AI programs, set up by one installation: instructions, professional rules, skills, independent checks, memory, protection and choice of the model.</b></p>
 
 <p align="center" id="languages">
 <b>English</b> · <a href="docs/i18n/uk.md">Українська</a> · <a href="README.ru.md">Русский</a> · <a href="docs/i18n/zh.md">简体中文</a> · <a href="docs/i18n/es.md">Español</a> · <a href="docs/i18n/pt.md">Português (Brasil)</a> · <a href="docs/i18n/fr.md">Français</a> · <a href="docs/i18n/de.md">Deutsch</a> · <a href="docs/i18n/ja.md">日本語</a> · <a href="docs/i18n/ko.md">한국어</a> · <a href="docs/i18n/hi.md">हिन्दी</a> · <a href="docs/i18n/it.md">Italiano</a>
@@ -31,8 +31,45 @@ A chat on a website cannot install programs. There the same text applies the rul
 </p>
 
 <p align="center">
-<a href="#installation">Installation</a> · <a href="#how-it-works">How it works</a> · <a href="#professions-and-tasks">Professions</a> · <a href="#existing-configuration">Existing configuration</a> · <a href="#compatibility">Compatibility</a> · <a href="#for-organisations">For organisations</a>
+<a href="#installation">Installation</a> · <a href="#chats-on-websites-and-in-apps">ChatGPT, Gemini and other chats</a> · <a href="#how-it-works">How it works</a> · <a href="#professions-and-tasks">Professions</a> · <a href="#existing-configuration">Existing configuration</a> · <a href="#compatibility">Compatibility</a> · <a href="#for-organisations">For organisations</a>
 </p>
+
+## One installation, the whole system
+
+The parts work together: the level of a request decides which of them take part, so a simple question does not pay for the others.
+
+| Part | Programs on the computer | Chats on websites |
+|---|---|---|
+| Instructions: understand the goal, answer clearly, do not invent, check before handing over | yes | yes, by pasting a text |
+| Five levels: how much care a request receives | yes | – |
+| Rules and 426 methods for 142 professions and tasks | yes | skills to upload where accepted |
+| Skills: planning, prompts, extended review, improvement of your settings | yes | skills to upload where accepted |
+| Independent check of important work | yes | – |
+| Memory: your corrections and the place where a chat stopped | yes | – |
+| Protection: destructive commands wait for your approval, copies of settings | yes | – |
+| Choice of a suitable model | in Claude Code, Gemini CLI and OpenCode | – |
+
+All parts work in Claude Code; what each other program supports: [PLUGINS](docs/PLUGINS.md). The system does not change the model itself; what was measured and what was not: [MEASUREMENTS](docs/MEASUREMENTS.md).
+
+## Chats on websites and in apps
+
+No terminal and no installation: open your service, copy the ready text and paste it into its settings.
+
+| Service | Text | Where to paste it | Limit, characters |
+|---|---|---|---|
+| ChatGPT, Free, Go | [Open and copy](docs/chats/chatgpt-free.md) | Settings → Personalization → Custom instructions | 1,500 |
+| ChatGPT, paid plans | [Open and copy](docs/chats/chatgpt.md) | Settings → Personalization → Custom instructions | 5,000 |
+| Claude | [Open and copy](docs/chats/claude.md) | Settings → Your Claude → Instructions | not published |
+| Gemini | [Open and copy](docs/chats/gemini.md) | Settings → Personal Intelligence → Instructions for Gemini | not published |
+| Microsoft Copilot | [Open and copy](docs/chats/copilot.md) | Chat settings → Personalization → Custom instructions | not published |
+| Grok | [Open and copy](docs/chats/grok.md) | Settings → Customize → Custom instructions | 4,000, unofficial |
+| DeepSeek | [Open and copy](docs/chats/deepseek.md) | first message of a new chat | no field found |
+| Perplexity | [Open and copy](docs/chats/perplexity.md) | All settings → Personalization → Custom instructions | not published |
+| Qwen Chat | [Open and copy](docs/chats/qwen.md) | Settings → Personalization | not published |
+| Mistral Vibe (Le Chat) | [Open and copy](docs/chats/mistral.md) | Context → Instructions | not published |
+| Any other chat | [Open and copy](docs/chats/first-message.md) | first message of a new chat | |
+
+The text is in English, the chat answers in your language. A chat on a website gets the rules only; the levels and independent checks work in programs on the computer. The same texts as files, and skills to upload where a service accepts them: [docs/chats](docs/chats/README.md), [releases](https://github.com/rettargatted/taskoutfit/releases/latest)
 
 ## Manual installation
 
@@ -164,18 +201,6 @@ The installer adds the rules and skills to the programs it finds, without code t
 ```bash
 git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
 python3 ~/taskoutfit/install.py
-```
-
-</details>
-
-<details>
-<summary><b>Chats on websites: ChatGPT, Gemini, Claude</b></summary>
-
-The commands create the folder `taskoutfit-for-chats` with concise rules for the settings of the chat and skills to upload where the service supports them.
-
-```bash
-git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
-python3 ~/taskoutfit/scripts/setup.py chat ~
 ```
 
 </details>
@@ -370,6 +395,7 @@ Installed skills remain available and are used where suitable. Two systems that 
 | Document | Content |
 |---|---|
 | [How it works](docs/HOW-IT-WORKS.md) | Architecture, levels, settings, commands, files |
+| [Instructions for chats](docs/chats/README.md) | Texts to paste for ChatGPT, Claude, Gemini and other chats |
 | [Plugins for other programs](docs/PLUGINS.md) | Installation, scope and status for nine programs |
 | [Moving from another project](docs/SWITCHING.md) | Twelve projects: what replaces what, and what is missing |
 | [Professions and tasks](docs/PROFESSIONS.md) | All 142 cards |

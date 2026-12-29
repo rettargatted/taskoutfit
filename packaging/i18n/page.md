@@ -23,6 +23,43 @@
 
 {ask_note}
 
+## {sys_title}
+
+{sys_intro}
+
+| {sys_part} | {sys_pc} | {sys_web} |
+|---|---|---|
+| {sys_1} | {yes} | {paste} |
+| {sys_2} | {yes} | – |
+| {sys_3} | {yes} | {upload} |
+| {sys_4} | {yes} | {upload} |
+| {sys_5} | {yes} | – |
+| {sys_6} | {yes} | – |
+| {sys_7} | {yes} | – |
+| {sys_8} | {several} | – |
+
+{sys_note}
+
+## {chats}
+
+{chats_intro}
+
+| {chats_service} | {chats_text} | {chats_where} | {chats_limit} |
+|---|---|---|---|
+| ChatGPT, {chats_free} | [{chats_open}](../chats/chatgpt-free.md) | Settings → Personalization → Custom instructions | 1,500 |
+| ChatGPT, {chats_paid} | [{chats_open}](../chats/chatgpt.md) | Settings → Personalization → Custom instructions | 5,000 |
+| Claude | [{chats_open}](../chats/claude.md) | Settings → Your Claude → Instructions | {chats_none} |
+| Gemini | [{chats_open}](../chats/gemini.md) | Settings → Personal Intelligence → Instructions for Gemini | {chats_none} |
+| Microsoft Copilot | [{chats_open}](../chats/copilot.md) | Chat settings → Personalization → Custom instructions | {chats_none} |
+| Grok | [{chats_open}](../chats/grok.md) | Settings → Customize → Custom instructions | {chats_users} |
+| DeepSeek | [{chats_open}](../chats/deepseek.md) | {chats_first} | {chats_nofield} |
+| Perplexity | [{chats_open}](../chats/perplexity.md) | All settings → Personalization → Custom instructions | {chats_none} |
+| Qwen Chat | [{chats_open}](../chats/qwen.md) | Settings → Personalization | {chats_none} |
+| Mistral Vibe (Le Chat) | [{chats_open}](../chats/mistral.md) | Context → Instructions | {chats_none} |
+| {chats_other} | [{chats_open}](../chats/first-message.md) | {chats_first} | |
+
+{chats_note} [docs/chats](../chats/README.md), [releases](https://github.com/rettargatted/taskoutfit/releases/latest)
+
 ## {manual}
 
 {man_intro}
@@ -152,18 +189,6 @@ agy plugin install ~/taskoutfit-antigravity
 ```bash
 git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
 python3 ~/taskoutfit/install.py
-```
-
-</details>
-
-<details>
-<summary><b>{man_chats}</b></summary>
-
-{man_chats_text}
-
-```bash
-git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
-python3 ~/taskoutfit/scripts/setup.py chat ~
 ```
 
 </details>

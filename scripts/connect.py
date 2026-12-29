@@ -61,8 +61,8 @@ def rules_text(personal=True, script="scripts/setup.py"):
     on = lambda part: not personal or home.has(part, a)
     out = ["# How to work", "The person installed these rules (taskoutfit). Their own words and rules win where they differ."]
     if on("rules"):
-        always = home.rule("Always").partition("\n")[2]
-        out += [always, home.rule("Pace " + (a["pace"] if a.get("pace") in home.PACES else "balanced"))]
+        out += [home.rule(n).partition("\n")[2] for n in ("Answers", "Always")]  # without their headings
+        out += [home.rule("Pace " + (a["pace"] if a.get("pace") in home.PACES else "balanced"))]
     out += [home.rule(name) for part, name in (("brief", "Elsewhere brief"), ("pipeline", "Elsewhere checks"), ("fields", "Elsewhere fields")) if on(part)]
     names = [n for n, part in OURS.items() if n != "professional-rules" and on(part)]
     if len(names) == 3:
@@ -72,6 +72,8 @@ def rules_text(personal=True, script="scripts/setup.py"):
     if personal:
         if a.get("language"):
             out.append(f"- Answer in this language: {a['language']}. A text for someone else is written in the language of its reader.")
+        elif on("rules"):
+            out.append("- Answer in the language the person writes in.")
         if a.get("work"):
             out.append("- The person mostly does: " + ", ".join(a["work"]) + ".")
         if home.notes(home.PROFILE, 10):

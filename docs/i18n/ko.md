@@ -3,7 +3,7 @@
 
 <h1 align="center">taskoutfit</h1>
 
-<p align="center"><b>AI 어시스턴트를 위한 품질 계층입니다. 과제를 명확히 하고, 해당 직업의 규칙을 적용하며, 완료를 알리기 전에 결과를 검증합니다.</b></p>
+<p align="center"><b>AI 프로그램을 위한 완전한 작업 시스템을 한 번의 설치로 제공합니다: 지침, 직업별 규칙, 스킬, 독립 검사, 기억, 보호, 모델 선택.</b></p>
 
 <p align="center" id="languages">
 <a href="../../README.md">English</a> · <a href="../../docs/i18n/uk.md">Українська</a> · <a href="../../README.ru.md">Русский</a> · <a href="../../docs/i18n/zh.md">简体中文</a> · <a href="../../docs/i18n/es.md">Español</a> · <a href="../../docs/i18n/pt.md">Português (Brasil)</a> · <a href="../../docs/i18n/fr.md">Français</a> · <a href="../../docs/i18n/de.md">Deutsch</a> · <a href="../../docs/i18n/ja.md">日本語</a> · <b>한국어</b> · <a href="../../docs/i18n/hi.md">हिन्दी</a> · <a href="../../docs/i18n/it.md">Italiano</a>
@@ -25,6 +25,43 @@ https://raw.githubusercontent.com/rettargatted/taskoutfit/main/INSTALL.md 문서
 ```
 
 웹사이트의 채팅에서는 프로그램을 설치할 수 없습니다. 이 경우 같은 글이 현재 대화에 규칙을 적용합니다.
+
+## 한 번의 설치로 전체 시스템을
+
+각 부분은 함께 작동합니다. 요청의 단계에 따라 참여하는 부분이 정해지므로 간단한 질문은 나머지 부분의 사용량을 부담하지 않습니다.
+
+| 부분 | 컴퓨터의 프로그램 | 웹사이트의 채팅 |
+|---|---|---|
+| 지침: 목표를 이해하고, 명확하게 답하고, 지어내지 않고, 전달 전에 확인 | 예 | 예, 글을 붙여 넣어 사용 |
+| 다섯 단계: 요청에 들이는 주의의 정도 | 예 | – |
+| 142개 직업과 작업을 위한 규칙과 426가지 방법 | 예 | 지원하는 서비스에 스킬 업로드 |
+| 스킬: 계획, 프롬프트, 심층 검토, 설정 개선 | 예 | 지원하는 서비스에 스킬 업로드 |
+| 중요한 작업의 독립 검사 | 예 | – |
+| 기억: 사용자의 수정 사항과 대화가 멈춘 지점 | 예 | – |
+| 보호: 파괴적인 명령은 승인을 기다리며, 설정 사본을 보관 | 예 | – |
+| 적합한 모델 선택 | Claude Code, Gemini CLI, OpenCode | – |
+
+모든 부분은 Claude Code에서 작동합니다. 그 밖의 프로그램별 지원 범위: [PLUGINS](../PLUGINS.md). 시스템은 모델 자체를 바꾸지 않습니다. 측정한 것과 측정하지 않은 것: [MEASUREMENTS](../MEASUREMENTS.md).
+
+## 웹사이트와 앱의 채팅
+
+터미널도 설치도 필요 없습니다. 사용하는 서비스를 열고 준비된 글을 복사하여 설정에 붙여 넣으십시오.
+
+| 서비스 | 글 | 붙여 넣을 위치 | 글자 수 제한 |
+|---|---|---|---|
+| ChatGPT, Free 및 Go | [열고 복사하기](../chats/chatgpt-free.md) | Settings → Personalization → Custom instructions | 1,500 |
+| ChatGPT, 유료 요금제 | [열고 복사하기](../chats/chatgpt.md) | Settings → Personalization → Custom instructions | 5,000 |
+| Claude | [열고 복사하기](../chats/claude.md) | Settings → Your Claude → Instructions | 공개되지 않음 |
+| Gemini | [열고 복사하기](../chats/gemini.md) | Settings → Personal Intelligence → Instructions for Gemini | 공개되지 않음 |
+| Microsoft Copilot | [열고 복사하기](../chats/copilot.md) | Chat settings → Personalization → Custom instructions | 공개되지 않음 |
+| Grok | [열고 복사하기](../chats/grok.md) | Settings → Customize → Custom instructions | 4,000(비공식) |
+| DeepSeek | [열고 복사하기](../chats/deepseek.md) | 새 대화의 첫 메시지 | 해당 입력란을 찾지 못함 |
+| Perplexity | [열고 복사하기](../chats/perplexity.md) | All settings → Personalization → Custom instructions | 공개되지 않음 |
+| Qwen Chat | [열고 복사하기](../chats/qwen.md) | Settings → Personalization | 공개되지 않음 |
+| Mistral Vibe (Le Chat) | [열고 복사하기](../chats/mistral.md) | Context → Instructions | 공개되지 않음 |
+| 그 밖의 채팅 | [열고 복사하기](../chats/first-message.md) | 새 대화의 첫 메시지 | |
+
+글은 영어로 되어 있으며 채팅은 사용하시는 언어로 답합니다. 웹사이트의 채팅에는 규칙만 적용되며, 단계와 독립 검사는 컴퓨터의 프로그램에서 작동합니다. 같은 글의 파일과, 지원하는 서비스에 업로드할 스킬: [docs/chats](../chats/README.md), [releases](https://github.com/rettargatted/taskoutfit/releases/latest)
 
 ## 수동 설치
 
@@ -155,18 +192,6 @@ agy plugin install ~/taskoutfit-antigravity
 ```bash
 git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
 python3 ~/taskoutfit/install.py
-```
-
-</details>
-
-<details>
-<summary><b>웹사이트의 채팅: ChatGPT, Gemini, Claude</b></summary>
-
-이 명령은 `taskoutfit-for-chats` 폴더를 만듭니다. 채팅 설정에 넣을 간결한 규칙과, 지원하는 서비스에 업로드할 스킬이 들어 있습니다.
-
-```bash
-git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
-python3 ~/taskoutfit/scripts/setup.py chat ~
 ```
 
 </details>

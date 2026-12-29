@@ -1,6 +1,6 @@
 # taskoutfit
 
-A quality layer for Claude Code. It defines the task, applies the rules of the relevant profession and verifies the result before it is reported as complete.
+A complete working system for Claude Code. It defines the task, applies the rules of the relevant profession and verifies the result before it is reported as complete.
 
 ## What it does
 

@@ -3,7 +3,7 @@
 
 <h1 align="center">taskoutfit</h1>
 
-<p align="center"><b>AIアシスタントのための品質レイヤー。課題を明確にし、該当する職業のルールを適用し、完了と報告する前に結果を検証します。</b></p>
+<p align="center"><b>AI プログラムのための総合的な作業システム。一度のインストールで、指示、職業別ルール、スキル、独立した検査、記憶、保護、モデルの選択がそろいます。</b></p>
 
 <p align="center" id="languages">
 <a href="../../README.md">English</a> · <a href="../../docs/i18n/uk.md">Українська</a> · <a href="../../README.ru.md">Русский</a> · <a href="../../docs/i18n/zh.md">简体中文</a> · <a href="../../docs/i18n/es.md">Español</a> · <a href="../../docs/i18n/pt.md">Português (Brasil)</a> · <a href="../../docs/i18n/fr.md">Français</a> · <a href="../../docs/i18n/de.md">Deutsch</a> · <b>日本語</b> · <a href="../../docs/i18n/ko.md">한국어</a> · <a href="../../docs/i18n/hi.md">हिन्दी</a> · <a href="../../docs/i18n/it.md">Italiano</a>
@@ -25,6 +25,43 @@ https://raw.githubusercontent.com/rettargatted/taskoutfit/main/INSTALL.md を読
 ```
 
 ウェブサイト上のチャットではプログラムをインストールできません。その場合、同じ文章により現在のチャットにルールが適用されます。
+
+## 一度のインストールで、システム全体を
+
+各部分は連携して動作します。依頼のレベルに応じて使う部分が決まるため、簡単な質問が他の部分の使用量を負担することはありません。
+
+| 部分 | パソコン上のプログラム | ウェブサイトのチャット |
+|---|---|---|
+| 指示：目的を理解し、明確に答え、創作せず、渡す前に確認する | あり | 文章を貼り付けて利用 |
+| 5 つのレベル：依頼にどれだけ手をかけるか | あり | – |
+| 142 の職業と作業のルールと 426 の手法 | あり | 対応サービスにスキルをアップロード |
+| スキル：計画、プロンプト、詳細な審査、設定の改善 | あり | 対応サービスにスキルをアップロード |
+| 重要な作業の独立した検査 | あり | – |
+| 記憶：お客様による訂正と、チャットが止まった箇所 | あり | – |
+| 保護：破壊的なコマンドは承認を待ち、設定のコピーを保存 | あり | – |
+| 適切なモデルの選択 | Claude Code、Gemini CLI、OpenCode | – |
+
+すべての部分が Claude Code で動作します。ほかの各プログラムの対応範囲：[PLUGINS](../PLUGINS.md)。システムはモデル自体を変えません。測定したものとしていないもの：[MEASUREMENTS](../MEASUREMENTS.md)。
+
+## ウェブサイトやアプリのチャット
+
+ターミナルもインストールも不要です。お使いのサービスを開き、用意された文章をコピーして設定に貼り付けてください。
+
+| サービス | 文章 | 貼り付ける場所 | 文字数の上限 |
+|---|---|---|---|
+| ChatGPT, Free、Go | [開いてコピー](../chats/chatgpt-free.md) | Settings → Personalization → Custom instructions | 1,500 |
+| ChatGPT, 有料プラン | [開いてコピー](../chats/chatgpt.md) | Settings → Personalization → Custom instructions | 5,000 |
+| Claude | [開いてコピー](../chats/claude.md) | Settings → Your Claude → Instructions | 非公開 |
+| Gemini | [開いてコピー](../chats/gemini.md) | Settings → Personal Intelligence → Instructions for Gemini | 非公開 |
+| Microsoft Copilot | [開いてコピー](../chats/copilot.md) | Chat settings → Personalization → Custom instructions | 非公開 |
+| Grok | [開いてコピー](../chats/grok.md) | Settings → Customize → Custom instructions | 4,000（非公式） |
+| DeepSeek | [開いてコピー](../chats/deepseek.md) | 新しいチャットの最初のメッセージ | 該当する欄は見つかりません |
+| Perplexity | [開いてコピー](../chats/perplexity.md) | All settings → Personalization → Custom instructions | 非公開 |
+| Qwen Chat | [開いてコピー](../chats/qwen.md) | Settings → Personalization | 非公開 |
+| Mistral Vibe (Le Chat) | [開いてコピー](../chats/mistral.md) | Context → Instructions | 非公開 |
+| その他のチャット | [開いてコピー](../chats/first-message.md) | 新しいチャットの最初のメッセージ | |
+
+文章は英語ですが、チャットはお使いの言語で回答します。ウェブサイトのチャットに適用されるのはルールのみで、レベルと独立した検査はパソコン上のプログラムで動作します。同じ文章のファイルと、対応サービスにアップロードできるスキル： [docs/chats](../chats/README.md), [releases](https://github.com/rettargatted/taskoutfit/releases/latest)
 
 ## 手動でのインストール
 
@@ -155,18 +192,6 @@ agy plugin install ~/taskoutfit-antigravity
 ```bash
 git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
 python3 ~/taskoutfit/install.py
-```
-
-</details>
-
-<details>
-<summary><b>ウェブサイト上のチャット：ChatGPT、Gemini、Claude</b></summary>
-
-コマンドにより `taskoutfit-for-chats` フォルダーが作成されます。チャットの設定用の簡潔なルールと、対応するサービスにアップロードできるスキルが含まれます。
-
-```bash
-git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
-python3 ~/taskoutfit/scripts/setup.py chat ~
 ```
 
 </details>

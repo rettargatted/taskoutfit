@@ -3,7 +3,7 @@
 
 <h1 align="center">taskoutfit</h1>
 
-<p align="center"><b>Une couche de qualité pour les assistants IA. Elle définit la tâche, applique les règles du métier concerné et vérifie le résultat avant de le déclarer terminé.</b></p>
+<p align="center"><b>Un système de travail complet pour les programmes d’IA, en une seule installation : instructions, règles professionnelles, compétences, vérifications indépendantes, mémoire, protection et choix du modèle.</b></p>
 
 <p align="center" id="languages">
 <a href="../../README.md">English</a> · <a href="../../docs/i18n/uk.md">Українська</a> · <a href="../../README.ru.md">Русский</a> · <a href="../../docs/i18n/zh.md">简体中文</a> · <a href="../../docs/i18n/es.md">Español</a> · <a href="../../docs/i18n/pt.md">Português (Brasil)</a> · <b>Français</b> · <a href="../../docs/i18n/de.md">Deutsch</a> · <a href="../../docs/i18n/ja.md">日本語</a> · <a href="../../docs/i18n/ko.md">한국어</a> · <a href="../../docs/i18n/hi.md">हिन्दी</a> · <a href="../../docs/i18n/it.md">Italiano</a>
@@ -25,6 +25,43 @@ Si la page ne s’ouvre pas non plus, suis à partir de maintenant dans cette co
 ```
 
 Une conversation sur un site web ne peut pas installer de programmes. Le même texte y applique les règles à la conversation en cours.
+
+## Une installation, tout le système
+
+Les éléments travaillent ensemble : le niveau de la demande détermine lesquels interviennent ; une question simple ne paie donc pas pour les autres.
+
+| Élément | Programmes sur l’ordinateur | Conversations sur des sites web |
+|---|---|---|
+| Instructions : comprendre l’objectif, répondre clairement, ne rien inventer, vérifier avant de remettre | oui | oui, en collant un texte |
+| Cinq niveaux : le soin accordé à une demande | oui | – |
+| Règles et 426 méthodes pour 142 professions et tâches | oui | compétences à importer là où elles sont acceptées |
+| Compétences : planification, prompts, examen approfondi, amélioration de vos réglages | oui | compétences à importer là où elles sont acceptées |
+| Vérification indépendante du travail important | oui | – |
+| Mémoire : vos corrections et l’endroit où une conversation s’est arrêtée | oui | – |
+| Protection : les commandes destructrices attendent votre accord, copies des réglages | oui | – |
+| Choix d’un modèle adapté | dans Claude Code, Gemini CLI et OpenCode | – |
+
+Tous les éléments fonctionnent dans Claude Code ; ce que chacun des autres programmes prend en charge : [PLUGINS](../PLUGINS.md). Le système ne modifie pas le modèle lui-même ; ce qui a été mesuré et ce qui ne l’a pas été : [MEASUREMENTS](../MEASUREMENTS.md).
+
+## Conversations sur des sites web et dans des applications
+
+Sans terminal ni installation : ouvrez votre service, copiez le texte prêt à l’emploi et collez-le dans les réglages.
+
+| Service en ligne | Texte | Où le coller | Limite, caractères |
+|---|---|---|---|
+| ChatGPT, Free et Go | [Ouvrir et copier](../chats/chatgpt-free.md) | Settings → Personalization → Custom instructions | 1,500 |
+| ChatGPT, offres payantes | [Ouvrir et copier](../chats/chatgpt.md) | Settings → Personalization → Custom instructions | 5,000 |
+| Claude | [Ouvrir et copier](../chats/claude.md) | Settings → Your Claude → Instructions | non publiée |
+| Gemini | [Ouvrir et copier](../chats/gemini.md) | Settings → Personal Intelligence → Instructions for Gemini | non publiée |
+| Microsoft Copilot | [Ouvrir et copier](../chats/copilot.md) | Chat settings → Personalization → Custom instructions | non publiée |
+| Grok | [Ouvrir et copier](../chats/grok.md) | Settings → Customize → Custom instructions | 4 000, non officielle |
+| DeepSeek | [Ouvrir et copier](../chats/deepseek.md) | premier message d’une nouvelle conversation | aucun champ trouvé |
+| Perplexity | [Ouvrir et copier](../chats/perplexity.md) | All settings → Personalization → Custom instructions | non publiée |
+| Qwen Chat | [Ouvrir et copier](../chats/qwen.md) | Settings → Personalization | non publiée |
+| Mistral Vibe (Le Chat) | [Ouvrir et copier](../chats/mistral.md) | Context → Instructions | non publiée |
+| Toute autre conversation | [Ouvrir et copier](../chats/first-message.md) | premier message d’une nouvelle conversation | |
+
+Le texte est en anglais ; les réponses sont dans votre langue. Une conversation sur un site web ne reçoit que les règles ; les niveaux et les vérifications indépendantes fonctionnent dans les programmes installés sur l’ordinateur. Les mêmes textes sous forme de fichiers, et des compétences à importer là où le service les accepte : [docs/chats](../chats/README.md), [releases](https://github.com/rettargatted/taskoutfit/releases/latest)
 
 ## Installation manuelle
 
@@ -155,18 +192,6 @@ Le programme d’installation ajoute les règles et les compétences aux program
 ```bash
 git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
 python3 ~/taskoutfit/install.py
-```
-
-</details>
-
-<details>
-<summary><b>Conversations sur des sites web : ChatGPT, Gemini, Claude</b></summary>
-
-Les commandes créent le dossier `taskoutfit-for-chats` avec des règles concises pour les réglages de la conversation et des compétences à importer là où le service le permet.
-
-```bash
-git clone https://github.com/rettargatted/taskoutfit ~/taskoutfit
-python3 ~/taskoutfit/scripts/setup.py chat ~
 ```
 
 </details>

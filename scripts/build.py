@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the plugins for other programs from the same rules, skills and cards that Claude Code gets.
 
-build.py                     renews plugin/, the marketplace files (Codex, Copilot, VS Code, Cursor, OpenCode, Factory Droid) and docs/i18n/
+build.py                     renews plugin/, the marketplace files (Codex, Copilot, VS Code, Cursor, OpenCode, Factory Droid), docs/i18n/ and docs/chats/
 build.py --check             says whether they are up to date
 build.py --branch <name> <new folder>   the extension for gemini, qwen or antigravity: these programs read it from the root of a repository;
                                         directory: the Claude Code plugin alone, for the plugin directory of Anthropic"""
@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import connect, fields, home
+import chats, connect, fields, home
 
 ROOT = home.ROOT
 MAIN = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
@@ -190,7 +190,7 @@ def lay(root, files):
 
 
 def stale():
-    want = {**{f"plugin/{k}": v for k, v in plugin().items()}, **markets(), **pages()}
+    want = {**{f"plugin/{k}": v for k, v in plugin().items()}, **markets(), **pages(), **chats.files()}
     have = {f.relative_to(ROOT).as_posix() for f in (ROOT / "plugin").rglob("*") if f.is_file() and "__pycache__" not in f.parts and f.name != ".DS_Store"}
     return sorted([k for k, v in want.items() if not (ROOT / k).is_file() or (ROOT / k).read_text(encoding="utf-8") != v] + list(have - set(want)))
 
@@ -207,6 +207,6 @@ if __name__ == "__main__":
     elif len(sys.argv) == 1:
         shutil.rmtree(ROOT / "plugin", ignore_errors=True)
         lay(ROOT / "plugin", plugin())
-        lay(ROOT, {**markets(), **pages()})
+        lay(ROOT, {**markets(), **pages(), **chats.files()})
     else:
         sys.exit(__doc__)
