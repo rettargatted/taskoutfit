@@ -135,7 +135,7 @@ def own_files():
 
 
 def work_rules():
-    """How to work: with an ordinary small job the chat does without them, a level that starts brings them."""
+    """How to work: with an ordinary small job the chat does without them, a level that starts brings them. How to answer is in every chat."""
     a = answers()
     if not has("rules", a):
         return ""
@@ -147,13 +147,15 @@ def session_rules(later=False):
     later: the rules of work come with the job that needs them, not at the start."""
     a, out = answers(), []
     if has("rules", a):
-        out.append(rule("Lean"))
+        out += [rule("Lean"), rule("Answers")]
     if has("rules", a) and not later:
         out.append(work_rules())
     elif has("rules", a) and a.get("pace") == "economical":
         out.append(rule("Pace economical"))
     if a.get("language"):
         out.append(f"Answer in this language: {a['language']}. A text for someone else is written in the language of its reader.")
+    elif has("rules", a):
+        out.append("Answer in the language the person writes in.")
     if a.get("work"):
         out.append("The person mostly does: " + ", ".join(a["work"]) + ".")
     skipped = [s for part, s in (("full_check", "full-check"), ("plan", "plan"), ("prompt", "prompt")) if not has(part, a)]
