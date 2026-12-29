@@ -27,7 +27,7 @@ Use the person's language and a courteous, businesslike tone: complete sentences
 Later
 - Switch a part: `apply --off memory` or `apply --on memory`. Plain names work: checks, briefs, professional rules, working rules, corrections, my skills, tool offers, planner, prompt writer, strict check, model choice, command guard, short output, continuation, backups.
 - Stop using it in one program: `setup.py disconnect codex`, everywhere: `setup.py disconnect all`. The person's text stays as it was.
-- A chat on a website (ChatGPT, Gemini, claude.ai): `setup.py chat <folder>` makes short rules to paste and skills to upload. Nothing runs there by itself.
+- A chat on a website (ChatGPT, Gemini, claude.ai): the ready text for each service, with where to paste it: https://github.com/rettargatted/taskoutfit/tree/main/docs/chats. `setup.py chat <folder>` writes the same texts with the person's saved corrections added, and skills to upload, into a folder: use it when they ask for a text "for my ChatGPT" or the like, and tell them to read the text before pasting, because the service will see it. Nothing runs there by itself.
 - A team: `setup.py connect --project <repository>` puts rules and skills without anything personal into the repository. `setup.py team <folder> --pace … --off …` makes settings files for a company with the version pinned; an administrator puts them in place.
 - Undo everything: `setup.py remove` shows it, `setup.py remove --yes` deletes it for good after the person's yes, then `claude plugin uninstall taskoutfit@taskoutfit`.
 
