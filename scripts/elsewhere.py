@@ -148,10 +148,12 @@ def card(msg):
     if not home.has("fields"):
         return ""
     sets = [str(fields.HERE / f["file"]) for f in fields.pick(msg)]
-    who = fields.profession(msg)
-    if not sets and not who and other_language(msg) and not asks_person(msg):
+    long = len(msg) >= fields.LONG  # its words alone name the wrong profession too often: the model of the program chooses
+    who = None if long else fields.profession(msg)
+    if (long or not sets and not who and other_language(msg)) and not asks_person(msg):
         return (f"FIELD RULES: the list of professions and tasks is in {fields.HERE / 'professions.md'}. If this message asks to make, repair or decide something, "
-                "take the one row that fits and read that card before you start. If it is a question or small talk, or nothing fits, skip this.")
+                "take the one row whose work it is, not a trade only mentioned on the way, and read that card before you start. If it is a question or small talk, or nothing fits, skip this."
+                + (f" For a thing of this kind also read {', '.join(sets)}." if sets else ""))
     return "\n\n".join((["FIELD RULES (read before you start): " + ", ".join(sets)] if sets else []) + ([fields.ready(who["name"], msg)] if who else []))
 
 

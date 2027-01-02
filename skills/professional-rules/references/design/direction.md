@@ -23,10 +23,10 @@ Write down the first idea and its palette: everyone gets the same ones for this 
 | One unforgettable thing | events, music, launches | a single object or move that owns the page |
 | Cinematic | places, cars, games | full-screen pictures, slow staged scroll |
 
-Fix it in six lines: **idea** taken from the subject itself, recognised in a second without a caption; **type** (one voice with character plus one quiet, alphabets checked); **colour** (3 to 5 codes with roles, about 60/30/10); **layout** of the first screen and the widest contrast of scale; **pictures**: what is in them and how they are made (`pictures.md`); **movement**: read `{here}/effects.md` now and take its tested code. A page people come to look at gets three layers: a signature tied to scrolling, arrival of a few main things, and an answer to the pointer on what can be pressed. A tool or a form gets only the last.
+Fix it in six lines: **idea** taken from the subject itself, recognised in a second without a caption; **type** (one voice with character plus one quiet, alphabets checked); **colour** (3 to 5 codes with roles, about 60/30/10); **layout** of the first screen and the widest contrast of scale; **pictures**: what is in them and how they are made (`pictures.md`); **movement**: read `{here}/effects.md` now and take its tested code. A page people come to look at gets three layers: a signature tied to scrolling, arrival of a few main things, and an answer to the pointer, from what can be pressed and from the object of the idea itself. A tool or a form reacts only where pressed.
 
 ## 5. Marks of a generated page
-Each needs a reason from this client, otherwise change it: cream background with a serif and terracotta; near black with one acid accent; purple to blue gradient; three equal rounded cards with icons; small capitals above every heading; monospaced captions and numbers 01/02/03 as decoration; one italic or coloured word in the heading; arrow in every button; thin rules everywhere; every block fading up the same way; glass panels; emoji as icons; invented figures, reviews and logos of clients.
+Each needs a reason from this client, otherwise change it: a centred headline with a line, a button and a small drawing under them; a flat drawing of the building or product in a few shapes; cream background with a serif and terracotta; near black with one acid accent; purple to blue gradient; three equal rounded cards with icons; small capitals above every heading; monospaced captions and numbers 01/02/03 as decoration; one italic or coloured word in the heading; arrow in every button; thin rules everywhere; every block fading up the same way; glass panels; emoji as icons; invented figures, reviews and logos of clients.
 
 ## 6. Build
 - One dominant thing per screen; three levels of importance, seen with eyes half closed.
@@ -37,7 +37,7 @@ Each needs a reason from this client, otherwise change it: cream background with
 - Everything important is there without hover, without movement and on a phone. The first screen, picture included, is complete within a second.
 
 ## 7. Look and record
-Open it at phone and desktop width and look at the picture. Ask: would someone remember it tomorrow, and for what? Is the subject clear with the logo covered? Could the client next door use it unchanged? Fix the weakest thing and look again. Then record it:
+`node {here}/seen.mjs page <page> <empty folder>` (slides: `seen.mjs slides`; outside the sandbox) walks the page on a phone and a desktop: fix what it names, then look at both pictures. Ask: would someone remember it tomorrow, and for what? Is the subject clear with the logo covered? Could the client next door use it unchanged? Fix the weakest thing and look again. Then record it:
 `python3 {here}/history.py add design "<project>" "<idea, type, palette, layout, movement in 5 to 12 words>"`
 
 `{here}` is the folder of this file.

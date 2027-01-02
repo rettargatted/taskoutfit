@@ -23,7 +23,12 @@ Start with `direction.md`. This file is how to make the chosen picture good.
 - Grain, blur and glow support the light. On their own they are fog.
 - A logo: flat, one idea, works in one colour and at 16 px.
 
+## Video covers
+`node seen.mjs covers "<words a viewer types>" <folder>` shows the most watched covers of the same search. Note what several share and what none of them does: that gap is the place to stand. One large subject cut out from its background, one fact in up to four words, a dark and a light mass that hold at 128 px. Do not repeat the title of the video. Lower right corner belongs to the time stamp. Then `seen.mjs covers "<words>" <folder> <ours>`: ours among them without names.
+
 ## Check
+`node seen.mjs pictures <folder> <file>` makes one view: full size, in a list, tiny, blurred. Look at it.
+
 | What | How |
 |---|---|
 | Main thing is clear | shrink to 128 px and look |

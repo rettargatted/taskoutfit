@@ -6,7 +6,7 @@
    "the client next door could not use it unchanged",
    "fewer than three of palette, fonts, layout, effects and idea repeat an earlier work",
    "the main action can be reached at any moment of scrolling, on a phone too",
-   "on a phone and a desktop: no errors, nothing cut off, no sideways scroll, readable contrast"
+   "on a phone and a desktop: no errors, nothing cut off, no sideways scroll, readable contrast; on a page people come to look at, the object of the idea answers the mouse"
   ],
   "against": "the strongest recent works of the same field, chosen by rule: top award, a second jury, jury score, age under two years, same task",
   "cached": "$HOME_DATA/samples/sheets/{subject}.jpg",
@@ -35,6 +35,11 @@
    "direction": {
     "do": "choose the look with sections 1, 4, 5 and 6 of {here}/design/direction.md, movement from effects.md",
     "cost": "model"
+   },
+   "seen": {
+    "do": "walk the finished page as a visitor does, on a phone and a desktop; fix what it names and look at both pictures (slides: put slides instead of page)",
+    "run": "node {here}/design/seen.mjs page {result} {folder}",
+    "cost": "free"
    },
    "repeats": {
     "do": "before showing: compare the finished page with earlier works by colours, fonts, layout, effects and idea",
@@ -78,5 +83,57 @@
   ],
   "deep": "people come to look at it, it is for a client or will be published, or it is hard to change later",
   "short": "it is a trial, a tool for daily use, one element, or a change to a thing whose look is already settled"
+ },
+ "cover": {
+  "accept": [
+   "in a list, at 320 and at 128 px, the subject is understood without reading",
+   "one spot wins when the picture is blurred",
+   "up to four words, readable on a phone, nothing under the time stamp",
+   "among the most watched covers of the same subject it is noticed first, and it does not lie about the video"
+  ],
+  "against": "the most watched covers of the same search, no more than two of one channel; views also depend on the channel, so look for what several of them share",
+  "steps": {
+   "taste": {
+    "do": "follow what this person or client accepted and refused",
+    "cost": "free"
+   },
+   "samples": {
+    "do": "subject is the words a viewer would type. Write down two devices several of them share and one thing none of them does",
+    "run": "node {here}/design/seen.mjs covers \"{subject}\" {folder}",
+    "cost": "model",
+    "from_level": 1,
+    "keep_when_low": true
+   },
+   "direction": {
+    "do": "choose by sections 1, 4 and 5 of {here}/design/direction.md; composition, light and drawing by {here}/design/pictures.md",
+    "cost": "model"
+   },
+   "seen": {
+    "do": "look at the finished cover as in a list, tiny and blurred; fix the weakest thing",
+    "run": "node {here}/design/seen.mjs pictures {folder} {result}",
+    "cost": "free"
+   },
+   "comparison": {
+    "do": "the cover among the most watched, without names; the reviewer gets the picture and {here}/compare.md, each number is one work",
+    "run": "node {here}/design/seen.mjs covers \"{subject}\" {folder} {result}",
+    "cost": "model",
+    "from_level": 2
+   }
+  },
+  "rounds": {
+   "1": 0,
+   "2": 1,
+   "3": 1,
+   "4": 2
+  },
+  "stop": "the reviewer names nothing important, or the last round did not move the work up in the order",
+  "errors": [
+   "text that repeats the title of the video",
+   "five small things instead of one large",
+   "bright everywhere, so nothing is bright",
+   "detail that only the maker sees at full size"
+  ],
+  "deep": "the video will be published",
+  "short": "a draft or a private video"
  }
 }
