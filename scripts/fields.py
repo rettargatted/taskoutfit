@@ -15,6 +15,7 @@ INDEX = json.loads((HERE / "fields.json").read_text(encoding="utf-8"))
 FIELDS = INDEX["fields"]
 PROFESSIONS = [{**p, "file": f"professions/{p['name']}.md"}
                for p in json.loads((HERE / "professions.json").read_text(encoding="utf-8"))["professions"]]
+MAKERS = {"graphic-designer", "illustrator", "photographer", "video-editor", "copywriter", "musician", "interior-designer", "social-media", "email-marketer", "paid-ads"}
 BUILT = {"websites", "3d", "apps", "code"}
 
 
@@ -28,8 +29,11 @@ def profession(message):
     if re.search(INDEX["none"], msg):
         return None
     # "A website for a barber shop" is work of a web designer: the customer named after "for" does not count.
+    # The same with a logo or a slogan: whoever makes it is asked, not the bakery it is for.
     product = {f["name"] for f in pick(message)} & (BUILT | {"presentations"})
-    customer = [m.end() for m in re.finditer(r"\b(для|for)\s+(an? |the |my |our |моей |моего |нашей |нашего )?", msg)] if product else []
+    customer = [m.end() for m in re.finditer(r"\b(для|for)\s+(an? |the |my |our |моей |моего |нашей |нашего )?", msg)]
+    if not product and not any(re.search(p["words"], msg[:customer[0]] if customer else "") for p in PROFESSIONS if p["name"] in MAKERS):
+        customer = []
     found = []
     for order, p in enumerate(PROFESSIONS):
         hits = {m[0]: m.start() for m in reversed(list(re.finditer(p["words"], msg)))
