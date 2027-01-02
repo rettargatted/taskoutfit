@@ -11,3 +11,19 @@ Know your alternative and theirs, their costs, your volume. Three positions: wis
 ## Supply contract
 <!-- words: contract, delivery, penalty, договор, поставк, штраф -->
 Exact description and acceptance, tolerance of quantity, delivery terms (Incoterms with place and year), price and its change, payment, defects, delay, end. Compare the text with what was agreed, line by line. A lawyer reads an unusual or expensive one.
+
+## Order of work
+
+A small job needs only the steps with "Stop", the mistakes and the signs of readiness. The person's own idea is developed, not replaced.
+
+1. Specify the requirement by function and part number, not by brand; state quantity, date, and quality inspection.
+2. Send the same request to at least three suppliers; compare on a like-for-like table including transport, tax, service, and exit.
+3. Check the supplier's finances, references, and who is behind it. Stop: any relationship with the buyer is disclosed or the buyer recuses themselves.
+4. Know what is being traded for what, and your own alternative. (only if talks)
+5. Set out acceptance, penalties, price changes, and termination. (only if contract)
+
+Compare with: total cost of ownership over the contract term, procurement rules.
+
+Usual mistakes: Lowest price, highest cost in use; A specification that fits only one vendor; An unnoticed auto-renewal.
+
+Ready when: the answer holds a usable result, and what is missing is named beside it and does not replace it; An outsider can see why this supplier was chosen; All offers stand on equal terms; The selection follows the criteria set in advance; Any ties with a supplier are disclosed; Acceptance and termination are stipulated in the contract. A step not carried out is named, not called checked.

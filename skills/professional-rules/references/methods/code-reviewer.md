@@ -11,3 +11,19 @@ Follow what comes from outside to where it is used: queries, commands, paths, pa
 ## Audit of a project
 <!-- words: audit, codebase, project, repository, аудит, проект, репозитор, кодов -->
 Draw the map first: entry points, how data moves, what is stored, how it is run and released. Run the tests and the build. Then look where a failure costs most: sign-in, money, deletion, data formats, places changed most often in the history. Answer: the map on half a page, up to ten findings by harm with file and line, what is good and stays, what to do first. Name what was not read.
+
+## Order of work
+
+A small job needs only the steps with "Stop", the mistakes and the signs of readiness. The person's own idea is developed, not replaced.
+
+1. Check the goal of the change and whether it is the right one.
+2. Read the surrounding code: who calls it and what it breaks.
+3. Correctness first: limits, empty input, errors, concurrency, access; then readability.
+4. Find the input that triggers the failure and try it if possible. Stop: if there is no such case, write a question, not a defect. (only if a suspicion)
+5. For each comment, give the location, the harm and a fix; separate blocking issues from matters of taste.
+
+Compare with: the goal of the change, a failing case.
+
+Usual mistakes: Thirty style comments, and the hole goes unseen; A guess stated as fact; The author is judged, not the code.
+
+Ready when: the answer holds a usable result, and what is missing is named beside it and does not replace it; The author knows what must be changed and why, and the rest is optional; The aim of the change is understood; Each fault comes with an input that triggers it; Blocking and optional issues are kept separate; It states what was not read. A step not carried out is named, not called checked.
