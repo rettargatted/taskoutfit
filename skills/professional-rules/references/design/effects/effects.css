@@ -63,6 +63,11 @@
 .fx-peek.on { clip-path: inset(0); }
 .fx-peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity var(--mid), transform var(--slow) var(--out); }
 .fx-peek img.on { opacity: 1; transform: none; }
+/*    depth: layers shift against the pointer. <div data-drift><img style="--depth: .4">…, near layers more, far less or negative */
+[data-drift] [style*="--depth"] { translate: calc(var(--px, 0) * var(--depth) * 1px) calc(var(--py, 0) * var(--depth) * 1px); }
+/*    window into a second picture: <div data-lens><img (inside)><img class="over" (outside)></div>. Open a little from the start, a finger moves it too */
+[data-lens] { position: relative; touch-action: pan-y; }
+[data-lens] > .over { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: var(--hole); mask: var(--hole); --hole: radial-gradient(circle at calc(var(--lx, 68) * 1%) calc(var(--ly, 42) * 1%), transparent var(--lens, 8rem), #000 calc(var(--lens, 8rem) + 1px)); }
 /*    label of a button that rolls: <a class="fx-roll" data-t="Book a table"><span>Book a table</span></a> */
 .fx-roll { overflow: clip; }
 .fx-roll > span { position: relative; display: block; transition: transform var(--mid) var(--both); }
@@ -99,5 +104,6 @@
   .fx-on .fx-run > div { animation: none; }
   .fx-run > button, .fx-peek { display: none; }
   .fx-roll:hover > span { transform: none; }
+  [data-drift] [style*="--depth"] { translate: none; }
 }
 @media print { .fx [data-fx], .fx-w > span { opacity: 1 !important; transform: none !important; clip-path: none !important; } }

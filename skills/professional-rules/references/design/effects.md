@@ -5,6 +5,8 @@ Ready and tested: `effects/effects.css` and `effects/effects.js` (no libraries, 
 ## How much
 One signature movement per page, the one written into the direction. Beside it: quiet arrival of a few main things, reaction of buttons and links. Three loud effects are weaker than one. Shops, forms, documents, tools: reactions only.
 
+On a page people come to look at, the object of the idea answers the mouse, not only the buttons: clay gives way under the cursor, a lamp lights what it points at, a page lifts its corner. Write that answer yourself when the idea has one; otherwise `data-drift`. `seen.mjs page` measures whether anything answers.
+
 | Want | Use | Notes |
 |---|---|---|
 | Heading arrives from behind a line | `data-words` | one or two headings, not all |
@@ -14,6 +16,8 @@ One signature movement per page, the one written into the direction. Beside it: 
 | Sentence lights up while read | `data-read` | one sentence of up to 30 words |
 | Depth of a photo, reading progress | `.fx-depth`, `.fx-progress` | pure CSS; stands still in old browsers |
 | Button drawn to the pointer, label that rolls | `data-magnet`, `.fx-roll`, `.fx-press` | main button only |
+| The whole scene listens to the mouse: near things shift more than far ones | `data-drift`, `--depth` | first choice for a first screen with one object in front of type; 2 to 4 layers, shift up to 40 px |
+| A window into a second picture: raw and baked, before and after, outside and inside | `data-lens`, `.over` | only when the second picture tells the story; works with a finger |
 | Card turns, light follows the pointer | `data-tilt`, `data-spot` | for one object or a dark surface, not for every card |
 | Picture follows the pointer over a list | `data-peek`, `data-img` | 4 to 10 rows; give the picture another place on touch |
 | Running line | `.fx-run` | has a pause button; translate its name with `data-pause`, `data-play` |
@@ -41,7 +45,7 @@ Plain CSS and the files here are enough for most pages. GSAP with ScrollTrigger:
 | What | How |
 |---|---|
 | Any place is complete | stop the scroll at random: nothing half empty |
-| Phone | 360 wide: no sideways scrolling, swipe works |
+| Phone, errors, main button, pointer | `node seen.mjs page <page> <folder>`, then look at both pictures |
 | Calm mode | reduced motion on: all content present |
 | Without the script | block it: text appears |
 | Speed | scroll with a slowed processor: no visible stutter |
