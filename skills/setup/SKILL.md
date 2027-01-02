@@ -1,7 +1,7 @@
 ---
 name: setup
 description: Sets up, changes or removes taskoutfit and connects other AI programs (Copilot, Codex, Gemini CLI, OpenCode, Cursor) or a team, moves from another plugin (superpowers, gstack and others). Use for "set up taskoutfit", "настрой taskoutfit", or when a note asks for the first setup.
-allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/setup.py" *) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/tools.py" *) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/improve.py" look) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/switching.py" look)
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/setup.py" *) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/fields.py" --list) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/tools.py" *) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/improve.py" look) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/switching.py" look)
 ---
 # Setup
 
@@ -16,7 +16,7 @@ Use the person's language and a courteous, businesslike tone: complete sentences
    Ask about the language only if the system language and the language of the conversation differ.
    "Decide yourself", an empty answer or no answer means: balanced, the language of the conversation, the recommended set, other programs left alone.
 3. If they chose to go through the parts, show one table: what it does for them, your suggestion for their work with a short reason, on or off. Let them answer in one message ("all but the briefs").
-4. If the look found something of the person's own that does the same, theirs stays and ours is switched off. Say so in one line, do not ask.
+4. If the look found something of the person's own that does the same, theirs stays and ours is switched off. Say so in one line, do not ask. If it is a whole pipeline with checks, switch off `pipeline`: the cards of professions still come by the words of a request. Sets and professions their own rules cover: `--own websites,code` (names: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/fields.py" --list`).
 5. Save: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/setup.py" apply --language "…" --pace … --work "…, …"`. If they named a folder with projects add `--projects`. Parts: `--on a,b`, `--off a,b`.
 6. Other programs, after a yes: `setup.py connect copilot,codex`. It adds one marked block after the person's own text and puts the skills into `~/.agents/skills`. Pass on every line that starts with `!`. In those programs the checks are rules the AI follows; only in Claude Code does a program watch over them.
 7. Tools for their work: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/tools.py" find "<what they do>"`. Offer at most three that they lack and will really use, one line each: what it gives, who makes it, what access it gets. None is a good answer. Install only those they say yes to, with the command from the list. A connector takes a place in every chat, so do not offer one "just in case". Their profession already has built-in methods that cost nothing until needed; only if they do the same kind of work almost every day, `tools.py packs "<profession>"` shows larger skill sets: offer at most one and say how many tokens it takes in every chat. The person signs in themselves, in the browser window of that service.

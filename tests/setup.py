@@ -67,7 +67,8 @@ assert "Unknown part" in run("apply", "--on", "nonsense", code=1)
 run("apply", "--on", "plan"); assert home.has("plan") and home.answers()["language"] == "Spanish"
 run("apply", "--off", "rules,plan,prompt,full_check,memory,tools"); lean = said(hook("SessionStart", source="startup")); assert not any(x in lean for x in ("HOW TO WORK", "tools.py", "setup.py", "use the skill"))
 run("apply", "--on", "rules,plan,prompt,full_check,memory,tools")
-run("apply", "--off", "pipeline"); assert hook("UserPromptSubmit", prompt="make me a big website please") == {}
+run("apply", "--off", "pipeline"); near = hook("UserPromptSubmit", prompt="make me a big website please")["hookSpecificOutput"]["additionalContext"]; assert "websites.md" in near and "level" not in near and "taskoutfit:worker" not in near
+run("apply", "--off", "fields"); assert hook("UserPromptSubmit", prompt="make me a big website please") == {}; run("apply", "--on", "fields")
 run("apply", "--on", "pipeline")
 
 for t in ("taskoutfit setup", "Taskoutfit setup, spend less", "настрой taskoutfit", "настрой taskoutfit, тратить меньше", "remove taskoutfit completely", "удали taskoutfit полностью", "export the taskoutfit skills for other agents", "перенеси навыки taskoutfit для других агентов"):

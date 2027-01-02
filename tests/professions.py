@@ -107,9 +107,12 @@ import fields
 hit = lambda word, text: bool(re.search(fields.stem(word), text))
 assert hit("ad", "an ad campaign") and hit("ad", "two ads") and not hit("ad", "add my address") and not hit("cat", "the category") and not hit("то", "только это")
 assert hit("plan", "planning a move") and hit("3d", "a 3d model") and hit("b/у", "куплю b/у стол") and method("plumber", "zzz") is None
-assert set(AREAS) == names | {"design"} and len({json.dumps(a["steps"]) for a in AREAS.values()}) == len(names) + 1, "every profession has an order of work of its own"
+assert set(AREAS) == names | {"design", "cover"} and len({json.dumps(a["steps"]) for a in AREAS.values()}) == len(names) + 2, "every profession has an order of work of its own"
 got = ready("plumber", "the kitchen tap is leaking")
-assert "METHOD, " in got and "Sources" not in got and "[1]" not in got and "Checks:" in got and "Other methods, open only" in got and "METHOD, " not in ready("plumber", "zzz")
+assert "Sources" not in got and "[1]" not in got and "USUAL MISTAKES: " in got and "LOOK AGAIN AT: " in got and "in silence" in got
+assert not re.search(r"history\.py|METHOD, |ORDER OF WORK|https://|/Users/|HONESTY", ready("teacher", "zzz", 2) + got), "an answer gets no paperwork"
+whole = ready("plumber", "the kitchen tap is leaking", 3)
+assert "METHOD, " in whole and "Checks:" in whole and "Other methods, open only" in whole and "METHOD, " not in ready("plumber", "zzz", 3)
 note = lambda *a: subprocess.run([sys.executable, "-B", str(HERE / "design/history.py"), *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout
 assert "Already used" not in ready("photographer", "zzz") and "history.py" not in ready("accountant", "zzz"), "only work that may differ keeps a list"
 note("add", "design", "Mill Café", "flour dust, wide serif"), note("add", "photographer", "Harbour", "hard side light")
@@ -140,6 +143,18 @@ for f in [*(HERE / "design").rglob("*")]:
         bad.append(f"design/{f.name}: text outside English, or a personal path")
 if (ROOT / "docs/PROFESSIONS.md").read_text(encoding="utf-8") != public_list():
     bad.append("docs/PROFESSIONS.md is behind the cards: python3 scripts/fields.py --page")
+# next to another pipeline: no levels and no model, the card still comes, once; what the person's own tools cover stays out
+def beside(message, sid="a"):
+    env = {**os.environ, "TASKOUTFIT_STATE": os.environ["TASKOUTFIT_HOME"], "TASKOUTFIT_CLAUDE": "/nothing"}
+    said = subprocess.run([sys.executable, str(ROOT / "scripts/taskoutfit.py")], input=json.dumps({"hook_event_name": "UserPromptSubmit", "session_id": sid, "prompt": message, "cwd": "/"}), env=env, capture_output=True, text=True, encoding="utf-8")
+    assert not said.returncode and not said.stderr, said.stderr
+    return json.loads(said.stdout)["hookSpecificOutput"]["additionalContext"] if said.stdout else ""
+subprocess.run([sys.executable, str(ROOT / "scripts/setup.py"), "apply", "--off", "pipeline,backup,skills", "--own", "websites,texts,graphic-designer"], check=True, capture_output=True)
+plan = "make a meal plan for a client with diabetes"
+assert "FIELD RULES, Dietitian" in beside(plan) and not beside(plan) and beside(plan, "b"), "a card once in a chat"
+assert not beside("build a website for a dental clinic") and not beside("logo for a bakery") and not beside("thanks, that works") and not beside("yes, go on please")
+assert "fields/data.md" in beside("clean the data in this csv and build a chart of sales") or "FIELD RULES" in beside("clean the data in this csv and build a chart of sales", "c")
+assert subprocess.run([sys.executable, str(ROOT / "scripts/setup.py"), "apply", "--own", "nobody"], capture_output=True).returncode
 print("\n".join("WRONG: " + b for b in bad))
 print(f"professions: {len(PROFESSIONS)} cards, {2 * len(rows)} messages, {len(quiet)} everyday messages, {chosen} messages on methods, errors: {len(bad)}")
 sys.exit(bool(bad))

@@ -1,12 +1,12 @@
 # Professions and tasks
 
-142 cards and 426 working methods. Each holds working rules, the approaches used in the field and when each fits, a table of checks, places with current examples and the sources. A card is chosen automatically by the wording of a request; when the wording does not settle it, the model that sets the level of checking chooses from this list. The 13 detailed rule sets for kinds of result (websites, code, data, documents and others) are in [fields](../fields) and apply alongside a card.
+142 cards and 426 working methods. Each holds working rules, the approaches used in the field and when each fits, a table of checks, places with current examples and the sources. A card is chosen automatically: by the wording of a short request, and by the least expensive model, which reads this list, for a longer one. The 13 detailed rule sets for kinds of result (websites, code, data, documents and others) are in [fields](../fields) and apply alongside a card.
 
 Cards for health, law, finance and building give general working rules. They do not replace a licensed specialist.
 
 ## What a request receives
 
-The card of the profession and the one method that fits the request. The other methods are only named, with the path to their file. A request that belongs to no profession receives nothing.
+The card of the profession and the one method that fits the request, in a short form for an answer and in full for a large task, where the other methods are named with the path to their file. A request that belongs to no profession receives nothing.
 
 ## Software and IT
 
@@ -48,7 +48,7 @@ The card of the profession and the one method that fits the request. The other m
 | [Journalist](../fields/professions/journalist.md) | Журналист | news, interviews, investigations | [News; Interview; Fact check](../fields/methods/journalist.md) | – |
 | [Editor and proofreader](../fields/professions/editor.md) | Редактор | correcting and shortening ready texts | [Structural edit; Line edit; Proofreading](../fields/methods/editor.md) | – |
 | [Translator](../fields/professions/translator.md) | Переводчик | translation and adaptation of texts and interfaces | [Translation; Localisation; Review of a translation](../fields/methods/translator.md) | – |
-| [Copywriter](../fields/professions/copywriter.md) | Копирайтер | product pages, offers, slogans | [Sales page; Headline or slogan; Product text](../fields/methods/copywriter.md) | [marketing](#marketing), [marketing-skills](#marketing-skills) |
+| [Copywriter](../fields/professions/copywriter.md) | Копирайтер | words that sell: product pages, labels, offers, slogans | [Sales page; Headline or slogan; Product text](../fields/methods/copywriter.md) | [marketing](#marketing), [marketing-skills](#marketing-skills) |
 | [Fiction writer](../fields/professions/fiction-writer.md) | Писатель | stories, novels, characters, plots | [Plot; Character; Revision of a draft](../fields/methods/fiction-writer.md) | – |
 | [Social media manager](../fields/professions/social-media.md) | SMM-менеджер | content plans, posts, comments | [Content plan; Post; Comments and crisis](../fields/methods/social-media.md) | [marketing](#marketing) |
 
@@ -63,14 +63,14 @@ The card of the profession and the one method that fits the request. The other m
 | [Event manager](../fields/professions/event-manager.md) | Организатор мероприятий | conferences, parties, weddings, meetups | [Plan of an event; Programme of the day; Budget and contractors](../fields/methods/event-manager.md) | – |
 | [Sales manager](../fields/professions/sales.md) | Менеджер по продажам | calls, offers, objections, pipeline | [Cold letter; Call or meeting; Objection](../fields/methods/sales.md) | [sales](#sales) |
 | [Account and customer success manager](../fields/professions/account-manager.md) | Менеджер по работе с клиентами | keeping clients, reviews, renewals | [Client review; Risk of leaving; Growth of an account](../fields/methods/account-manager.md) | [customer-support](#customer-support), [sales](#sales) |
-| [Market researcher](../fields/professions/market-researcher.md) | Исследователь рынка | surveys, competitors, size of a market | [Survey; Market size; Competitors](../fields/methods/market-researcher.md) | – |
+| [Market researcher](../fields/professions/market-researcher.md) | Исследователь рынка | surveys and their results, competitors, size of a market | [Survey; Market size; Competitors](../fields/methods/market-researcher.md) | – |
 | [Online shop owner and marketplace seller](../fields/professions/online-seller.md) | Продавец на маркетплейсах | product cards, orders, returns | [Product card; Unit economics; Stock and purchase](../fields/methods/online-seller.md) | [marketing-skills](#marketing-skills) |
 
 ## Business and management
 
 | Profession | По-русски | Covers | Methods | Skill sets |
 |---|---|---|---|---|
-| [Startup founder](../fields/professions/founder.md) | Основатель компании | idea, first customers, first version, investors | [Test of an idea; Presentation for investors; Financial model](../fields/methods/founder.md) | [product-management](#product-management) |
+| [Startup founder](../fields/professions/founder.md) | Основатель компании | testing an idea for a business, first customers, first version, investors | [Test of an idea; Presentation for investors; Financial model](../fields/methods/founder.md) | [product-management](#product-management) |
 | [Product manager](../fields/professions/product-manager.md) | Менеджер продукта | priorities, requirements, roadmaps | [Requirements; Priorities; Metric fell](../fields/methods/product-manager.md) | [product-management](#product-management) |
 | [Project manager](../fields/professions/project-manager.md) | Руководитель проекта | plans, deadlines, risks, status reports | [Plan; Status report; Project is late](../fields/methods/project-manager.md) | [operations](#operations) |
 | [Business analyst](../fields/professions/business-analyst.md) | Бизнес-аналитик | processes, requirements, reasons for a change | [Gathering requirements; Process; Business case](../fields/methods/business-analyst.md) | [data](#data) |
@@ -90,7 +90,7 @@ The card of the profession and the one method that fits the request. The other m
 | [Financial analyst](../fields/professions/financial-analyst.md) | Финансовый аналитик | models, budgets, valuation, forecasts | [Model; Plan and fact; Analysis of a company](../fields/methods/financial-analyst.md) | [financial-analysis](#financial-analysis) |
 | [Auditor and internal controller](../fields/professions/auditor.md) | Аудитор | checks, controls, findings | [Test of a control; Finding; Search for fraud](../fields/methods/auditor.md) | [finance](#finance), [statement-auditor](#statement-auditor) |
 | [Tax preparer](../fields/professions/tax-preparer.md) | Налоговый специалист | returns, deductions, deadlines | [Return; Letter from the tax office; Deductions](../fields/methods/tax-preparer.md) | – |
-| [Insurance specialist](../fields/professions/insurance.md) | Специалист по страхованию | comparing policies, claims, appeals | [Comparison of policies; Claim; Refusal](../fields/methods/insurance.md) | – |
+| [Insurance specialist](../fields/professions/insurance.md) | Специалист по страхованию | comparing policies, claims to an insurer, appeals | [Comparison of policies; Claim; Refusal](../fields/methods/insurance.md) | – |
 | [Credit and mortgage specialist](../fields/professions/loan-officer.md) | Кредитный специалист | comparing loans, payments, papers | [Assessment of a borrower; Comparison of loans; Package of documents](../fields/methods/loan-officer.md) | – |
 | [Payroll specialist](../fields/professions/payroll.md) | Расчёт зарплаты | pay, leave, taxes from pay | [Calculation of pay; Leave or dismissal; Error in pay](../fields/methods/payroll.md) | [human-resources](#human-resources) |
 
@@ -120,11 +120,11 @@ The card of the profession and the one method that fits the request. The other m
 
 | Profession | По-русски | Covers | Methods | Skill sets |
 |---|---|---|---|---|
-| [School teacher](../fields/professions/teacher.md) | Учитель | lessons, tasks, tests, letters to parents | [Lesson plan; Test or rubric; Talk with parents](../fields/methods/teacher.md) | [educator-toolkit](#educator-toolkit) |
+| [School teacher](../fields/professions/teacher.md) | Учитель | school classes: lessons, tasks, tests, letters to parents | [Lesson plan; Test or rubric; Talk with parents](../fields/methods/teacher.md) | [educator-toolkit](#educator-toolkit) |
 | [University lecturer](../fields/professions/university-lecturer.md) | Преподаватель вуза | courses, lectures, seminars, assessment | [Course; Lecture; Supervision or marking](../fields/methods/university-lecturer.md) | [educator-toolkit](#educator-toolkit) |
 | [Tutor](../fields/professions/tutor.md) | Репетитор | one-to-one lessons, exam preparation | [First meeting; Explanation; Exam preparation](../fields/methods/tutor.md) | [edu-student](#edu-student) |
-| [Student](../fields/professions/student.md) | Студент | study plan, notes, preparing for exams | [Study for an exam; Written work; Hard task](../fields/methods/student.md) | [edu-student](#edu-student) |
-| [Language teacher and learner](../fields/professions/language-teacher.md) | Преподаватель языка | exercises, dialogues, plan for learning a language | [Lesson; Speaking and mistakes; Words and grammar](../fields/methods/language-teacher.md) | [edu-literacy](#edu-literacy) |
+| [Student](../fields/professions/student.md) | Студент | for the learner: study plan, notes, remembering, preparing for exams | [Study for an exam; Written work; Hard task](../fields/methods/student.md) | [edu-student](#edu-student) |
+| [Language teacher and learner](../fields/professions/language-teacher.md) | Преподаватель языка | foreign languages: lessons, exercises, dialogues, learning plan | [Lesson; Speaking and mistakes; Words and grammar](../fields/methods/language-teacher.md) | [edu-literacy](#edu-literacy) |
 | [Special education teacher](../fields/professions/special-educator.md) | Коррекционный педагог | adapted tasks, individual plans, support | [Individual plan; Adaptation of a task; Behaviour](../fields/methods/special-educator.md) | [edu-inclusion](#edu-inclusion) |
 | [Course author](../fields/professions/instructional-designer.md) | Методист онлайн-курсов | online courses, lessons, quizzes | [Course design; Test questions; Screen script](../fields/methods/instructional-designer.md) | [educator-toolkit](#educator-toolkit) |
 | [Academic researcher](../fields/professions/researcher.md) | Исследователь | articles, reviews of literature, applications | [Literature review; Paper; Design of a study](../fields/methods/researcher.md) | [bio-research](#bio-research) |
@@ -157,12 +157,12 @@ The card of the profession and the one method that fits the request. The other m
 | [Architect](../fields/professions/architect.md) | Архитектор | plans of buildings, briefs, descriptions | [Concept; Check of a plan; Specification or brief](../fields/methods/architect.md) | – |
 | [Civil and structural engineer](../fields/professions/civil-engineer.md) | Инженер-строитель | loads, calculations, foundations | [Structural calculation; Crack or defect; Technical report](../fields/methods/civil-engineer.md) | – |
 | [Construction manager](../fields/professions/construction-manager.md) | Прораб | schedule, safety on site, acceptance of work | [Schedule of works; Acceptance or daily report; Changes and claims](../fields/methods/construction-manager.md) | – |
-| [Building estimator](../fields/professions/estimator.md) | Сметчик | estimates, quantities, comparison of offers | [Estimate; Quantity take-off; Comparison of offers](../fields/methods/estimator.md) | – |
+| [Building estimator](../fields/professions/estimator.md) | Сметчик | building work: estimates, quantities, comparing the prices of builders | [Estimate; Quantity take-off; Comparison of offers](../fields/methods/estimator.md) | – |
 | [Electrician](../fields/professions/electrician.md) | Электрик | wiring, choice of cable and breaker, faults | [Fault search; Plan of circuits; Test and handover](../fields/methods/electrician.md) | – |
-| [Plumber](../fields/professions/plumber.md) | Сантехник | water, drains, leaks, bathroom fittings | [Leak or blockage; Layout and choice of pipes; Pressure or hot water](../fields/methods/plumber.md) | – |
-| [Heating, ventilation and air specialist](../fields/professions/hvac.md) | Отопление и вентиляция | choice of equipment, heat loss, faults | [Choice of capacity; Poor work; Ventilation and upkeep](../fields/methods/hvac.md) | – |
+| [Plumber](../fields/professions/plumber.md) | Сантехник | water pipes, hot water, drains, leaks, bathroom fittings | [Leak or blockage; Layout and choice of pipes; Pressure or hot water](../fields/methods/plumber.md) | – |
+| [Heating, ventilation and air specialist](../fields/professions/hvac.md) | Отопление и вентиляция | heating, cooling and ventilation: cold rooms, choice of equipment, faults | [Choice of capacity; Poor work; Ventilation and upkeep](../fields/methods/hvac.md) | – |
 | [Carpenter and furniture maker](../fields/professions/carpenter.md) | Столяр | drawings, cutting lists, assembly | [Drawing and cutting list; Order of making; Wood and finish](../fields/methods/carpenter.md) | – |
-| [Mechanical engineer](../fields/professions/mechanical-engineer.md) | Инженер-механик | parts, drawings, 3D models, choice of material | [Design of a part; Strength calculation; Drawing and tolerances](../fields/methods/mechanical-engineer.md) | – |
+| [Mechanical engineer](../fields/professions/mechanical-engineer.md) | Инженер-механик | designing machine parts: drawings, 3D models, choice of material | [Design of a part; Strength calculation; Drawing and tolerances](../fields/methods/mechanical-engineer.md) | – |
 | [Electronics engineer](../fields/professions/electronics-engineer.md) | Инженер-электронщик | circuits, boards, power | [Circuit; Board layout; Search for a fault](../fields/methods/electronics-engineer.md) | – |
 | [Surveyor and map specialist](../fields/professions/surveyor.md) | Геодезист и ГИС | plots, coordinates, maps, GIS | [Plan of field work; Processing and check; Borders of a plot](../fields/methods/surveyor.md) | – |
 | [Solar and energy specialist](../fields/professions/solar-installer.md) | Солнечная энергетика | solar panels, batteries, saving energy | [Calculation of a system; Payback; Fault or low output](../fields/methods/solar-installer.md) | – |
@@ -173,13 +173,13 @@ The card of the profession and the one method that fits the request. The other m
 |---|---|---|---|---|
 | [Production engineer](../fields/professions/manufacturing-engineer.md) | Инженер производства | process, workplace, output | [Line or workplace; Defects or losses; Work instruction](../fields/methods/manufacturing-engineer.md) | – |
 | [Quality manager](../fields/professions/quality-manager.md) | Менеджер по качеству | causes of faults, control plans, complaints | [Nonconformity and action; Control plan; Audit](../fields/methods/quality-manager.md) | – |
-| [Maintenance technician](../fields/professions/maintenance-technician.md) | Техник по обслуживанию | plans of service, repair, spare parts | [Breakdown; Preventive plan; Spare parts](../fields/methods/maintenance-technician.md) | – |
+| [Maintenance technician](../fields/professions/maintenance-technician.md) | Техник по обслуживанию | machines of a company: plans of service, repair, spare parts | [Breakdown; Preventive plan; Spare parts](../fields/methods/maintenance-technician.md) | – |
 | [Work safety specialist](../fields/professions/safety-officer.md) | Охрана труда | risks, instructions, accidents | [Risk assessment; Accident; Briefing](../fields/methods/safety-officer.md) | – |
 | [Truck driver and dispatcher](../fields/professions/truck-driver.md) | Водитель грузовика | routes, hours, papers | [Plan of a trip; Inspection and loading; Documents and expenses](../fields/methods/truck-driver.md) | – |
 | [Warehouse manager](../fields/professions/warehouse.md) | Складской специалист | storage, picking, stock-taking | [Layout and picking; Stocktaking; Receiving and shipping](../fields/methods/warehouse.md) | – |
-| [Car mechanic](../fields/professions/auto-mechanic.md) | Автомеханик | faults, service, prices of repair | [Diagnosis; Service plan; Estimate or purchase check](../fields/methods/auto-mechanic.md) | – |
+| [Car mechanic](../fields/professions/auto-mechanic.md) | Автомеханик | cars: faults, service, safety, prices of repair | [Diagnosis; Service plan; Estimate or purchase check](../fields/methods/auto-mechanic.md) | – |
 | [Drone pilot](../fields/professions/drone-pilot.md) | Пилот дрона | flights, permission, shooting from the air | [Plan of a flight; Mapping; Video from the air](../fields/methods/drone-pilot.md) | – |
-| [Farmer](../fields/professions/farmer.md) | Фермер | crops, soil, animals, calendar | [Field or crop plan; Disease or pest; Animals](../fields/methods/farmer.md) | – |
+| [Farmer](../fields/professions/farmer.md) | Фермер | crops, soil, farm animals, bees, calendar | [Field or crop plan; Disease or pest; Animals](../fields/methods/farmer.md) | – |
 | [Gardener and landscape designer](../fields/professions/gardener.md) | Садовод | garden plans, plants, care | [Planting plan; Sick plant; Work by season](../fields/methods/gardener.md) | – |
 | [Environmental specialist](../fields/professions/environmental-specialist.md) | Эколог | impact, waste, carbon, reports | [Impact assessment; Emissions count; Sampling and monitoring](../fields/methods/environmental-specialist.md) | – |
 
@@ -197,7 +197,7 @@ The card of the profession and the one method that fits the request. The other m
 | [Hairdresser and beauty specialist](../fields/professions/beauty-specialist.md) | Бьюти-мастер | services, prices, clients, safety | [Consultation; Care or service protocol; Clients and prices](../fields/methods/beauty-specialist.md) | [small-business](#small-business) |
 | [Cleaning specialist](../fields/professions/cleaner.md) | Клининг | lists of work, products, stains | [Plan of cleaning; Stain; Price and offer](../fields/methods/cleaner.md) | – |
 | [Security specialist](../fields/professions/security-guard.md) | Охранник | posts, access, instructions for events | [Post instruction; Incident report; Assessment of an object](../fields/methods/security-guard.md) | – |
-| [Phone and computer repairer](../fields/professions/repairer.md) | Мастер по ремонту техники | faults, prices, receiving devices | [Diagnosis of a device; Worth repairing or not; Work with a client](../fields/methods/repairer.md) | – |
+| [Phone and computer repairer](../fields/professions/repairer.md) | Мастер по ремонту техники | phones and computers: faults, prices, receiving devices | [Diagnosis of a device; Worth repairing or not; Work with a client](../fields/methods/repairer.md) | – |
 | [Courier and local service business](../fields/professions/delivery-owner.md) | Доставка и малый сервис | orders, zones, prices, first clients | [Economics of delivery; Routes and couriers; Late or damaged order](../fields/methods/delivery-owner.md) | [small-business](#small-business) |
 
 ## Everyday tasks
@@ -206,7 +206,7 @@ The card of the profession and the one method that fits the request. The other m
 |---|---|---|---|---|
 | [Personal and family budget](../fields/professions/personal-budget.md) | Личный бюджет | spending, debts, saving | [Budget; Debt; Large purchase or aim](../fields/methods/personal-budget.md) | – |
 | [Complaint and request to a company or office](../fields/professions/complaint-letter.md) | Жалобы и возвраты | refunds, claims, appeals | [Complaint or refund; Letter to an authority; No answer](../fields/methods/complaint-letter.md) | – |
-| [Moving home](../fields/professions/moving.md) | Переезд | plan, packing, papers, movers | [Plan of a move; Company and price; Move to another country](../fields/methods/moving.md) | – |
+| [Moving home](../fields/professions/moving.md) | Переезд | moving house: plan, packing, papers, movers | [Plan of a move; Company and price; Move to another country](../fields/methods/moving.md) | – |
 | [Speeches and public speaking](../fields/professions/public-speaking.md) | Публичные выступления | toasts, talks, congratulations | [Speech or toast; Presentation; Fear and questions](../fields/methods/public-speaking.md) | – |
 | [Getting ready for an emergency](../fields/professions/emergency-planner.md) | Готовность к ЧС | power cuts, storms, supplies, family plan | [Plan of a family or office; Kit; Exercise and continuity](../fields/methods/emergency-planner.md) | – |
 | [Parent](../fields/professions/parent.md) | Родители | habits, school, screen time, difficult talks | [Behaviour or a talk; School and study; Day, activity, health](../fields/methods/parent.md) | – |

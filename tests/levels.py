@@ -49,7 +49,7 @@ ask = lambda system, content, model, seconds: intake.ask_model(content, state, m
 
 def one(case):
     text, levels, brief, reply = (*case, "")[:4]
-    level, why = r.level_of(r.labels_for(text, reply, "", ask))
+    level, why = r.level_of(r.labels_for(text, reply, ask))
     return level in levels, brief is None or intake.worth(text, reply, ask) == brief, level, why, text
 
 

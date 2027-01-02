@@ -128,13 +128,24 @@ The choice by wording uses no model. It is tested on 144 messages in `tests/fiel
 
 A separate set of 30 requests was therefore written without reference to the patterns and run through the complete choice, wording and model together. The first run gave the expected card in 22 of 30. After corrections it gave 26 of 30; this second figure is no longer from unseen requests. Two of the four differences were acceptable alternatives, two were errors.
 
-For version 0.5.0 two further sets of 50 new requests were run through the wording alone, without the model. Both the profession and the method were right in 19 of 50 and 22 of 50; in most other cases nothing was selected. The wording was then extended, and the same requests gave 39 and 42; these figures are no longer from unseen requests. When the wording selects nothing, the model that sets the level may name the card. That second step was not measured again on these requests.
+For version 0.5.0 two further sets of 50 new requests were run through the wording alone, without the model. Both the profession and the method were right in 19 of 50 and 22 of 50; in most other cases nothing was selected. The wording was then extended, and the same requests gave 39 and 42; these figures are no longer from unseen requests. When the wording selected nothing, the model that set the level could name the card.
+
+**Longer messages, 2 January 2027.** All sets above are short messages. On 40 longer ones (100 to 300 characters, English and Russian, nine of them remarks that need no card) the wording was right in 9 and named a wrong profession in 14: a conference with a photographer in the budget went to the photographer. Since 0.17.0 the least expensive model names the profession of a message of 100 characters or more:
+
+| Messages | By the words | By the model |
+|---|---|---|
+| 40, used while writing the instruction (`tests/long.txt`) | 9 | 36 |
+| 30 new ones, before some descriptions of professions were made clearer | 6 | 21 |
+| the same 30 afterwards | 6 | 26 |
+| 24 new ones, used for nothing | 5 | 20 |
+
+Only the last row and the second one predict other messages. The messages and the expected answers were written by the same model that wrote the instruction. The remaining errors are mostly neighbours, such as logistics for a warehouse; a wrong card still happens in about one message of six. One call took about half a second and $0.0008.
 
 ## Size of the professional rules
 
 A card with one method adds 1,882 characters to a request on average and 2,633 at most, without the paths to the files, measured over all 426 methods: about 470 tokens at four characters per token. Before version 0.14.0 it was 1,226 and 1,478; the difference is the choice of an approach and the list of places with current examples. In creative work up to five earlier directions are added once there are any. Simple questions receive neither.
 
-Version 0.15.0 adds the order of work. Measured over all 426 methods, without paths: card, method and order together are 2,738 characters on average at level 1 (4,126 at most), 3,536 at level 2 (5,412) and 5,115 at levels 3 and 4 (6,934), the last with two worked examples. At four characters per token that is about 680, 880 and 1,280 tokens, so more than before, once per task; no saving is claimed. In version 0.4.0 the card was a separate file that the agent had to open. The effect on the total use of a task was not measured.
+Version 0.15.0 adds the order of work. Measured over all 426 methods, without paths: card, method and order together are 2,738 characters on average at level 1 (4,126 at most), 3,536 at level 2 (5,412) and 5,115 at levels 3 and 4 (6,934), the last with two worked examples. At four characters per token that is about 680, 880 and 1,280 tokens, so more than before, once per task; no saving is claimed. Version 0.17.0 gives levels 1 and 2 a short form: 2,356 and 2,651 characters on average, 3,371 and 3,864 at most; levels 3 and 4 stay at about 5,100. In version 0.4.0 the card was a separate file that the agent had to open. The effect on the total use of a task was not measured.
 
 ## Different clients, different results
 
@@ -142,11 +153,15 @@ For version 0.14.0 three fields were tried on Haiku without tools: interior desi
 
 Design: a first run in a new chat showed that the model drawing a site did not open the rules for choosing a direction, because its instruction told it not to read field rules. The instruction was corrected. Afterwards a model that could only read files opened the three design files by itself and wrote a page; that page was looked at once, at two sizes. The complete run with the worker and the checkers was not repeated after the correction. In a separate comparison of three pages, made outside taskoutfit with the same design files, a page took 9 to 11 minutes instead of 4 and used about 30 to 55% more; no outside person judged the pages.
 
-The collector of recent sites, `fields/design/fresh.mjs`, was run on macOS on three occasions: two subjects gave six sites each, and a third run with two given addresses left out a parked domain. Windows and Linux were not tried.
+The collector of recent sites, `fields/design/fresh.mjs`, was run on macOS on three occasions: two subjects gave six sites each (the version of that time), and a third run with two given addresses left out a parked domain. Windows and Linux were not tried.
 
 **Version 0.16.0, design.** The list of strong sites, the comparison with them and the check for repeats were written outside taskoutfit and then added to it. There, on **one** website, the version with these steps was preferred to the version without them in all three blind comparisons, and cost $3.03 instead of $2.51. This is one trial, not proof that results are better in general.
 
-In taskoutfit the parts were tried one by one on macOS on 2 January 2027: the list gave 127 sites; five of them were put on one picture in 83 seconds; a demonstration page was compared with an earlier copy of itself and was reported as too close; the same page was placed among three strong sites without names. One site that showed only a question about age was let through at first; that was corrected and repeated. **Not tried:** a complete website from request to finished page with the new steps in the worker, and Windows and Linux. The score that ranks the sites is our own rule.
+In taskoutfit the parts were tried one by one on macOS on 2 January 2027: the list gave 127 sites; five of them were put on one picture in 83 seconds; a demonstration page was compared with an earlier copy of itself and was reported as too close; the same page was placed among three strong sites without names. One site that showed only a question about age was let through at first; that was corrected and repeated. Windows and Linux were not tried.
+
+**A complete website** was made once from request to finished page by 0.16.0: one page for an invented bakery, $0.78 and 4 minutes 15 seconds, the chat and the worker on Sonnet. Every step ran: examples, direction, first version, repeats, comparison, reviewer, tester, professional, corrections. **In its own comparison without names the page came fourth of four.** Its drawing was flat, its layout usual, and one statement about the bakery was invented; the correction afterwards only enlarged the drawing. The rules for the first screen, for drawings and for facts were rewritten because of this. The new rules were not tried on a complete website.
+
+**The walk over a finished page** (`seen.mjs`, 0.17.0) was developed outside taskoutfit and tried there on five pages and three HTML decks, and here on the bakery page, one picture and one search for covers, on macOS. On the bakery page it found no faults and reported that the first screen does not answer the mouse. Three works made outside taskoutfit with the same design files cost $2.57 (a site), $1.99 (a deck) and $0.66 (a cover of a video); one run each, no blind comparison. Windows, Linux and PowerPoint were not tried. The score that ranks the sites is our own rule.
 
 The weekly search was run twice: two professions, $0.14 for three finds, one of them older than a year by its own words, after which the instruction was made stricter; and design, $0.02 for two devices. Both were started by hand. Whether the finds improve later work was not measured.
 
@@ -162,6 +177,20 @@ Each of the 142 orders was written for its profession, checked by a program for 
 The examples of weak and strong work are invented, and their calculations were recomputed. A model edited the language; the strong examples and the stopping points in health, law, finance and construction were then compared with the text before the edit, and about a dozen distorted places were corrected. Practitioners of the professions did not review them. Before 0.15.0, when the chat itself did an important smaller task (level 2), the rules of the profession reached only the file for the checker and not the chat; a live trial showed this, and it was corrected. Whether the examples improve large tasks was not measured.
 
 The check of sources on 1 January 2027 found five addresses that no longer opened; four were replaced and the fifth opens in a browser. After that, of 701 addresses 580 opened and 121 refused programs or did not answer, so those 121 are unconfirmed.
+
+## Answers with and without the rules of the profession
+
+On 2 January 2027 ten realistic requests were answered by Sonnet without tools, at most 450 words, once without additions and once with the rules of level 2. Opus, told to judge as an experienced member of the profession, compared each pair without knowing which was which, twice, with the order exchanged.
+
+| Requests | Form of the rules | Rules better | No rules better |
+|---|---|---|---|
+| ten | 0.16.0: card, whole order of work, references, records | 6 | **14** |
+| the same ten | 0.17.0: short form, used in silence after the person's own facts | 13 | 7 |
+| ten new ones, other professions | 0.17.0 | 17 | 3 |
+
+**So the rules of 0.15.0 and 0.16.0 made such answers worse.** The judge named the reasons: space went to general points instead of the person's own case, and remarks about records and unperformed checks appeared in the answer. In the last row the judge preferred the rules in both orders for seven requests and disagreed with itself on three; it leaned towards the second answer. With the rules an answer cost about $0.024 instead of $0.020. The three rounds cost about $4.
+
+Limits: one answer per request, one model as the author, a model as the judge, English only, no tools, 20 of 142 professions. The requests were written by us. The full form for large tasks, the short form of level 1 and the text in other programs were not compared. In creative work two lines about earlier directions and taste are added to the short form; they were not part of the trial.
 
 ## Command guard, shorter output and continuation
 
@@ -185,7 +214,7 @@ Live runs in Claude Code on Haiku: a forced push was held before it ran; the out
 - The choice of the model in the windows of Claude Code: only `claude -p` was tried, which draws no status line and no note.
 - The team files in a real company.
 - The skills and connectors from the checked list: pages, licences and access were read, the programs were not run.
-- The effect of the 142 profession cards, 426 methods and 142 orders of work on the quality of real work. Their structure and selection were tested, and the sources of the cards; neither was reviewed by practitioners of each profession.
+- The effect of the cards, methods and orders of work on files and large tasks, and on answers in the 122 professions outside the blind comparison above. Practitioners of the professions did not review them.
 - The open skill sets listed by profession: they were read, and each installation command was run once in a separate profile without an error; the skills themselves were not used. Their constant load is an estimate.
 - Improving existing settings as a live conversation. The commands, refusals and return were tested automatically.
 - Eleven of the thirteen detailed standards on real work; only websites and 3D were tried. 3D speed on a real phone.

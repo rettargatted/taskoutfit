@@ -109,13 +109,17 @@ assert "/model fable returns" in tip("fable-x")
 assert "Work lean" in ev("b", source="startup")["hookSpecificOutput"]["additionalContext"]
 
 # control in ordinary words; the model is replaced
-# The profession named by the model counts only when the words found nothing.
-assert [n for n, _, _ in r.field_rules("прокачай мне хвост", "NORMAL LOW\nCARD: carpenter")] == ["carpenter"]
-assert r.field_rules("прокачай мне хвост", "NORMAL LOW\nCARD: none") == [] and r.field_rules("прокачай мне хвост", "NORMAL LOW") == []
-assert [n for n, _, _ in r.field_rules("write a press release", "NORMAL LOW\nCARD: carpenter")] == ["pr"]
-assert [n for n, _, _ in r.field_rules("собери таблицу в excel", "SMALL LOW\nCARD: accountant")] == ["data", "accountant"]
-assert not r.card_names("сделай сайт") and not r.card_names("write a press release") and "carpenter" in r.card_names("прокачай мне хвост")
-assert r.level_of("NORMAL HIGH\nCARD: carpenter")[0] == 2
+# The profession: by the words of a short message, otherwise a model names it; a trade only mentioned on the way brings nothing.
+names = lambda text, name=None: [n for n, _, _ in r.field_rules(text, name)]
+assert names("прокачай мне хвост", "carpenter") == ["carpenter"] and names("прокачай мне хвост", "none") == names("прокачай мне хвост") == []
+assert names("write a press release") == ["pr"] and names("собери таблицу в excel", "accountant") == ["data", "accountant"]
+never, says = lambda *a: 1 / 0, lambda answer: lambda *a: answer
+long = "I organise a one-day outdoor conference for 180 people in Lisbon. Quotes: marquee 6,800, website 900, photographer 700. Write the plan and check the budget."
+assert r.whose_work("сделай сайт", never) is None and r.whose_work("write a press release", never) is None, "no model for these"
+assert r.whose_work("прокачай мне хвост", says("carpenter")) == "carpenter" and r.whose_work("прокачай мне хвост", never) is None
+assert names(long, r.whose_work(long, says("The closest one is **event-manager**."))) == ["event-manager"]
+assert names(long, r.whose_work(long, never)) == names(long, r.whose_work(long, says("None"))) and "photographer" not in names(long, "none")
+assert "photographer.md" not in r.home.text(r.PROMPTS / "card.md")
 
 real = intake.ask_model, intake.worth, intake.draft
 note = lambda t: ev("p", prompt=t).get("hookSpecificOutput", {}).get("additionalContext", "")
@@ -163,7 +167,7 @@ os.environ["CLAUDE_PLUGIN_OPTION_BRIEF"] = "false"
 told = lambda msg: ev("p", prompt=msg)["hookSpecificOutput"]["additionalContext"]
 task_file = lambda text: Path(text.split("TASK IN FILE (read it whole first): ")[1].split("\n")[0]).read_text(encoding="utf-8")
 card = told("taskoutfit 2: make a logo for a ceramics studio in Lisbon, my idea is a cracked tile")
-assert "ORDER OF WORK" in card or "READ FIRST, whole: " in card, card
+assert "USUAL MISTAKES" in card or "READ FIRST, whole: " in card, card
 light, second, heavy = (told(f"taskoutfit {n}: make me a landing page") for n in (1, 2, 3))
 assert "websites.md" in second and "websites.md" not in heavy  # whoever works sees the rules: the chat at level 2, the agent at level 3
 assert "do it yourself in this chat" in light and "taskoutfit:worker" not in light and "websites.md" in light and "`taskoutfit:checker`" not in light
@@ -182,7 +186,9 @@ del os.environ["CLAUDE_PLUGIN_OPTION_FIELD_RULES"]
 import tools
 assert tools.packs("School teacher")[0]["name"] == "teacher" and [k["name"] for k in tools.packs("accountant")[1]] == ["month-end-closer", "finance"] and tools.packs("plumber")[1] == [] and tools.packs("zzz") == (None, [])
 # A profession card arrives as text with one method, without its sources, so nobody opens a file for it.
-for card in (told("taskoutfit 1: the kitchen tap is leaking"), task_file(told("taskoutfit 3: the kitchen tap is leaking"))):
+card = told("taskoutfit 1: the kitchen tap is leaking")
+assert "FIELD RULES, Plumber" in card and "USUAL MISTAKES: " in card and "ORDER OF WORK" not in card and "## Sources" not in card
+for card in [task_file(told("taskoutfit 3: the kitchen tap is leaking"))]:
     assert "FIELD RULES, Plumber (" in card and card.count("METHOD, ") == 1 and "Checks:" in card and "## Sources" not in card and "Other methods, open only" in card
 assert "METHOD, " not in told("taskoutfit 3: the kitchen tap is leaking")  # the worker has it, the chat does not pay for it
 os.environ["CLAUDE_PLUGIN_OPTION_WORKER_MODEL"] = "haiku"; assert 'model "haiku"' in r.orders(3) and 'model "opus"' in r.orders(4); del os.environ["CLAUDE_PLUGIN_OPTION_WORKER_MODEL"]

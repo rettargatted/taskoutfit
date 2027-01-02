@@ -36,7 +36,7 @@
 - [Journalist](professions/journalist.md): news, interviews, investigations; [methods](methods/journalist.md)
 - [Editor and proofreader](professions/editor.md): correcting and shortening ready texts; [methods](methods/editor.md)
 - [Translator](professions/translator.md): translation and adaptation of texts and interfaces; [methods](methods/translator.md)
-- [Copywriter](professions/copywriter.md): product pages, offers, slogans; [methods](methods/copywriter.md)
+- [Copywriter](professions/copywriter.md): words that sell: product pages, labels, offers, slogans; [methods](methods/copywriter.md)
 - [Fiction writer](professions/fiction-writer.md): stories, novels, characters, plots; [methods](methods/fiction-writer.md)
 - [Social media manager](professions/social-media.md): content plans, posts, comments; [methods](methods/social-media.md)
 
@@ -49,12 +49,12 @@
 - [Event manager](professions/event-manager.md): conferences, parties, weddings, meetups; [methods](methods/event-manager.md)
 - [Sales manager](professions/sales.md): calls, offers, objections, pipeline; [methods](methods/sales.md)
 - [Account and customer success manager](professions/account-manager.md): keeping clients, reviews, renewals; [methods](methods/account-manager.md)
-- [Market researcher](professions/market-researcher.md): surveys, competitors, size of a market; [methods](methods/market-researcher.md)
+- [Market researcher](professions/market-researcher.md): surveys and their results, competitors, size of a market; [methods](methods/market-researcher.md)
 - [Online shop owner and marketplace seller](professions/online-seller.md): product cards, orders, returns; [methods](methods/online-seller.md)
 
 ## Business and management
 
-- [Startup founder](professions/founder.md): idea, first customers, first version, investors; [methods](methods/founder.md)
+- [Startup founder](professions/founder.md): testing an idea for a business, first customers, first version, investors; [methods](methods/founder.md)
 - [Product manager](professions/product-manager.md): priorities, requirements, roadmaps; [methods](methods/product-manager.md)
 - [Project manager](professions/project-manager.md): plans, deadlines, risks, status reports; [methods](methods/project-manager.md)
 - [Business analyst](professions/business-analyst.md): processes, requirements, reasons for a change; [methods](methods/business-analyst.md)
@@ -72,7 +72,7 @@
 - [Financial analyst](professions/financial-analyst.md): models, budgets, valuation, forecasts; [methods](methods/financial-analyst.md)
 - [Auditor and internal controller](professions/auditor.md): checks, controls, findings; [methods](methods/auditor.md)
 - [Tax preparer](professions/tax-preparer.md): returns, deductions, deadlines; [methods](methods/tax-preparer.md)
-- [Insurance specialist](professions/insurance.md): comparing policies, claims, appeals; [methods](methods/insurance.md)
+- [Insurance specialist](professions/insurance.md): comparing policies, claims to an insurer, appeals; [methods](methods/insurance.md)
 - [Credit and mortgage specialist](professions/loan-officer.md): comparing loans, payments, papers; [methods](methods/loan-officer.md)
 - [Payroll specialist](professions/payroll.md): pay, leave, taxes from pay; [methods](methods/payroll.md)
 
@@ -96,11 +96,11 @@
 
 ## Education and science
 
-- [School teacher](professions/teacher.md): lessons, tasks, tests, letters to parents; [methods](methods/teacher.md)
+- [School teacher](professions/teacher.md): school classes: lessons, tasks, tests, letters to parents; [methods](methods/teacher.md)
 - [University lecturer](professions/university-lecturer.md): courses, lectures, seminars, assessment; [methods](methods/university-lecturer.md)
 - [Tutor](professions/tutor.md): one-to-one lessons, exam preparation; [methods](methods/tutor.md)
-- [Student](professions/student.md): study plan, notes, preparing for exams; [methods](methods/student.md)
-- [Language teacher and learner](professions/language-teacher.md): exercises, dialogues, plan for learning a language; [methods](methods/language-teacher.md)
+- [Student](professions/student.md): for the learner: study plan, notes, remembering, preparing for exams; [methods](methods/student.md)
+- [Language teacher and learner](professions/language-teacher.md): foreign languages: lessons, exercises, dialogues, learning plan; [methods](methods/language-teacher.md)
 - [Special education teacher](professions/special-educator.md): adapted tasks, individual plans, support; [methods](methods/special-educator.md)
 - [Course author](professions/instructional-designer.md): online courses, lessons, quizzes; [methods](methods/instructional-designer.md)
 - [Academic researcher](professions/researcher.md): articles, reviews of literature, applications; [methods](methods/researcher.md)
@@ -129,12 +129,12 @@
 - [Architect](professions/architect.md): plans of buildings, briefs, descriptions; [methods](methods/architect.md)
 - [Civil and structural engineer](professions/civil-engineer.md): loads, calculations, foundations; [methods](methods/civil-engineer.md)
 - [Construction manager](professions/construction-manager.md): schedule, safety on site, acceptance of work; [methods](methods/construction-manager.md)
-- [Building estimator](professions/estimator.md): estimates, quantities, comparison of offers; [methods](methods/estimator.md)
+- [Building estimator](professions/estimator.md): building work: estimates, quantities, comparing the prices of builders; [methods](methods/estimator.md)
 - [Electrician](professions/electrician.md): wiring, choice of cable and breaker, faults; [methods](methods/electrician.md)
-- [Plumber](professions/plumber.md): water, drains, leaks, bathroom fittings; [methods](methods/plumber.md)
-- [Heating, ventilation and air specialist](professions/hvac.md): choice of equipment, heat loss, faults; [methods](methods/hvac.md)
+- [Plumber](professions/plumber.md): water pipes, hot water, drains, leaks, bathroom fittings; [methods](methods/plumber.md)
+- [Heating, ventilation and air specialist](professions/hvac.md): heating, cooling and ventilation: cold rooms, choice of equipment, faults; [methods](methods/hvac.md)
 - [Carpenter and furniture maker](professions/carpenter.md): drawings, cutting lists, assembly; [methods](methods/carpenter.md)
-- [Mechanical engineer](professions/mechanical-engineer.md): parts, drawings, 3D models, choice of material; [methods](methods/mechanical-engineer.md)
+- [Mechanical engineer](professions/mechanical-engineer.md): designing machine parts: drawings, 3D models, choice of material; [methods](methods/mechanical-engineer.md)
 - [Electronics engineer](professions/electronics-engineer.md): circuits, boards, power; [methods](methods/electronics-engineer.md)
 - [Surveyor and map specialist](professions/surveyor.md): plots, coordinates, maps, GIS; [methods](methods/surveyor.md)
 - [Solar and energy specialist](professions/solar-installer.md): solar panels, batteries, saving energy; [methods](methods/solar-installer.md)
@@ -143,13 +143,13 @@
 
 - [Production engineer](professions/manufacturing-engineer.md): process, workplace, output; [methods](methods/manufacturing-engineer.md)
 - [Quality manager](professions/quality-manager.md): causes of faults, control plans, complaints; [methods](methods/quality-manager.md)
-- [Maintenance technician](professions/maintenance-technician.md): plans of service, repair, spare parts; [methods](methods/maintenance-technician.md)
+- [Maintenance technician](professions/maintenance-technician.md): machines of a company: plans of service, repair, spare parts; [methods](methods/maintenance-technician.md)
 - [Work safety specialist](professions/safety-officer.md): risks, instructions, accidents; [methods](methods/safety-officer.md)
 - [Truck driver and dispatcher](professions/truck-driver.md): routes, hours, papers; [methods](methods/truck-driver.md)
 - [Warehouse manager](professions/warehouse.md): storage, picking, stock-taking; [methods](methods/warehouse.md)
-- [Car mechanic](professions/auto-mechanic.md): faults, service, prices of repair; [methods](methods/auto-mechanic.md)
+- [Car mechanic](professions/auto-mechanic.md): cars: faults, service, safety, prices of repair; [methods](methods/auto-mechanic.md)
 - [Drone pilot](professions/drone-pilot.md): flights, permission, shooting from the air; [methods](methods/drone-pilot.md)
-- [Farmer](professions/farmer.md): crops, soil, animals, calendar; [methods](methods/farmer.md)
+- [Farmer](professions/farmer.md): crops, soil, farm animals, bees, calendar; [methods](methods/farmer.md)
 - [Gardener and landscape designer](professions/gardener.md): garden plans, plants, care; [methods](methods/gardener.md)
 - [Environmental specialist](professions/environmental-specialist.md): impact, waste, carbon, reports; [methods](methods/environmental-specialist.md)
 
@@ -165,14 +165,14 @@
 - [Hairdresser and beauty specialist](professions/beauty-specialist.md): services, prices, clients, safety; [methods](methods/beauty-specialist.md)
 - [Cleaning specialist](professions/cleaner.md): lists of work, products, stains; [methods](methods/cleaner.md)
 - [Security specialist](professions/security-guard.md): posts, access, instructions for events; [methods](methods/security-guard.md)
-- [Phone and computer repairer](professions/repairer.md): faults, prices, receiving devices; [methods](methods/repairer.md)
+- [Phone and computer repairer](professions/repairer.md): phones and computers: faults, prices, receiving devices; [methods](methods/repairer.md)
 - [Courier and local service business](professions/delivery-owner.md): orders, zones, prices, first clients; [methods](methods/delivery-owner.md)
 
 ## Everyday tasks
 
 - [Personal and family budget](professions/personal-budget.md): spending, debts, saving; [methods](methods/personal-budget.md)
 - [Complaint and request to a company or office](professions/complaint-letter.md): refunds, claims, appeals; [methods](methods/complaint-letter.md)
-- [Moving home](professions/moving.md): plan, packing, papers, movers; [methods](methods/moving.md)
+- [Moving home](professions/moving.md): moving house: plan, packing, papers, movers; [methods](methods/moving.md)
 - [Speeches and public speaking](professions/public-speaking.md): toasts, talks, congratulations; [methods](methods/public-speaking.md)
 - [Getting ready for an emergency](professions/emergency-planner.md): power cuts, storms, supplies, family plan; [methods](methods/emergency-planner.md)
 - [Parent](professions/parent.md): habits, school, screen time, difficult talks; [methods](methods/parent.md)

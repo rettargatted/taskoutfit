@@ -6,6 +6,7 @@ setup.py look                      what is already on this computer
 setup.py apply [options]           save the answers, switch the parts, check them
     --language "Spanish"  --pace economical|balanced|careful  --work "websites, letters"
     --projects <folder>   --on part,part   --off part,part
+    --own websites,lawyer  sets and professions the person's own tools already cover ("none" clears the list)
 setup.py check                     what is on
 setup.py connect <program,...>     add the rules and skills to copilot, codex, gemini, opencode, cursor
     --project <folder>             or to a repository, for a whole team and without anything personal
@@ -83,6 +84,12 @@ def apply(o, quiet=False):
     wrong = [p for p in on + off if p not in home.PARTS]
     if wrong:
         sys.exit(f"Unknown part: {', '.join(wrong)}. Parts: {', '.join(home.PARTS)}")
+    own = split(getattr(o, "own", ""))  # install.py has no such option
+    if own and own != ["none"]:
+        import fields
+        unknown = set(own) - {f["name"] for f in fields.FIELDS + fields.PROFESSIONS}
+        if unknown:
+            sys.exit(f"Unknown sets or professions: {', '.join(sorted(unknown))}. The names: fields.py --list")
     a = home.answers()
     skills = home.find_skills()
     parts = dict(a["parts"]) if isinstance(a.get("parts"), dict) else {}
@@ -92,6 +99,8 @@ def apply(o, quiet=False):
     parts.update({p: False for p in off})
     a.update(done=int(time.time()), asked=a.get("asked") or int(time.time()), parts=parts)
     a.update({k: v for k, v in (("language", o.language), ("pace", o.pace), ("work", split(o.work)), ("projects", o.projects)) if v})
+    if own:
+        a["own"] = [] if own == ["none"] else own
     home.save(a)
     if not home.PROFILE.exists():
         home.write(home.PROFILE, PROFILE)
@@ -161,7 +170,7 @@ def main():
     p.add_argument("value", nargs="?", default="")
     p.add_argument("--pace", choices=list(home.PACES))
     p.add_argument("--yes", action="store_true")
-    for name in ("language", "work", "projects", "on", "off", "topic", "project", "pin"):
+    for name in ("language", "work", "projects", "own", "on", "off", "topic", "project", "pin"):
         p.add_argument("--" + name, default="")
     o = p.parse_args()
     try:

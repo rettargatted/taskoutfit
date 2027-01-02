@@ -69,6 +69,20 @@
   });
   $('[data-spot]').forEach(e => on(e, 'pointermove', v => { const r = e.getBoundingClientRect(); e.style.setProperty('--mx', v.clientX - r.left + 'px'); e.style.setProperty('--my', v.clientY - r.top + 'px'); }));
 
+  // layers of a scene listen to the mouse anywhere over it: -50..50 from its middle
+  $('[data-drift]').forEach(e => {
+    const draw = a => { e.style.setProperty('--px', a.x.toFixed(2)); e.style.setProperty('--py', a.y.toFixed(2)); };
+    on(e, 'pointermove', v => { const r = e.getBoundingClientRect(); follow(e, {x: -((v.clientX - r.left) / r.width - .5) * 100, y: -((v.clientY - r.top) / Math.min(r.height, innerHeight) - .5) * 100}, draw); });
+    away(e, () => follow(e, {x: 0, y: 0}, draw));
+  });
+  // window into a second picture; a finger works as well as a mouse
+  $('[data-lens]').forEach(e => {
+    const draw = a => { e.style.setProperty('--lx', a.x.toFixed(2)); e.style.setProperty('--ly', a.y.toFixed(2)); };
+    state.set(e, {at: {x: 68, y: 42}});
+    const go = v => { const r = e.getBoundingClientRect(), to = {x: (v.clientX - r.left) / r.width * 100, y: (v.clientY - r.top) / r.height * 100}; if (calm.matches) draw(to); else follow(e, to, draw); };
+    e.addEventListener('pointermove', go); e.addEventListener('pointerdown', go);
+  });
+
   // a picture that travels with the pointer over a list: <ul data-peek><li data-img="a.jpg">…
   $('[data-peek]').forEach(list => {
     let box; const put = a => { box.style.transform = `translate(${a.x}px, ${a.y}px) rotate(${Math.max(-6, Math.min(6, (state.get(box).to.x - a.x) * .04))}deg)`; };

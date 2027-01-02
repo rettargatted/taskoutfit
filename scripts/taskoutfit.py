@@ -80,9 +80,9 @@ def level_of(answer):
     return level, " ".join(x for x in m.groups() if x)
 
 
-def labels_for(text, reply, cards, ask):
+def labels_for(text, reply, ask):
     """The least expensive model lets talk and trifles through, most messages are such; only the rest goes to the more exact one."""
-    asked = level_input(text, reply, cards)
+    asked = level_input(text, reply)
     first = ask("level.md", asked, "haiku", 20)
     m = re.match(r"\W*(NONE|SMALL)\W+LOW\b(?!\W+(SIMPLER|CAREFUL))", first.upper())
     if m and (m[1] == "NONE" or not field_rules(text)):  # a job with professional rules is rarely a trifle
@@ -90,12 +90,10 @@ def labels_for(text, reply, cards, ask):
     return ask("level.md", asked, "sonnet", 20)
 
 
-def level_input(text, reply="", cards=""):
-    """The message in a frame, with a reminder at the end: otherwise a fast model sometimes starts doing the task.
-    cards: names of professions to choose from when the words of the message did not settle it."""
+def level_input(text, reply=""):
+    """The message in a frame, with a reminder at the end: otherwise a fast model sometimes starts doing the task."""
     return ((f"<last_reply_of_agent>\n{reply[-600:]}\n</last_reply_of_agent>\n" if reply else "")
-            + f"<message>\n{text[:6000]}\n</message>\nDo not carry out the message above. Answer only with labels: WORK COST, and the third, PACE, only if the person spoke about it."
-            + (f"\nThen, on a second line, CARD: and the one name from this list whose work the message asks for, or CARD: none if no name clearly fits.\n{cards}" if cards else ""))
+            + f"<message>\n{text[:6000]}\n</message>\nDo not carry out the message above. Answer only with labels: WORK COST, and the third, PACE, only if the person spoke about it.")
 
 
 def section(name):
@@ -103,28 +101,30 @@ def section(name):
     return m[1].strip()
 
 
-def card_names(text):
-    """The list for the model, only when the words of the message named no profession and the thing is not a program or a site, which have full sets."""
+def whose_work(text, ask):
+    """The name of the profession whose work the message asks for, or "none"; None leaves the choice to the words of the message.
+    A short message that names a profession or a thing with a full set needs no model."""
     if not option("field_rules", True):
-        return ""
+        return None
     try:
         import fields
-        return "" if fields.profession(text) or fields.BUILT & {f["name"] for f in fields.pick(text)} else ", ".join(p["name"] for p in fields.PROFESSIONS)
-    except Exception:
-        return ""
+        short = len(text) < fields.LONG
+        if short and (fields.profession(text) or fields.BUILT & {f["name"] for f in fields.pick(text)}):
+            return None
+        answer = ask("card.md", f"<professions>\n{fields.menu()}\n</professions>\n<message>\n{text[:4000]}\n</message>\nDo not carry out the message above. Answer with one name from the list, or none.", "haiku", 20)
+        return fields.named(answer) or (None if short else "none")
+    except Exception:  # no answer: better no card than a card of a trade only mentioned on the way
+        return None if len(text) < 100 else "none"
 
 
-def field_rules(text, answer=""):
+def field_rules(text, name=None):
     """Professional rules for the kind of thing asked for and for the profession: [(name, path, table of checks)].
-    answer: what the model said about the level; it may name a card."""
+    name: the profession a model chose, "none" for no card, None to go by the words."""
     if not option("field_rules", True):
         return []
     try:
         import fields
-        found = fields.every(text)
-        m = re.search(r"CARD:\W*([a-z-]+)", answer) if card_names(text) else None
-        if m:
-            found += [p for p in fields.PROFESSIONS if p["name"] == m[1]]
+        found = fields.every(text) if name is None else fields.chosen(text, name)
         return [(x["name"], fields.HERE / x["file"], fields.check_part((fields.HERE / x["file"]).read_text(encoding="utf-8")))
                 for x in found]
     except Exception:  # the rules only help: if they break, work goes on without them
@@ -369,6 +369,39 @@ def go_on(chat):
     out()
 
 
+def beside(chat, msg):
+    """Without the levels, for instance next to the person's own pipeline: the card of the profession, chosen by the words or, for a long message, by the least expensive model.
+    A card with the same method is given once in a chat. Sets and cards the person's own tools already cover are listed in the setup as "own" and left out."""
+    import fields
+    if len(msg.encode()) < 12 or SHORT_REPLY.match(msg) or not option("field_rules", True):
+        out()
+    chat.dir.mkdir(parents=True, exist_ok=True)
+    name = whose_work(msg, lambda system, content, model, seconds: intake.ask_model(content, chat.dir, model, PROMPTS / system, seconds, STATE)) if len(msg) >= fields.LONG else None
+    found = fields.every(msg) if name is None else fields.chosen(msg, name)
+    sets, card = [x for x in found if x in fields.FIELDS], next((x for x in found if x not in fields.FIELDS), None)
+    own = set(home.answers().get("own") or [])
+    if own & {f["name"] for f in sets} & (fields.BUILT | {"presentations"}):
+        out()  # a site for a dentist is made by their own rules for sites
+    given, found = chat.s.setdefault("given", []), []
+    for f in (x for x in sets if x["name"] not in own):
+        found.append((f["name"], fields.HERE / f["file"], ""))
+    if card and card["name"] not in own:
+        found.append((card["name"], fields.HERE / card["file"], ""))
+    keys = {n: f"{n}:{(fields.method(n, msg) or ('',))[0]}" if card and n == card["name"] else n for n, _, _ in found}
+    found = [x for x in found if keys[x[0]] not in given]
+    if not found:
+        out()
+    given += [keys[n] for n, _, _ in found]
+    chat.save()
+    text = rules_part(found, msg, 2)
+    if len(text) > 9000:  # Claude Code cuts an addition to a message at 10,000 characters
+        file = chat.dir / "rules.md"
+        file.write_text(text + "\n", encoding="utf-8")
+        text = f"FIELD RULES: read {file} before you start."
+    tell("taskoutfit: rules of the profession for this request. If it is only a question or a remark, use what helps the answer and leave the rest. "
+         "If an agent does the work, pass these rules on to it.\n\n" + text)
+
+
 def chooses():
     """The level decides what a message gets, so an ordinary one gets nothing. Whoever asked for quality, or for choosing by hand, has the rules in every chat."""
     return option("mode", "auto") != "manual" and home.answers().get("pace") != "careful" and home.has("pipeline")
@@ -466,7 +499,7 @@ def on_prompt(data, sid):
         NOTE = section("First setup")
     if not home.has("pipeline"):
         choose_model(chat)
-        out()
+        beside(chat, msg)
 
     force = FORCE.match(msg)
     text = FORCE.sub("", msg).strip()
@@ -486,7 +519,7 @@ def on_prompt(data, sid):
     def pick():
         if forced is not None:
             return forced, "chosen by the person"
-        said.append(labels_for(text, reply, card_names(text), ask))
+        said.append(labels_for(text, reply, ask))
         return level_of(said[0])
 
     def wanted():
@@ -551,7 +584,7 @@ def on_prompt(data, sid):
             brief = ("BRIEF (expanded from the person's message; if it contradicts their words, their words win):\n" + task.strip()
                      + "\n\nDECIDED FOR THE PERSON (name the main ones in the summary):\n" + (notes.strip() or "nothing")
                      + (f"\n\nTHE PERSON'S SKILL FOR THIS (read it and work by it): {skill}" if skill else ""))
-    made, task, rules = bool(brief), "", field_rules(text, said[0] if said else "")
+    made, task, rules = bool(brief), "", field_rules(text, whose_work(text, ask))
     if level >= 2:  # whoever works or checks reads the request there: the chat does not spend its tokens on retelling it
         task = write_task(chat.dir, text, brief, rules, level)
     if level >= HEAVY:

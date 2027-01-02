@@ -12,7 +12,7 @@ Not "good examples": the strongest that can be found. At least two of these, and
 ## Look
 1. Open the picture of all works. Each row is one work: first screen, then two steps of scrolling. Put the rows in order from strongest to weakest. Judge what is seen, not what you guess about it: one dominant thing, contrast of scale, quality of the pictures, type with a voice, exact spacing, an idea of its own. Blank frames or a cookie window are a fault of the camera, not of the work.
 2. For the lower half of the order say what exactly the stronger ones have and it does not.
-3. Now you may be given the files of the checked work. Turn its weaknesses into ready corrections.
+3. Now you may be given the files of the checked work. Turn its weaknesses into ready corrections. If the picture itself is weak (flat, generic, a few shapes), enlarging or moving it is no correction: say what it has to become, with its light, details and place on the screen, or which type or material carries the screen instead.
 
 In a field without pictures the same order holds: the results side by side without names, the same criteria, the same demand for proof.
 

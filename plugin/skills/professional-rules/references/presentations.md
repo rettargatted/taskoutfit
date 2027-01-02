@@ -39,7 +39,7 @@ Opened and checked on 1 January 2027. Take devices and reasons, not works; a pag
 |---|---|
 | A stranger names the slide's thought at a glance [2] | show it to a person; without one, "not checked" |
 | The headings in a row make a connected story | write them out and read |
-| Nothing runs off or overlaps | an image of every slide, look at all; leave about 10% spare for another font [3] |
+| Nothing runs off or overlaps | slides in HTML: `node design/seen.mjs slides <file> <empty folder>` from the folder of these rules, outside the sandbox: all slides on one picture, what runs off, the smallest type; PowerPoint: an image of every slide. Look at all; leave about 10% spare for another font [3] |
 | No leftovers of the template (lorem, XXX, "insert") | search the text of the file |
 | Type size is not below the threshold | check in code or in the file |
 | Figures match the source | compare each, source on the slide |

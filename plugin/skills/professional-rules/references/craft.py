@@ -164,7 +164,10 @@ def plan(o):
         if other:
             print("ALREADY USED by others, do not repeat:\n" + "\n".join(f'  {r.get("project")}: {r.get("direction")}' for r in other[-10:][::-1]))
     if o.subject and o.level > 1 and home and home.has("news"):  # the weekly search keeps ready only what is really used
-        add(HOME / "samples/used.jsonl", {"area": norm(o.area), "subject": norm(o.subject)})
+        try:
+            add(HOME / "samples/used.jsonl", {"area": norm(o.area), "subject": norm(o.subject)})
+        except OSError:
+            pass  # inside a sandbox: only the weekly renewal loses a hint, the plan must come out
     full = o.level >= 3 and not low
     for k, title in (("short" if not full else "deep", "FULL CYCLE fits" if full else "SHORT CHECK is enough"),):
         if spec.get(k):
