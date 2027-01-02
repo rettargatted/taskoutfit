@@ -31,6 +31,8 @@ For the person who approves its installation. Every statement below can be verif
 | the same folder, `last` | for each project folder the last request and the end of the last answer of up to three chats, for 30 days, readable only by your user. `taskoutfit off continuation` stops this |
 | the same folder, `history.jsonl` | for creative work: the name of the client or project and the direction chosen, in a few words, so that two clients do not receive the same solution. It stays on your computer; the last five entries of the same field are shown to the model with such a task. `fields/design/history.py forget <project>` removes a project |
 | the same folder, `taste.jsonl` | for creative work: what you or a client accepted or refused and why, in a few words, with the name of the project or client. It stays on your computer; the last twelve entries of your own taste are shown to the model with such a task, to be used only when the work is for yourself |
+| the same folder, `samples` and `works` | for design work: the list of strong public sites, pictures of them, and the colours, fonts, layout, idea and first screen of pages made for your projects, so that two projects do not look alike. It stays on your computer; names of projects that are too similar are shown to the model |
+| the same folder, `news.json` and `samples/used.jsonl` | only while the weekly search is on: the fields of your tasks with dates, without the tasks, and what was found |
 | the temporary folder of your user | the full text of an output that was shortened |
 | `~/.agents/skills` | five skills, only if you connect another program. An existing skill with the same name is preserved |
 | the rules file of a connected program, for example `~/.codex/AGENTS.md` | one block between `taskoutfit:start` and `taskoutfit:end` |
@@ -59,7 +61,8 @@ The code shows that a difference was displayed, not who approved it: the assista
 - Once in a while, at the start of a chat, a short job that makes the weekly copy of settings and removes old task files.
 - In a checked job, agents of Claude Code. The ones that check can read files, run commands and search the web; the worker can also edit files. **Claude Code's own permission prompts apply to all of them.** They are told not to send, publish, pay or delete for good. That is an instruction, not a lock: the lock is your permission settings.
 - To look at a page, a browser that is already installed, with an empty temporary profile.
-- For a design task the assistant may run `fields/design/fresh.mjs`: it reads three public galleries and opens up to nine recent sites in the same kind of browser, with downloads refused, and saves one picture of them. It gives no consent to cookies and types nothing. The sites see an ordinary visit from your address.
+- For a design task the assistant may run `fields/design/fresh.mjs`: it opens up to nine recent sites in the same kind of browser, with downloads refused, and saves one picture of them. The sites come from the list that `pool.mjs` makes from two public galleries, or, without it, from two other galleries. `work.mjs` opens the finished page in the same way. It gives no consent to cookies and types nothing. The sites see an ordinary visit from your address.
+- The weekly search, **off until you switch it on** with `taskoutfit on weekly search`: once a week, at the start of a chat, in the background, `scripts/news.py` runs the two design scripts above and at most three `claude` calls with a limit of $0.25 each. Two of them may search the web, one may read one picture; no other tool is given to them. What they find is text from the internet: it is stripped of addresses, commands and markup, shortened, marked as unreviewed, and outside creative work it is not used until you keep it. `taskoutfit off weekly search` stops it.
 
 In other programs it depends on how taskoutfit was added:
 
@@ -68,7 +71,7 @@ In other programs it depends on how taskoutfit was added:
 
 ## Sends
 
-What your AI program sends to its own provider, and the ordinary requests to the sites that `fresh.mjs` opens; your request and your files are not in them. In Claude Code that includes the message and project facts above, for the choice of checks and the brief. What looks like a key or password is masked first; a mask can miss something, so do not paste secrets into any chat.
+What your AI program sends to its own provider, and the ordinary requests to the sites that the design scripts open; your request and your files are not in them. The weekly search, if you switched it on, sends the name of the profession and the date. In Claude Code that includes the message and project facts above, for the choice of checks and the brief. What looks like a key or password is masked first; a mask can miss something, so do not paste secrets into any chat.
 
 ## Updates
 

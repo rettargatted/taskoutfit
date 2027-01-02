@@ -169,6 +169,7 @@ Open the one file that fits the task, two at most, and the card of the professio
         "references/professions.md": "# Professions\n\n" + field_rules.by_group("- [{title}]({file}): {about}; [methods](methods/{name}.md)") + "\n",
         "references/measure.mjs": (field_rules.HERE / "measure.mjs").read_text(encoding="utf-8"),
         **{f"references/{f.relative_to(field_rules.HERE).as_posix()}": f.read_text(encoding="utf-8") for f in sorted((field_rules.HERE / "design").rglob("*")) if f.suffix in (".md", ".py", ".mjs", ".js", ".css", ".svg", ".html")},
+        **{f"references/{n}": (field_rules.HERE / n).read_text(encoding="utf-8") for n in ("craft.py", "compare.md", "areas/design.json")},
         **{f"references/{f['file']}": (field_rules.HERE / f["file"]).read_text(encoding="utf-8") for f in field_rules.FIELDS + field_rules.PROFESSIONS},
         **{f"references/methods/{p['name']}.md": (field_rules.HERE / "methods" / f"{p['name']}.md").read_text(encoding="utf-8").rstrip() + "\n" + field_rules.order(p["name"]) for p in field_rules.PROFESSIONS}}
     return out

@@ -1,0 +1,82 @@
+{
+ "design": {
+  "accept": [
+   "the idea is recognised in a second with the logo covered",
+   "next to the three strongest works it does not look weaker in scale, pictures, type or movement",
+   "the client next door could not use it unchanged",
+   "fewer than three of palette, fonts, layout, effects and idea repeat an earlier work",
+   "the main action can be reached at any moment of scrolling, on a phone too",
+   "on a phone and a desktop: no errors, nothing cut off, no sideways scroll, readable contrast"
+  ],
+  "against": "the strongest recent works of the same field, chosen by rule: top award, a second jury, jury score, age under two years, same task",
+  "cached": "$HOME_DATA/samples/sheets/{subject}.jpg",
+  "steps": {
+   "taste": {
+    "do": "follow what this person or client accepted and refused",
+    "cost": "free"
+   },
+   "samples": {
+    "do": "look at the picture of the strongest works for this subject (kept for a week); write down three devices and why they work",
+    "run": "node {here}/design/fresh.mjs {subject} {folder}",
+    "cost": "model",
+    "from_level": 2,
+    "from_level_cached": 1,
+    "when": [],
+    "keep_when_low": true
+   },
+   "sector": {
+    "do": "the person brought an idea: it stays. In one or two searches find the best that was ever done with this idea anywhere, name what makes it strong, and raise the idea with that",
+    "cost": "model",
+    "from_level": 3,
+    "when": [
+     "idea"
+    ]
+   },
+   "direction": {
+    "do": "choose the look with sections 1, 4, 5 and 6 of {here}/design/direction.md, movement from effects.md",
+    "cost": "model"
+   },
+   "repeats": {
+    "do": "before showing: compare the finished page with earlier works by colours, fonts, layout, effects and idea",
+    "run": "node {here}/design/work.mjs check {result} \"{project}\" \"<idea in 3 to 6 words>\" --save",
+    "cost": "free"
+   },
+   "comparison": {
+    "do": "after the page works: one picture, rows without names, this work among the three strongest; the reviewer gets the picture and {here}/compare.md",
+    "run": "node {here}/design/work.mjs compare {result} {subject} {folder}",
+    "cost": "model",
+    "from_level": 3
+   },
+   "record": {
+    "do": "note the direction, so that the next project differs",
+    "run": "python3 {here}/design/history.py add design \"{project}\" \"<idea, type, palette, layout, movement in 5 to 12 words>\"",
+    "cost": "free"
+   }
+  },
+  "rounds": {
+   "1": 0,
+   "2": 1,
+   "3": 1,
+   "4": 2
+  },
+  "stop": "the reviewer names nothing important, or the last round did not move the work up in the order",
+  "unlike": [
+   "palette",
+   "fonts",
+   "layout",
+   "effects",
+   "idea"
+  ],
+  "never_twice": [
+   "fonts"
+  ],
+  "errors": [
+   "the first idea and palette everyone gets for this subject",
+   "pictures drawn so poorly that they spoil a strong layout",
+   "movement added to everything instead of one thing that carries the idea",
+   "polishing details while the first screen is forgettable"
+  ],
+  "deep": "people come to look at it, it is for a client or will be published, or it is hard to change later",
+  "short": "it is a trial, a tool for daily use, one element, or a change to a thing whose look is already settled"
+ }
+}

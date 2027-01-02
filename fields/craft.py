@@ -14,11 +14,14 @@ import argparse, datetime, json, os, re, shlex, shutil, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-try:  # the folder the rest of taskoutfit uses; without the scripts beside it, the usual one
+try:  # the folder the rest of taskoutfit uses
     sys.path.insert(0, str(HERE.parent / "scripts"))
-    from home import HOME as USUAL
-except ImportError:
-    USUAL = "~/.claude/taskoutfit"
+    import home
+    USUAL = home.HOME
+except ImportError:  # no scripts beside it: the same rule as in scripts/home.py
+    home, USUAL, ALONE = None, Path(os.environ.get("CLAUDE_CONFIG_DIR") or "~/.claude").expanduser() / "taskoutfit", Path("~/.taskoutfit/data").expanduser()
+    if not os.environ.get("CLAUDE_CONFIG_DIR") and not (USUAL / "setup.json").exists() and ((ALONE / "setup.json").exists() or not USUAL.parent.is_dir()):
+        USUAL = ALONE
 finally:
     sys.path.pop(0)
 HOME = Path(os.environ.get("TASKOUTFIT_HOME") or USUAL).expanduser()
@@ -99,21 +102,26 @@ def work(o):
     keys = spec.get("unlike", [])
     if not keys:
         print("repeats are not a fault in this area"); return
-    bad, seen = [], {}
+    bad, seen, twice = [], {}, {}
     for r in rows(f):
         if norm(r.get("area", "")) == norm(o.area) and norm(r.get("project", "")) != norm(o.project):
             seen[norm(r["project"])] = r
     for r in list(seen.values())[-20:]:
         got = {k: alike(mine.get(k), r.get("traits", {}).get(k)) for k in keys}
         same = [k for k, v in got.items() if v is not None and v >= SAME.get(k, .5)]
+        for k in spec.get("never_twice", []):
+            if k in same:
+                twice.setdefault(k, r["project"])
         if len(same) >= 2:
             bad.append((len(same), r, same))
     bad.sort(key=lambda x: -x[0])
     for n, r, same in bad[:3]:
         print(f'{"TOO CLOSE" if n >= 3 else "partly alike"} to "{r["project"]}": same {", ".join(same)}' + (f'; look: {r["picture"]}' if r.get("picture") else ""))
-    if not bad:
+    for k, name in twice.items():
+        print(f'CHANGE {k}: already used in "{name}", even if the rest is different')
+    if not bad and not twice:
         print(f"no repeats among {len(seen)} earlier works")
-    elif bad[0][0] >= 3:
+    elif bad and bad[0][0] >= 3:
         print(f"change until fewer than 3 of {len(keys)} are the same: start with the idea and the layout, not with the shade")
     if o.save:
         pic = ""
@@ -127,7 +135,7 @@ def work(o):
 # ---- which steps ----
 def plan(o):
     spec, who = area(o.area), {"me": "me", "client": o.project}.get(o.who)
-    fill = {"here": HERE.parent, "subject": o.subject or "best", "project": o.project, "folder": "<empty folder>", "result": "<result>"}
+    fill = {"here": HERE, "subject": o.subject or "best", "project": o.project, "folder": "<new empty temporary folder, outside the project>", "result": "<result>"}
     put = lambda t, quote=False: re.sub(r"\{(\w+)\}", lambda m: (str(fill.get(m[1], m[0]))), t)
     facts = {o.change, o.who, *(["idea"] if o.idea else [])}
     cached = put(spec.get("cached", "")).replace("~", str(Path.home()), 1).replace("$HOME_DATA", str(HOME))
@@ -155,7 +163,7 @@ def plan(o):
             print("THIS PROJECT already has a look, keep it: " + str(own[-1].get("direction")))
         if other:
             print("ALREADY USED by others, do not repeat:\n" + "\n".join(f'  {r.get("project")}: {r.get("direction")}' for r in other[-10:][::-1]))
-    if o.subject and o.level > 1:  # the weekly refresh keeps ready only what is really used
+    if o.subject and o.level > 1 and home and home.has("news"):  # the weekly search keeps ready only what is really used
         add(HOME / "samples/used.jsonl", {"area": norm(o.area), "subject": norm(o.subject)})
     full = o.level >= 3 and not low
     for k, title in (("short" if not full else "deep", "FULL CYCLE fits" if full else "SHORT CHECK is enough"),):
