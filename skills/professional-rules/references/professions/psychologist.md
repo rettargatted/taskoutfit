@@ -8,6 +8,10 @@ Supports qualified staff and gives general information; it is not a diagnosis or
 - An exercise: when, steps, how long, what to do if it gets worse.
 - Session data is not entered into an AI program; examples are invented and marked so.
 
+## Approach: by the case
+
+- Danger to life first. Then the person's goal; the method is chosen by the difficulty with evidence and by what suits them. No improvement in an agreed time: change the plan.
+
 ## Checks
 
 | What | How |
@@ -15,6 +19,12 @@ Supports qualified staff and gives general information; it is not a diagnosis or
 | Safe | What happens if a reader is in crisis on this page |
 | Claims | Each on a study or guideline, without "cures" |
 | Words | Without blame and labels |
+
+## Where to look
+
+- [APA Division 12](https://div12.org/treatments/): treatments with evidence
+- [NICE, mental health](https://www.nice.org.uk/guidance/conditions-and-diseases/mental-health-behavioural-and-neurodevelopmental-conditions): recommendations
+- [APA code](https://www.apa.org/ethics/code): limits
 
 ## Sources
 

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Effects</title>
+<script>document.documentElement.classList.add('fx')</script>
+<link rel="stylesheet" href="effects.css"><script src="effects.js" defer></script>
+<style>
+*{box-sizing:border-box;margin:0}body{font:18px/1.5 system-ui,sans-serif;background:#e9ecea;color:#14231d}section,header{padding:clamp(4rem,12vw,9rem) 6vw}
+h1{font-size:clamp(3rem,13vw,12rem);line-height:.9;letter-spacing:-.05em}h2{font-size:clamp(2rem,6vw,5rem);line-height:1;letter-spacing:-.03em;margin-bottom:2rem}a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}.card{background:#14231d;color:#e9ecea;padding:2rem;min-height:14rem}.pic{display:block;width:100%;height:100%;object-fit:cover}
+.stage{display:grid;place-items:center}.win{position:absolute;inset:0;background:url(a.svg) center/cover}.win+h2{position:relative;color:#fff}.strip .stage{display:flex;align-items:center}.fx-strip{padding:0 6vw}.fx-strip a{flex:none;width:min(24rem,70vw);height:60vh;background:#d8573a;color:#fff;padding:2rem;font-size:2rem}
+.read{font-size:clamp(1.6rem,4vw,3.4rem);line-height:1.2;max-width:22ch}.btn{display:inline-block;background:#14231d;color:#fff;padding:1rem 2rem;text-decoration:none}li{list-style:none;border-bottom:1px solid;padding:1.4rem 0;font-size:2rem}ul{padding:0}
+</style></head><body><div class="fx-progress"></div>
+<header><h1 data-words>Effects that <em>stay</em> quiet</h1></header>
+<section><h2 data-words>Arrival</h2><div class="grid" data-fx-group="rise"><div class="card">One</div><div class="card">Two</div><div class="card">Three</div></div><div style="height:60vh;margin-top:1rem" data-fx="wipe"><img class="pic" src="a.svg" alt="Hills"></div></section>
+<section data-scene style="--screens:2.5;padding:0"><div class="stage"><div class="win fx-open" style="--from:0;--to:.7"></div><h2>A window opens</h2></div></section>
+<section><p class="read" data-read>A sentence lights up word by word at the speed of the person who reads it, and never hurries them.</p></section>
+<section data-scene class="strip" style="--screens:3;padding:0"><div class="stage"><div class="fx-strip"><a href="#1">One</a><a href="#2">Two</a><a href="#3">Three</a><a href="#4">Four</a><a href="#5">Five</a><a href="#6" id="last">Six</a></div></div></section>
+<section><h2>Pointer</h2><p><a class="btn fx-roll fx-press" data-magnet href="#x" id="mag"><span>Book a table</span></a></p><br><div class="grid"><div data-tilt id="tilt"><div class="card">Tilt</div></div><div class="card" data-spot id="spot">Light</div></div><ul data-peek id="peek"><li data-img="a.svg"><a class="fx-line" href="#a">Hills</a></li><li data-img="a.svg"><a class="fx-line" href="#b">Evening</a></li></ul></section>
+<div class="fx-run" style="font-size:3rem;padding:1rem 0"><div><span>fresh bread</span><span>warm coffee</span><span>open till nine</span></div></div>
+<section><div class="fx-depth" style="height:70vh"><img class="pic" src="a.svg" alt=""></div></section>
+</body></html>

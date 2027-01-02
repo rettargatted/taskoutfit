@@ -8,6 +8,12 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 - Structure, pipes and air have a place from the first plan.
 - Local codes win; drawings for building are signed by a licensed architect or engineer.
 
+## Approach: differs by client
+
+- The site, the sun, the wind, the neighbours and the way people will live there give the idea; the style is a consequence. Two plots never get one house.
+- A small budget: a simple volume with one strong place. Compare three volumes on the site before plans.
+- Law and structure set the limits before the image.
+
 ## Checks
 
 | What | How |
@@ -15,6 +21,12 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 | Dimensions | Chains add up; plan, section and front agree |
 | Rules | Table: norm, clause, required, in the project |
 | Walk | With a pram, furniture, shopping, in the dark |
+
+## Where to look
+
+- [ArchDaily](https://www.archdaily.com/): projects with plans and sections
+- [Dezeen](https://www.dezeen.com/architecture/): current buildings
+- [ICC](https://www.iccsafe.org/): U.S. codes, local version first
 
 ## Sources
 

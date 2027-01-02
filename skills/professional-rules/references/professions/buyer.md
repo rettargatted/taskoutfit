@@ -6,6 +6,11 @@
 - Used car: history by VIN, look by an independent mechanic, cold start, papers equal to the seller. A U.S. dealer must show a Buyers Guide [1].
 - Payment by gift card, code or transfer to a stranger is a sign of fraud.
 
+## Approach: by the case
+
+- First what it is for and what it must not lack, each point yes or no. Then compare only what passes all. Rare use: borrow or buy used.
+- No thing passes: say so and name the point, no "nearly".
+
 ## Checks
 
 | What | How |
@@ -13,6 +18,12 @@
 | Two finalists | What you lose with each |
 | Return | Days, state, who pays |
 | Seller | Name, address, reviews outside their site |
+
+## Where to look
+
+- [RTINGS](https://www.rtings.com/): measurements of electronics
+- [Consumer Reports](https://www.consumerreports.org/): tests, partly paid
+- [CPSC recalls](https://www.cpsc.gov/Recalls): safety
 
 ## Sources
 

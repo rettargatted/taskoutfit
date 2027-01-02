@@ -6,6 +6,10 @@
 - Service plan by risk and hours of work: what, how often, how long, part, who.
 - Microwave ovens, compressors and gas are for specialists.
 
+## Approach: by the case, within the rules
+
+- Failure is dear and gives signs: by condition. Wears by time: by plan. Cheap and doubled: after failure. The maker's manual goes before habit.
+
 ## Checks
 
 | What | How |
@@ -13,6 +17,12 @@
 | Under load | A full cycle after repair |
 | Cause | Why the part failed, not only that it did |
 | Spares | Time of delivery against cost of standing still |
+
+## Where to look
+
+- [Reliabilityweb](https://reliabilityweb.com/): methods
+- [OSHA, lockout](https://www.osha.gov/control-hazardous-energy): safe isolation
+- [SKF support](https://www.skf.com/group/support): bearings and their faults
 
 ## Sources
 

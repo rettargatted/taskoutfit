@@ -32,6 +32,10 @@ Access; settings; dependencies; encryption; injection; design; sign-in; integrit
 
 Ownership of a record is checked on every access, not only at sign-in. An address given by a user must not lead into the internal network. A secret that got into a shared repository is replaced first, and only then is the history cleaned [6].
 
+## Approach: by the case
+- Once and for oneself: a short script. Every day: errors, repeats and a log. For other people: installation, messages in plain words, tests of the main paths.
+- A library exists, is maintained and small: take it. It would bring much for one function: write the function.
+
 ## Checks
 The words "works" and "fixed" come only after running it in this same job [5].
 
@@ -44,6 +48,12 @@ The words "works" and "fixed" come only after running it in this same job [5].
 | A second run spoils nothing | run it twice |
 | No secrets | `grep -rniE "token|secret|password|api_key"` over what changed |
 | Nothing extra | reread the diff, remove everything the task is solved without |
+
+## Where to look
+Examples as they are today. Take the principle, not the text, code or pictures.
+- [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/): the accepted defence
+- [Refactoring.Guru](https://refactoring.guru/refactoring): named problems and steps
+- [GitHub trending](https://github.com/trending): how active projects do it
 
 ## Sources
 1. google.github.io/eng-practices, What to look for in a code review.

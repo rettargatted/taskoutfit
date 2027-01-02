@@ -6,6 +6,10 @@
 - After an accident: help, keep the place, facts, causes in the system, measures with dates.
 - In the U.S. a death is reported to OSHA within 8 hours; hospital stay, amputation or loss of an eye within 24 [2].
 
+## Approach: by the case, within the rules
+
+- Remove the danger, replace it, guard it, change the order, and only last protective equipment. After an accident: causes in the system, not the guilty one.
+
 ## Checks
 
 | What | How |
@@ -13,6 +17,12 @@
 | On site | Measures seen in work, not on paper |
 | Law | Local norm, clause, date |
 | Understood | A worker explains when to stop |
+
+## Where to look
+
+- [OSHA](https://www.osha.gov/): rules in the U.S.
+- [NIOSH](https://www.cdc.gov/niosh/): research and limits
+- [HSE guidance](https://www.hse.gov.uk/guidance/): assessment by field
 
 ## Sources
 

@@ -31,6 +31,11 @@
 18. A/B test: work out the sample size in advance and do not stop at the first significance [6]. The order of size: with 3% buying, a growth of one fifth can be seen from about 14 thousand visitors per version [8]. One difference at a time, and beside it a metric that must not get worse. Few visitors: change boldly and look at quality instead of pretending to have statistics.
 19. Guide figure for a free sign-up: 1.5–5% of visitors, about 3% on average [7].
 
+## Approach: differs by client
+- What the buyer knows decides the entry: does not see the problem, their situation; compares, the difference; is ready, the offer and terms.
+- The voice and the main idea come from this client's customers, letters and history. Read three rivals to sound different from them. Two or three ideas from different sides before one is written out.
+- People search for it: search. They do not know it: pictures and video. They were here already: a letter or a reminder with another argument.
+
 ## Checks
 | Criterion | How |
 |---|---|
@@ -39,6 +44,13 @@
 | Every claim is confirmed | a list "claim, source" |
 | No empty adjectives | strike them out and compare |
 | There is one action and it works | press it |
+
+## Where to look
+Examples as they are today. Take the principle, not the text, code or pictures.
+- [Meta Ad Library](https://www.facebook.com/ads/library/): what is shown now in this field
+- [Google Ads Transparency](https://adstransparency.google.com/): the same for Google
+- [Really Good Emails](https://www.reallygoodemails.com/): letters by purpose
+- [Baymard](https://baymard.com/blog): research on shops
 
 ## Sources
 1. Eric Migicovsky, Y Combinator Startup School.
