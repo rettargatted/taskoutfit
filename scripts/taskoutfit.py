@@ -176,10 +176,16 @@ def rules_part(rules, text):
     return "\n\n".join(parts)
 
 
+def artist(name):
+    """The first draft decides the look, so the choice of a direction belongs to whoever draws it, not to the agent that checks."""
+    import fields
+    return section("First draft").replace("{design}", str(fields.HERE / "design")).replace("{earlier}", fields.earlier(name).strip().replace("\n", " "))
+
+
 def orders(level, task="", names=(), on=""):
     if level >= HEAVY:
         looks = {x.strip().lower() for x in option("first_draft_for", "websites, 3d, presentations").split(",")} & set(names)
-        how = (section("First draft") + "\n\n" if looks else "") + section("Handover")
+        how = (artist(min(looks)) + "\n\n" if looks else "") + section("Handover")
     else:
         how = section("Alone") + ("\n" + section("Second look") if level == 2 else "")
     model = option("full_worker_model", "opus") if level == FULL else option("worker_model", "sonnet")

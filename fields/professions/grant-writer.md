@@ -6,6 +6,11 @@
 - Answer in the order and the words of the assessor's criteria [1].
 - In the U.S. a donor needs a written acknowledgment for a gift of $250 or more [2].
 
+## Approach: by the case
+
+- The fund's words and criteria are the plan of the text. Two funds get two applications: another aim, other proof, the same facts.
+- A weak match: do not apply, write to the coordinator first.
+
 ## Checks
 
 | What | How |
@@ -13,6 +18,12 @@
 | Score it | By the funder's own scale, as a stranger |
 | Arithmetic | Budget adds up in tables and text |
 | Submission | Registrations, attachments, signature, time zone, a day early |
+
+## Where to look
+
+- [Grants.gov](https://www.grants.gov/): U.S. federal calls
+- [EU Funding and Tenders](https://ec.europa.eu/info/funding-tenders/opportunities/portal/): EU calls
+- [Candid](https://candid.org/): private funds and whom they supported
 
 ## Sources
 

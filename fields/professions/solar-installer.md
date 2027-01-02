@@ -8,6 +8,10 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 - Battery: what must work in a cut, how many hours, which peak.
 - Roof strength, fire access, permits and connection are for licensed people.
 
+## Approach: by the case, within the rules
+
+- Yearly use and the tariff first, the roof second, the number of panels third. Bill paid by hour: a battery may help, count it. Old roof: repair first.
+
 ## Checks
 
 | What | How |
@@ -15,6 +19,12 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 | Calculator | Output within a sensible range of the offer |
 | Offers | Same power, same guarantees, all works included |
 | Return | With a pessimistic tariff too |
+
+## Where to look
+
+- [PVWatts](https://pvwatts.nrel.gov/): yield by address
+- [NREL](https://www.nrel.gov/solar/): research and prices
+- [Global Solar Atlas](https://globalsolaratlas.info/): sun by country
 
 ## Sources
 

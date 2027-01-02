@@ -8,6 +8,10 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 - Anything that burns needs its own air, a flue and a carbon monoxide alarm [1].
 - Refrigerant, gas and electric connection are for certified people.
 
+## Approach: by the case, within the rules
+
+- Insulation and air leaks before power. Then the load by calculation, then the kind: ducts exist, one room, cold winters. Weak work: air flow before refrigerant.
+
 ## Checks
 
 | What | How |
@@ -15,6 +19,12 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 | Rooms | Sum of heat loss against power with a small reserve |
 | Noise and drain | Outside unit, night, water from it |
 | Yearly cost | At local prices, with service |
+
+## Where to look
+
+- [ENERGY STAR](https://www.energystar.gov/saveathome/heating-cooling): choice and use
+- [ACCA manuals](https://www.acca.org/standards/technical-manuals): calculation of load
+- [ASHRAE](https://www.ashrae.org/technical-resources/standards-and-guidelines): ventilation
 
 ## Sources
 

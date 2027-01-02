@@ -6,6 +6,11 @@
 - For a trip one page: times, addresses, booking numbers, contacts, second option.
 - Letters in another's name are drafts until they approve; private matters go to no one else.
 
+## Approach: by the case
+
+- Learn the manager's priorities for the week: the calendar follows them, not who asked first.
+- A short question: prepare the answer, not the question. Delicate: to them alone.
+
 ## Checks
 
 | What | How |
@@ -13,6 +18,11 @@
 | Actions | Each has one name and one date |
 | Calendar | No overlaps, time zones checked |
 | Names and titles | Exact spelling |
+
+## Where to look
+
+- [Google Calendar Help](https://support.google.com/calendar): time zones, shared calendars
+- [timeanddate](https://www.timeanddate.com/worldclock/meeting.html): a time that suits all zones
 
 ## Sources
 

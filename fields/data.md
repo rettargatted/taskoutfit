@@ -30,6 +30,10 @@
 19. Labels next to lines instead of a legend, up to 10 grid lines [1]. No depth, shadows or second axis.
 20. Meaning is not carried by colour alone. One accent, on what the heading is about.
 
+## Approach: by the case
+- One question: one number and one chart. Regular look: a board of few metrics with a threshold for each. A dispute: the calculation open step by step.
+- For a manager the conclusion first, for a specialist the method, for the public one picture without terms.
+
 ## Checks
 | Criterion | How |
 |---|---|
@@ -41,6 +45,12 @@
 | The chart heading follows from the data | look at the image and read it aloud |
 | The chart is clear in greyscale | an image without colour |
 | Source and date of the data are given | yes |
+
+## Where to look
+Examples as they are today. Take the principle, not the text, code or pictures.
+- [Guidance on charts](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/): choice and form of a chart
+- [Forecasting: Principles and Practice](https://otexts.com/fpp3/): forecasts
+- [scikit-learn pitfalls](https://scikit-learn.org/stable/common_pitfalls.html): errors of evaluation
 
 ## Sources
 1. analysisfunction.civilservice.gov.uk, guidance on charts and tables.

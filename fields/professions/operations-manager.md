@@ -6,6 +6,10 @@
 - Three to five measures with an owner and a limit at which someone acts.
 - Try a change on a small part, compare, then spread.
 
+## Approach: by the case
+
+- Queue at one step: widen only it. Errors: remove the cause where it arises. Irregular demand: flexible shifts before stock.
+
 ## Checks
 
 | What | How |
@@ -13,6 +17,12 @@
 | Follow the instruction | A newcomer does it without help |
 | Before and after | Same measure, same period |
 | Side effects | What got worse elsewhere |
+
+## Where to look
+
+- [Lean Enterprise Institute](https://www.lean.org/explore-lean/): waste and flow
+- [ASQ](https://asq.org/quality-resources): tools for causes
+- [HBR, operations](https://hbr.org/topic/subject/operations-and-supply-chain-management): cases
 
 ## Sources
 

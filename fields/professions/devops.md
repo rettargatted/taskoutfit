@@ -6,6 +6,12 @@
 - An incident review names causes in the system, not guilty people, and ends with actions that have an owner and a date [2].
 - Secrets live in a secret store, never in files, images or logs.
 
+## Approach: by the case
+
+- Small service, few people: a managed platform. Own clusters only when someone is on duty for them.
+- Errors are cheap: release to all with a quick way back. Errors are expensive: to a small share first, compare, then on.
+- Recurring incident: remove the cause before adding an alert.
+
 ## Checks
 
 | What | How |
@@ -13,6 +19,12 @@
 | Dry run | Show the plan of changes before applying it |
 | Way back | The exact command, tried on a test copy |
 | Alerts | Each has an owner and a first step |
+
+## Where to look
+
+- [Google SRE books](https://sre.google/books/): goals for reliability, incidents, reviews
+- [DORA guides](https://dora.dev/guides/): practices with research behind them
+- [Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html): questions for a review
 
 ## Sources
 

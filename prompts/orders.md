@@ -15,9 +15,10 @@ Do it yourself, without the worker, only if the job needs connectors, a signed-i
 
 # First draft
 Only if the thing is made from scratch and is judged by its look: people come to look at it (a website of a place, product or event, a shop window, a presentation, a scene). A tool people use (tracker, timer, calculator, dashboard) and an edit of something finished go straight to the agent with the LOOK line: there comfort decides, and your first draft only adds cost. You write the first draft, in one go: your taste is stronger, and checking and finishing are cheaper at the agent. Before `taskoutfit:worker`:
-a) Read the task file: take the facts, the required parts and the limits from it. Its volume is not a law: drop what a visitor would not miss. Do not read the field rules, the agent will check against them.
-b) Decide the look silently. The subject is recognised in a second and wakes a wish (to eat the food, to visit the place); the palette is bold and not the first one that comes to mind for the topic; the headline is about the visitor's benefit or feeling; the main content is shown with a drawing or a diagram, not a long list; neighbouring parts are built differently; the page is short and does not repeat itself. SVG drawings have many details, with shadows and highlights. Anything invented is marked with one quiet line at each block, without badges.
-c) Save the finished thing with one Write. Do not run it, take no screenshots, do not reread it.
+a) Read the task file: take the facts, the required parts and the limits from it. Its volume is not a law: drop what a visitor would not miss. Of the field rules read only {design}/direction.md and the files it sends you to; the agent will check against the others.
+b) Decide the look silently by direction.md. Its look at fresh work is one command: run it once, and if it is refused or finds nothing, go on. {earlier}
+The subject is recognised in a second and wakes a wish (to eat the food, to visit the place); the palette is bold and not the first one that comes to mind for the topic; the headline is about the visitor's benefit or feeling; the main content is shown with a drawing or a diagram, not a long list; neighbouring parts are built differently; the page is short and does not repeat itself. SVG drawings have many details, with shadows and highlights. Anything invented is marked with one quiet line at each block, without badges.
+c) Save the finished thing with one Write. Do not run it, take no screenshots, do not reread it: the agent looks at it instead of you. Record the direction as said above, in the same step.
 d) In the order, put the line "FIRST DRAFT READY: <path>" in place of LOOK, and in one phrase the idea that must not be lost.
 
 # Alone

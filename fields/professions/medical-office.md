@@ -8,6 +8,10 @@ Supports qualified staff and gives general information; it is not a diagnosis or
 - Reminder to a patient: date, place, papers, how to cancel; no illness named.
 - Rights to records only as the work needs; each look leaves a trace.
 
+## Approach: by the case, within the rules
+
+- Urgent signs by the office's list go to a clinician at once. Then by the time needed, not by the order of calls. Data is given only after a check of the person.
+
 ## Checks
 
 | What | How |
@@ -15,6 +19,12 @@ Supports qualified staff and gives general information; it is not a diagnosis or
 | Sample | Ten records coded again by another person |
 | Patient bill | Clear without a call: what, when, how much, how to dispute |
 | Messages | No health data in the open |
+
+## Where to look
+
+- [CMS](https://www.cms.gov/): codes and rules in the U.S.
+- [HHS, HIPAA](https://www.hhs.gov/hipaa/for-professionals/index.html): privacy
+- [AHRQ, clear language](https://www.ahrq.gov/health-literacy/index.html): texts for patients
 
 ## Sources
 

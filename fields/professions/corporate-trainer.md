@@ -6,6 +6,11 @@
 - Spread practice over days; return to old material [1].
 - Give a one-page aid for the workplace.
 
+## Approach: by the case
+
+- Lack of knowledge: a short explanation. Lack of skill: practice with remarks. Lack of will or tools: training will not help, say so.
+- Cases come from this company's own work.
+
 ## Checks
 
 | What | How |
@@ -13,6 +18,12 @@
 | Aim and test | Each aim has its own exercise and check |
 | Trial | With two people from the group, timed |
 | Later | What is measured at work a month after |
+
+## Where to look
+
+- [ATD blog](https://www.td.org/): formats and measurement
+- [Kirkpatrick model](https://www.kirkpatrickpartners.com/the-kirkpatrick-model/): what to measure afterwards
+- [Work-Learning Research](https://www.worklearning.com/): what research supports
 
 ## Sources
 

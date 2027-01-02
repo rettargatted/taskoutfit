@@ -8,6 +8,11 @@ Analysis, not legal advice. Name the country and region: law differs. Important 
 - Show options with cost, upkeep and who wins or loses.
 - Begin with a cheap trial and measure before and after.
 
+## Approach: by the case
+
+- The place decides: climate, habits, who walks there and at what hour. A cheap trial with paint and benches before stone.
+- Transport problem: first reasons for trips, then crossing and bus, then the road.
+
 ## Checks
 
 | What | How |
@@ -15,6 +20,12 @@ Analysis, not legal advice. Name the country and region: law differs. Important 
 | Rules | Each solution checked against the local plan and codes |
 | Route | From home to school and stop on foot and in a wheelchair |
 | Upkeep | Who pays for the tenth year |
+
+## Where to look
+
+- [NACTO guides](https://nacto.org/publications/): sizes of streets
+- [Gehl](https://gehlpeople.com/): studies of public life
+- [Global Designing Cities](https://globaldesigningcities.org/): examples with results
 
 ## Sources
 

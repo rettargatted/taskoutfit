@@ -6,6 +6,10 @@
 - "Green", "eco" without proof is a false claim: say exactly what is better, against what, by how much [2].
 - Permits and limits from the official body of the region.
 
+## Approach: by the case, within the rules
+
+- Source, path and who is affected; remove at the source first. The method of measuring comes from the norm. A public text: risk in plain words with its uncertainty.
+
 ## Checks
 
 | What | How |
@@ -13,6 +17,12 @@
 | Recount | Largest three sources by hand with units |
 | Year to year | Same borders and factors, or recounted |
 | Claims | Proof for each word on the package |
+
+## Where to look
+
+- [EPA](https://www.epa.gov/laws-regulations): rules in the U.S.
+- [EEA](https://www.eea.europa.eu/en): data of Europe
+- [GHG Protocol](https://ghgprotocol.org/standards): count of emissions
 
 ## Sources
 

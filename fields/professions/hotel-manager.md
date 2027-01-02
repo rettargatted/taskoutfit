@@ -6,6 +6,11 @@
 - A complaint: listen, solve now, tell what was done; staff know what they may give without asking.
 - In the U.S. a service dog is not a pet; staff may ask only two questions [1].
 
+## Approach: differs by client
+
+- For whom and for which night: work, family, a couple, a group. Service, breakfast and words follow them. One local detail belongs to this house only.
+- Low season: a reason to come before a discount.
+
 ## Checks
 
 | What | How |
@@ -13,6 +18,12 @@
 | Sleep there | One night as a guest |
 | Law | Registration, taxes, fire safety of this town |
 | Numbers | Occupancy, income per room, cost per stay |
+
+## Where to look
+
+- [AHLA](https://www.ahla.com/): practice
+- [Hospitality Net](https://www.hospitalitynet.org/): news and analysis
+- [Design Hotels](https://www.designhotels.com/): houses with a character of their own
 
 ## Sources
 
