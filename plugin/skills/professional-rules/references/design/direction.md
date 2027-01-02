@@ -12,7 +12,7 @@ Name to yourself: who looks, in what mood, on what screen; the one thing they sh
 `node {here}/fresh.mjs <subject> <empty folder>` (about a minute; it starts a browser with an empty profile and needs the network, so ask for permission if the program restricts that; `--list` shows subjects) makes one picture of recent sites from curated galleries. Look at it. For posters, logos, type and photos use `sources.md`. Take one subject from the client's field and, if it looks tame, one from a distant field. Write down three devices and why each works there: "name as wide as the screen, so the first screen needs no slogan". Take devices, never the code, texts, pictures, logo or the whole combination of one site. No access: say so and go on with the characters below.
 
 ## 4. Choose
-Think of three directions that differ in the idea, not in colour. Drop the first that came to mind if any restaurant, bank or startup could use it. Pick by the client, not by fashion:
+Write down the first idea and its palette: everyone gets the same ones for this subject, so they are out unless the person asked for them. Then three directions that differ in the idea and the build of the page, not in colour. At least one starts from a device seen in step 3, not from the emblem or colour of the trade. Pick by the client, not by fashion:
 
 | Character | Fits | Carried by |
 |---|---|---|
@@ -23,7 +23,7 @@ Think of three directions that differ in the idea, not in colour. Drop the first
 | One unforgettable thing | events, music, launches | a single object or move that owns the page |
 | Cinematic | places, cars, games | full-screen pictures, slow staged scroll |
 
-Fix it in six lines: **idea** taken from the subject itself, recognised in a second without a caption; **type** (one voice with character plus one quiet, alphabets checked); **colour** (3 to 5 codes with roles, about 60/30/10); **layout** of the first screen and the widest contrast of scale; **pictures**: what is in them and how they are made (`pictures.md`); **signature movement**: one (`effects.md`).
+Fix it in six lines: **idea** taken from the subject itself, recognised in a second without a caption; **type** (one voice with character plus one quiet, alphabets checked); **colour** (3 to 5 codes with roles, about 60/30/10); **layout** of the first screen and the widest contrast of scale; **pictures**: what is in them and how they are made (`pictures.md`); **movement**: read `{here}/effects.md` now and take its tested code. A page people come to look at gets three layers: a signature tied to scrolling, arrival of a few main things, and an answer to the pointer on what can be pressed. A tool or a form gets only the last.
 
 ## 5. Marks of a generated page
 Each needs a reason from this client, otherwise change it: cream background with a serif and terracotta; near black with one acid accent; purple to blue gradient; three equal rounded cards with icons; small capitals above every heading; monospaced captions and numbers 01/02/03 as decoration; one italic or coloured word in the heading; arrow in every button; thin rules everywhere; every block fading up the same way; glass panels; emoji as icons; invented figures, reviews and logos of clients.
@@ -34,7 +34,7 @@ Each needs a reason from this client, otherwise change it: cream background with
 - One or two strong vertical lines that everything obeys, and one element that breaks them on purpose.
 - Neighbouring sections differ in construction, not only in background: full picture, plain text, dense table, a pause.
 - One main action, in the same words everywhere, as a filled button. The menu stays ordinary.
-- Everything important is there without hover, without movement and on a phone.
+- Everything important is there without hover, without movement and on a phone. The first screen, picture included, is complete within a second.
 
 ## 7. Look and record
 Open it at phone and desktop width and look at the picture. Ask: would someone remember it tomorrow, and for what? Is the subject clear with the logo covered? Could the client next door use it unchanged? Fix the weakest thing and look again. Then record it:
