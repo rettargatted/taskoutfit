@@ -221,7 +221,7 @@ In Claude Code gibt das Programm die Arbeit zurück, solange eine vorgeschrieben
 
 ## Berufe und Aufgaben
 
-Regeln für 142 Berufe und Aufgaben, 426 Arbeitsmethoden und 13 ausführliche Standards. Die passenden Regeln werden für jede Anfrage ausgewählt, und nur diese werden geladen; alle anderen belegen keinen Platz im Chat.
+Regeln für 142 Berufe und Aufgaben, 426 Arbeitsmethoden und 13 ausführliche Standards. Die passenden Regeln werden für jede Anfrage ausgewählt, und nur diese werden geladen; alle anderen belegen keinen Platz im Chat. Jede Karte nennt außerdem die üblichen Vorgehensweisen und Quellen mit aktuellen Beispielen; bei kreativen Aufgaben richtet sich die Richtung nach dem Kunden.
 
 <p align="center"><a href="../PROFESSIONS.md"><img src="../../assets/professions-en.png" alt="Berufe und Aufgaben" width="100%"></a></p>
 

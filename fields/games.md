@@ -26,6 +26,10 @@
 ## Speed [5]
 14. 60 frames a second means 16.7 ms per frame. First measure, then fix the one most expensive cause, then measure again. Look at the slow frames (p95, p99), not the average.
 
+## Approach: differs by client
+- One verb and one feeling first (sneak, build, race; tense, cosy, funny); camera, pace, sound and look follow. Say what the player decides here that they do not decide in the three best-known games of the kind.
+- A minute in a browser: clear in three seconds, one rule with depth. An evening: growth and goals. With friends: surprise over balance.
+
 ## Checks
 | Criterion | How |
 |---|---|
@@ -36,6 +40,13 @@
 | Frames in the heaviest scene | three measurements, p95 |
 | In a browser: 1024×600 and a phone both ways up | screenshots, control by finger |
 | A person understands what to do without hints | let them play and stay silent; without one, "not checked" |
+
+## Where to look
+Examples as they are today. Take the principle, not the text, code or pictures.
+- [itch.io](https://itch.io/games/top-rated): unusual small games
+- [Game UI Database](https://www.gameuidatabase.com/): screens by kind
+- [GDC Vault](https://gdcvault.com/free): talks by the makers
+- [Game Developer](https://www.gamedeveloper.com/): reviews of finished projects
 
 ## Sources
 All: gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0).

@@ -97,13 +97,23 @@ def stem(word):
     return rf"\b{re.escape(word)}" + (r"\b" if len(word) <= 2 else "")
 
 
+# What the kind of an approach asks for. Only work that may differ is told to differ: a report or a dose gains nothing from novelty.
+HOW = {"differs by client": "find what is particular to this client or reader, choose the direction from it and say in one line why; a direction that would suit any other client is the wrong one",
+       "by the case": "say in one line which one fits here and why",
+       "by the case, within the rules": "say in one line which one fits; the form is set by rules, do not vary it for novelty"}
+
+
 def ready(name, message):
     """The card and one method as text: inserted into the request, so the model spends no step on opening files.
     Sources stay in the file; other methods are only named."""
     path = HERE / "professions" / f"{name}.md"
     card = re.sub(r" ?\[\d+\]", "", path.read_text(encoding="utf-8").partition("\n## Sources")[0]).strip()
+    card = re.sub(r"(?m)^## Approach: (.+)$", lambda m: f"Choose the approach: {HOW[m[1]]}.", card)
+    card, _, look = card.partition("\n## Where to look\n")
     title, _, body = card[2:].partition("\n")
     out = f"FIELD RULES, {title} ({path}):\n" + re.sub(r"\n{2,}", "\n", body.replace("## Checks", "Checks:")).strip()
+    if look:
+        out += "\nReferences as they are today, open one or two if the task needs them; take the principle, not the text, code or pictures; if a page does not open, search by its name:\n" + re.sub(r"\[([^\]]+)\]\((\S+?)\)", r"\1 \2", look).strip()
     best = method(name, message)
     if best:
         out += f"\n\nMETHOD, {best[0]}:\n{best[1]}"
@@ -133,7 +143,7 @@ def public_list():
     sets = "\n".join(f"| <a id=\"{k['name']}\"></a>[{k['name']}]({k['source']}) | {k['gives']} | {k['skills']} | {k['tokens']} | {k['licence']} | `{k['install'].split(' && ')[0]}`<br>`{k['install'].split(' && ')[1]}` |" for k in packs)
     return f"""# Professions and tasks
 
-{len(PROFESSIONS)} cards and {sum(len(methods(p["name"])) for p in PROFESSIONS)} working methods. Each holds working rules, a table of checks and the sources they rest on. A card is chosen automatically by the wording of a request; when the wording does not settle it, the model that sets the level of checking chooses from this list. The {len(FIELDS)} detailed rule sets for kinds of result (websites, code, data, documents and others) are in [fields](../fields) and apply alongside a card.
+{len(PROFESSIONS)} cards and {sum(len(methods(p["name"])) for p in PROFESSIONS)} working methods. Each holds working rules, the approaches used in the field and when each fits, a table of checks, places with current examples and the sources. A card is chosen automatically by the wording of a request; when the wording does not settle it, the model that sets the level of checking chooses from this list. The {len(FIELDS)} detailed rule sets for kinds of result (websites, code, data, documents and others) are in [fields](../fields) and apply alongside a card.
 
 Cards for health, law, finance and building give general working rules. They do not replace a licensed specialist.
 
@@ -153,7 +163,8 @@ Optional. The descriptions of installed skills are loaded into every chat, so a 
 
 
 def check_part(text):
-    return text.partition("## Checks")[2].split("\n## ")[0].strip()
+    table = text.partition("## Checks")[2].split("\n## ")[0].strip()
+    return table + ("\n| Made for this client | With another client's name it no longer fits |" if "\n## Approach: differs by client" in text else "")
 
 
 if __name__ == "__main__":

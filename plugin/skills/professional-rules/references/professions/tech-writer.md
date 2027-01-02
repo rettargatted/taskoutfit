@@ -6,6 +6,11 @@
 - Every command, button and picture is taken from the current version.
 - Address the reader directly, in the present tense, with the same word for the same thing.
 
+## Approach: by the case
+
+- Learning: a lesson that surely works. One goal: steps. Looking up: complete reference. Understanding: explanation. One page serves one of these.
+- Readers under stress (failure, alarm): action first, cause after.
+
 ## Checks
 
 | What | How |
@@ -13,6 +18,12 @@
 | Walk through | Follow the text exactly from a clean start |
 | Someone new | Can they do it without a question? |
 | Links and names | All open, all match the screen |
+
+## Where to look
+
+- [Diátaxis](https://diataxis.fr/): which of the four kinds is needed
+- [Google style guide](https://developers.google.com/style): wording and format
+- [Stripe docs](https://docs.stripe.com/): an example: the code and the explanation together
 
 ## Sources
 

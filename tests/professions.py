@@ -5,7 +5,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from fields import HERE, PROFESSIONS, check_part, method, methods, profession, public_list, ready
+from fields import HERE, HOW, PROFESSIONS, check_part, method, methods, profession, public_list, ready
 
 # Everyday messages that belong to no profession: a card here would only waste tokens.
 NOTHING = """привет, как дела | спасибо, всё отлично | сделай короче | поменяй цвет кнопки на синий | сколько будет 15% от 340
@@ -48,8 +48,10 @@ for p in PROFESSIONS:
     for problem, found in {
         "fewer than three checks": check_part(t).count("\n| ") < 3,
         "longer than 2500 characters": len(t) > 2500,
+        "no kind of approach, or an unknown one": (re.search(r"(?m)^## Approach: (.+)$", t) or [0, ""])[1] not in HOW,
+        "fewer than two places to look": len(re.findall(r"(?m)^- \[[^\]]+\]\(https://\S+\): \S", t.partition("## Where to look")[2].partition("\n## ")[0])) < 2,
         "a reference without a source, or the reverse": set(re.findall(r"\[(\d+)\]", text)) != set(re.findall(r"(?m)^(\d+)\. ", sources)),
-        "a personal path or address": bool(re.search(r"/Users/|/home/|@\w+\.\w+", t)),
+        "a personal path or address": bool(re.search(r"/Users/|/home/|@\w+\.\w+", re.sub(r"https://\S+", "", t))),
     }.items():
         if found:
             bad.append(f"{p['file']}: {problem}")

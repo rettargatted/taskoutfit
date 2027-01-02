@@ -8,6 +8,11 @@ Supports qualified staff and gives general information; it is not a diagnosis or
 - Quantities from a food database, not from memory [2].
 - No fast loss, no fasting plans, no numbers for a person under 18 or with signs of a disorder.
 
+## Approach: by the case
+
+- Illness sets the limits; habits, budget, kitchen and culture set the menu. Two people with one aim get different food.
+- Change the few meals that decide most, not everything at once.
+
 ## Checks
 
 | What | How |
@@ -15,6 +20,12 @@ Supports qualified staff and gives general information; it is not a diagnosis or
 | Sum | Energy, protein, fibre and salt of the day |
 | Allergens | Each dish and sauce |
 | Real | A week's shopping fits the budget |
+
+## Where to look
+
+- [FoodData Central](https://fdc.nal.usda.gov/): content of foods
+- [U.S. Dietary Guidelines](https://www.dietaryguidelines.gov/): norms in force
+- [NIH, supplements](https://ods.od.nih.gov/factsheets/list-all/): need, limits, combinations
 
 ## Sources
 

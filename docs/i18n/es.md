@@ -221,7 +221,7 @@ En Claude Code, el programa devuelve el trabajo mientras falte una comprobación
 
 ## Profesiones y tareas
 
-Reglas para 142 profesiones y tareas, 426 métodos de trabajo y 13 normas detalladas. Las reglas aplicables se seleccionan para cada solicitud y solo se cargan esas; las demás no ocupan espacio en el chat.
+Reglas para 142 profesiones y tareas, 426 métodos de trabajo y 13 normas detalladas. Las reglas aplicables se seleccionan para cada solicitud y solo se cargan esas; las demás no ocupan espacio en el chat. Cada ficha indica además los enfoques habituales y dónde ver ejemplos actuales; en el trabajo creativo, la dirección se elige según el cliente.
 
 <p align="center"><a href="../PROFESSIONS.md"><img src="../../assets/professions-en.png" alt="Profesiones y tareas" width="100%"></a></p>
 

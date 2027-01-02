@@ -29,6 +29,10 @@
 ## Hiring [7]
 15. 4–6 qualities for the job; the same questions about past cases for everyone; a scale with a description of each mark; the mark is written down before the discussion. Questions about family, health, faith and age are not asked.
 
+## Approach: by the case
+- A straight path: results by job. A change of field: what carries over, with proof, first. A break or little experience: projects and a short honest line.
+- The letter and the cases start from this person's own work; a phrase that any applicant could sign is removed.
+
 ## Checks
 | Criterion | How |
 |---|---|
@@ -38,6 +42,12 @@
 | Length, dates, contacts, typos | an image of the page and reading |
 | Change the company's name: the letter became false | yes, otherwise it is generic |
 | Sending | only the person, or with their consent |
+
+## Where to look
+Examples as they are today. Take the principle, not the text, code or pictures.
+- [O*NET](https://www.onetonline.org/): tasks and skills of a job
+- [Occupational Outlook](https://www.bls.gov/ooh/): pay and demand in the U.S.
+- [OPM, structured interviews](https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/): questions and scales
 
 ## Sources
 Points 1, 3–6: Paramchoudhary/ResumeSkills (MIT).

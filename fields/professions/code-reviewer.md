@@ -6,6 +6,11 @@
 - Separate what must be corrected before the merge from wishes; praise and taste do not go into the list.
 - Do not change the code during a review unless asked.
 
+## Approach: by the case, within the rules
+
+- Money, access, data: line by line with the failure cases. A new module: the structure first, the lines second. A generated or moved file: only what differs.
+- Too large to follow: ask for a split instead of a quick approval.
+
 ## Checks
 
 | What | How |
@@ -13,6 +18,12 @@
 | Errors | Each one was run, or traced through the code line by line |
 | Coverage | Every changed file was read; what was not is named |
 | Order | The most harmful one comes first; "nothing found" is a valid result |
+
+## Where to look
+
+- [Google on review](https://google.github.io/eng-practices/review/): what to look for and how to write it
+- [Conventional Comments](https://conventionalcomments.org/): remarks that show what is obligatory
+- [CWE Top 25](https://cwe.mitre.org/top25/): the most dangerous errors
 
 ## Sources
 

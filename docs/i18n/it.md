@@ -221,7 +221,7 @@ In Claude Code il programma restituisce il lavoro finché manca un controllo obb
 
 ## Professioni e compiti
 
-Regole per 142 professioni e compiti, 426 metodi di lavoro e 13 standard dettagliati. Le regole applicabili sono scelte per ogni richiesta e solo quelle vengono caricate; le altre non occupano spazio nella chat.
+Regole per 142 professioni e compiti, 426 metodi di lavoro e 13 standard dettagliati. Le regole applicabili sono scelte per ogni richiesta e solo quelle vengono caricate; le altre non occupano spazio nella chat. Ogni scheda indica anche gli approcci del settore e dove trovare esempi attuali; nel lavoro creativo la direzione si sceglie in base al cliente.
 
 <p align="center"><a href="../PROFESSIONS.md"><img src="../../assets/professions-en.png" alt="Professioni e compiti" width="100%"></a></p>
 

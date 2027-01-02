@@ -8,6 +8,11 @@ Not personal tax, credit or investment advice. Rates and limits change: check th
 - Check the load: payments against income, with a reserve for bad months.
 - Papers state the truth; no advice to raise income or hide debts.
 
+## Approach: by the case, within the rules
+
+- Steady income: by the ratio of payments to income. Seasonal: by the cash of the weakest months. With security: by income first, the security second.
+- Show the whole cost and a case with a higher rate.
+
 ## Checks
 
 | What | How |
@@ -15,6 +20,12 @@ Not personal tax, credit or investment advice. Rates and limits change: check th
 | Formula | The payment is recounted a second way |
 | Same basis | Sum, term and currency are equal in the comparison |
 | Bad case | Income falls by a third: how many months are left |
+
+## Where to look
+
+- [CFPB, home loans](https://www.consumerfinance.gov/owning-a-home/): steps and documents
+- [FFIEC](https://www.ffiec.gov/): requirements for lenders
+- [Fannie Mae](https://singlefamily.fanniemae.com/): conditions of standard loans
 
 ## Sources
 

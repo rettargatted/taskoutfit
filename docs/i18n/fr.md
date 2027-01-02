@@ -221,7 +221,7 @@ Dans Claude Code, le programme renvoie le travail tant qu'une vérification obli
 
 ## Métiers et tâches
 
-Des règles pour 142 métiers et tâches, 426 méthodes de travail et 13 normes détaillées. Les règles applicables sont choisies pour chaque demande, et elles seules sont chargées ; les autres n'occupent aucune place dans la conversation.
+Des règles pour 142 métiers et tâches, 426 méthodes de travail et 13 normes détaillées. Les règles applicables sont choisies pour chaque demande, et elles seules sont chargées ; les autres n'occupent aucune place dans la conversation. Chaque fiche indique aussi les approches du métier et où trouver des exemples actuels ; pour un travail créatif, la direction est choisie selon le client.
 
 <p align="center"><a href="../PROFESSIONS.md"><img src="../../assets/professions-en.png" alt="Métiers et tâches" width="100%"></a></p>
 

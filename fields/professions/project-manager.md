@@ -6,6 +6,11 @@
 - A risk has a cause, consequence, sign, action and owner.
 - A status says: on time or not, what changed, what is needed from whom. Bad news first.
 
+## Approach: by the case
+
+- The result is known: a plan with dependencies. It becomes clear on the way: short cycles with a showing. Both: fixed dates outside, cycles inside.
+- It is late: cut the scope before adding people.
+
 ## Checks
 
 | What | How |
@@ -13,6 +18,12 @@
 | Chain | Recount the date when the main task slips by a week |
 | Owners | No task with two or none |
 | Changes | Each has its effect on time and money, and a yes |
+
+## Where to look
+
+- [GOV.UK service manual](https://www.gov.uk/service-manual/agile-delivery): work in cycles
+- [PMI standards](https://www.pmi.org/standards): terms and areas
+- [Team Playbook](https://www.atlassian.com/team-playbook): ready meetings
 
 ## Sources
 

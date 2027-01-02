@@ -8,6 +8,10 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 - Borders of land have legal force only from a licensed surveyor and the register.
 - A map has aim, scale, legend, source, date; colours are readable for colour-blind people.
 
+## Approach: by the case, within the rules
+
+- Accuracy follows the use: a boundary by documents and marks, building by a local network, area by a drone. Disagreement of documents and ground is shown, not smoothed.
+
 ## Checks
 
 | What | How |
@@ -15,6 +19,12 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 | Overlay | Layers fall on a known control point |
 | Closing | Sum of angles and closing error within limits |
 | Area | Recounted in another program |
+
+## Where to look
+
+- [NOAA geodesy](https://geodesy.noaa.gov/): reference points in the U.S.
+- [USGS](https://www.usgs.gov/programs/national-geospatial-program): maps and heights
+- [FIG](https://www.fig.net/): standards
 
 ## Sources
 

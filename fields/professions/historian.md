@@ -6,6 +6,10 @@
 - Dates in old papers need the calendar and the borders of that time.
 - Living people's data is not published without consent.
 
+## Approach: by the case
+
+- An event: sources of several sides. Daily life: letters, prices, things. A family: documents by place and year. A disputed topic: what historians dispute and why.
+
 ## Checks
 
 | What | How |
@@ -13,6 +17,12 @@
 | Two sources | For each birth, marriage, death, or a mark "one source" |
 | Possible | Ages at events make sense |
 | Trail | Another can open the same record |
+
+## Where to look
+
+- [U.S. National Archives](https://www.archives.gov/research): documents
+- [Europeana](https://www.europeana.eu/en): collections of Europe
+- [JSTOR](https://www.jstor.org/): research
 
 ## Sources
 

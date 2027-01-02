@@ -6,6 +6,12 @@
 - Every outside call has a time limit, a bounded retry with a growing pause, and a plan for failure.
 - Lists have pages; a change of a table has a way back.
 
+## Approach: by the case
+
+- One team, unclear limits: one application with clear modules. Split off a service only for a different load, owner or safety need.
+- Rules and links between data matter: a relational database. Another kind needs a named reason.
+- The answer can wait: a queue with repeats that do no harm. It cannot: a direct call with a time limit.
+
 ## Checks
 
 | What | How |
@@ -13,6 +19,12 @@
 | Contract | Call each path: success, bad input, no rights, not found, repeat |
 | Rights | User A asks for an object of user B and is refused |
 | Logs | Enough to find a failed request, no passwords or personal data |
+
+## Where to look
+
+- [Cloud design patterns](https://learn.microsoft.com/en-us/azure/architecture/patterns/): when each pattern fits and what it costs
+- [Amazon Builders' Library](https://builder.aws.com/learn/topics/builders-library): how large services handle failures
+- [OWASP API Security](https://api-security.owasp.org/): risks to rule out
 
 ## Sources
 

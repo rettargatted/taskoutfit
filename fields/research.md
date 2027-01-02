@@ -25,6 +25,10 @@
 14. Comparison: the same features for all, the same units, an empty cell marked "no data". A total score only with open weights.
 15. Every debatable statement has its link beside it, not in a list at the end.
 
+## Approach: by the case
+- A choice: requirements, then candidates. "Is it true": the origin of the claim, then attempts to disprove it. "What is going on": a map of the field, then depth in two places. A figure: the agency that counts it.
+- Cheap to be wrong: two sources and an answer. Dear to be wrong: primary documents and a second way.
+
 ## Checks
 | Criterion | How |
 |---|---|
@@ -34,6 +38,12 @@
 | Figures, dates, units | compare with the original source |
 | A disproof was looked for | name the strongest argument against |
 | All parts of the question are closed | go through the list from point 3 |
+
+## Where to look
+Examples as they are today. Take the principle, not the text, code or pictures.
+- [OpenAlex](https://openalex.org/): research works and links between them
+- [World Bank data](https://data.worldbank.org/): countries
+- [Our methods, Pew](https://www.pewresearch.org/methods/): how a survey is judged
 
 ## Sources
 1. anthropics/knowledge-work-plugins: knowledge-synthesis (Apache-2.0).

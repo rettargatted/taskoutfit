@@ -132,7 +132,13 @@ For version 0.5.0 two further sets of 50 new requests were run through the wordi
 
 ## Size of the professional rules
 
-A card with one method adds 1,226 characters to a request on average and 1,478 at most, measured over all 426 methods: about 300 tokens at four characters per token. In version 0.4.0 the card was a separate file that the agent had to open. The effect on the total use of a task was not measured.
+A card with one method adds 1,827 characters to a request on average and 2,239 at most, measured over all 426 methods: about 460.0 tokens at four characters per token. Before version 0.14.0 it was 1,226 and 1,478; the difference is the choice of an approach and the list of places with current examples. Simple questions receive neither. In version 0.4.0 the card was a separate file that the agent had to open. The effect on the total use of a task was not measured.
+
+## Different clients, different results
+
+For version 0.14.0 three fields were tried on Haiku without tools: interior design, advertising copy and month-end accounts, two different clients each, once with the previous card and once with the new one: 12 short answers, $0.015 in all. With the new card the answers for the flat and for the bakery named the fact about the client from which the direction was chosen; with the previous card they did not. The previous card also gave different answers to different clients. In accounting the form stayed the same and the steps followed the basis of the accounts. One run of each is too few to claim better quality, and nobody judged the answers blind.
+
+The addresses in the cards were requested by a program on 1 January 2027. Most opened. About 70 refuse programs or did not answer; for these a copy in a public web archive was looked up, and a few remain unconfirmed. Whether a page is the best of its field is our judgement. Four teaching videos were read by their transcripts, not watched; in the other fields the approach rests on working practice and the sources of the card.
 
 ## Command guard, shorter output and continuation
 

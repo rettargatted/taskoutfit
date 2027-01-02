@@ -6,6 +6,10 @@
 - Show the process as it is and as it will be, exceptions included.
 - Compare options with cost, gain, risk and doing nothing.
 
+## Approach: by the case
+
+- The process is unclear: watch the work. People disagree: one drawing that all correct. There are data: count where the time goes before asking.
+
 ## Checks
 
 | What | How |
@@ -13,6 +17,12 @@
 | People who do it | Confirmed the picture of the process |
 | Traces | Each requirement leads to an aim and to a check |
 | Words | One glossary, one meaning per term |
+
+## Where to look
+
+- [BPMN](https://www.bpmn.org/): signs for processes
+- [BABOK](https://www.iiba.org/): techniques
+- [NN/g articles](https://www.nngroup.com/articles/): observing users
 
 ## Sources
 
