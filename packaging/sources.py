@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HIDES = ("https://consumer.ftc.gov/",)  # answers 404 to programs and opens in a browser, seen on 1 January 2027
+HIDES = ("https://consumer.ftc.gov/", "https://www.fda.gov/")  # answer 404 to programs (the second only to some servers) and open otherwise, seen on 1 January 2027: listed for a look by hand
 
 
 def look(url):
