@@ -32,6 +32,19 @@ for name, *messages in rows:
         got = profession(m)
         if not got or got["name"] != name:
             bad.append(f"{m!r}: expected {name}, got {got['name'] if got else 'nothing'}")
+# The maker of the thing, not the trade it is made for.
+for name, *messages in [l.split(" | ") for l in """graphic-designer | logo for a bakery | a poster for a dental clinic | design a menu for my restaurant | обложка для подкаста | афиша для концерта
+copywriter | slogan for a bakery | напиши слоган для автосервиса | реклама для стоматологии | придумай название для кофейни
+photographer | plan a photo shoot for a restaurant | фото для меню ресторана
+video-editor | video for a real estate agency
+musician | music for a game trailer
+restaurant-owner | business plan for a bakery | menu prices for a cafe
+teacher | write a lesson plan for a nurse course
+cleaner | schedule for a cleaning company""".splitlines()]:
+    for m in messages:
+        got = profession(m)
+        if not got or got["name"] != name:
+            bad.append(f"{m!r}: expected {name}, got {got['name'] if got else 'nothing'}")
 quiet = [m.strip() for l in NOTHING.splitlines() for m in l.split(" | ")]
 for m in quiet:
     got = profession(m)
