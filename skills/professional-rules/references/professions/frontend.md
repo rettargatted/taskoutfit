@@ -6,6 +6,12 @@
 - Speed targets at the 75th percentile: LCP within 2.5 s, INP within 200 ms, CLS at most 0.1 [2].
 - Nothing secret reaches the browser; text from people is never inserted as HTML.
 
+## Approach: by the case
+
+- Mostly reading, must be found: pages made on the server, little script. Mostly actions behind a login: an application in the browser.
+- A standard control: the browser's own element first, a tested library second, your own last.
+- It is slow: measure real visits, name the one worst metric, change that.
+
 ## Checks
 
 | What | How |
@@ -14,6 +20,12 @@
 | Keyboard and names | Go through with Tab; run an accessibility checker |
 | Narrow and wide screen | 360 and 1440 px, no sideways scroll |
 | Console | No errors or warnings of our own |
+
+## Where to look
+
+- [web.dev courses](https://web.dev/learn): current practice with examples
+- [ARIA patterns](https://www.w3.org/WAI/ARIA/apg/patterns/): expected keyboard behaviour of each control
+- [Baseline](https://web.dev/baseline): whether a browser feature can be used now
 
 ## Sources
 

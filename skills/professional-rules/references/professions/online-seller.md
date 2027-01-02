@@ -6,6 +6,11 @@
 - Reviews are never bought or written by yourself.
 - Check rules of the marketplace, certificates and brand rights before buying stock.
 
+## Approach: by the case
+
+- A known thing: price, delivery, reviews decide. An unknown one: show the use and the result. A gift: packing, date, for whom.
+- On a marketplace the first picture and title work; in your own shop trust and the reason to return.
+
 ## Checks
 
 | What | How |
@@ -13,6 +18,12 @@
 | One order | Profit in money with a return included |
 | Buy it yourself | On a phone, from the card to the letter |
 | Stock | When to order again, with delivery time |
+
+## Where to look
+
+- [Baymard](https://baymard.com/blog): research on shops and payment
+- [Shopify blog](https://www.shopify.com/blog): examples by kind of goods
+- [Amazon, for sellers](https://sell.amazon.com/blog): product pages and terms
 
 ## Sources
 

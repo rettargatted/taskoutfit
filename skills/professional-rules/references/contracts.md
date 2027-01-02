@@ -29,6 +29,10 @@
 ## Writing a contract
 17. Parties, a subject with a result that can be checked, price, dates, acceptance, changes, exit, disputes. One word for one concept. Empty fields are marked `[fill in]`.
 
+## Approach: by the case, within the rules
+- The weaker side with no choice: find the two or three places to ask for. Equal sides: balance each duty. Our own form: terms the other side can accept at once.
+- A small, short deal: a page. A long or dear one: change, exit and disputes in detail.
+
 ## Checks
 | Criterion | How |
 |---|---|
@@ -38,6 +42,12 @@
 | References between clauses and sums agree | check each |
 | Rules of law are confirmed | official source, country, date; otherwise "not checked" |
 | It says what to show a lawyer | yes, with the reason |
+
+## Where to look
+Examples as they are today. Take the principle, not the text, code or pictures.
+- [Cornell LII](https://www.law.cornell.edu/): U.S. law
+- [EUR-Lex](https://eur-lex.europa.eu/): EU law
+- [CourtListener](https://www.courtlistener.com/): how courts read a clause
 
 ## Sources
 1. anthropics/knowledge-work-plugins: review-contract (Apache-2.0); evolsb/claude-legal-skill (MIT).
