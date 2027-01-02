@@ -9,6 +9,8 @@ ALONE = Path.home() / ".taskoutfit/data"  # for people without Claude Code
 HOME = CONFIG / "taskoutfit"
 if not os.environ.get("CLAUDE_CONFIG_DIR") and not (HOME / "setup.json").exists() and ((ALONE / "setup.json").exists() or not CONFIG.is_dir()):
     HOME = ALONE
+if os.environ.get("TASKOUTFIT_HOME"):  # another place, for trials
+    HOME = Path(os.environ["TASKOUTFIT_HOME"]).expanduser()
 SETUP, PROFILE, CORRECTIONS, TOPICS = HOME / "setup.json", HOME / "profile.md", HOME / "corrections.md", HOME / "corrections"
 CATALOG, BACKUPS = HOME / "skills.json", HOME / "backups"
 KEEP, WEEK, BIG = 8, 7 * 86400, 1_000_000
@@ -28,7 +30,9 @@ PARTS = {
     "prompt": "prepares prompts for other AI tools",
     "full_check": "extended review for health, money, law and irreversible deletion",
     "backup": "weekly local copy of your Claude settings",
+    "news": "in Claude Code, once a week looks for new methods in the fields you work in; uses your model, at most three short calls a week, each limited to $0.25",
 }
+ASKED = {"news"}  # off until the person switches it on
 NAMES = {  # what a person may call a part: "taskoutfit off checks", «выключи в taskoutfit память»
     "pipeline": ("checks", "levels", "проверки", "проверку", "уровни", "проверка"),
     "model": ("models", "model choice", "модель", "выбор модели", "модели"),
@@ -45,6 +49,7 @@ NAMES = {  # what a person may call a part: "taskoutfit off checks", «выкл�
     "prompt": ("prompt writer", "prompts", "промпт", "промпты", "написание промптов"),
     "full_check": ("strict check", "full check", "строгая проверка", "строгую проверку", "полную проверку"),
     "backup": ("backups", "copies", "копии", "копию"),
+    "news": ("weekly search", "news", "new methods", "недельный поиск", "еженедельный поиск", "поиск новых приемов", "поиск новых приёмов", "новые приёмы", "новые приемы", "щотижневий пошук"),
 }
 PACES = {  # what the answer about cost changes in the plugin's options
     "economical": {"max_level": 2, "full_per_day": 0},
@@ -104,7 +109,7 @@ def has(part, a=None):
     if part in closed():
         return False
     parts = (answers() if a is None else a).get("parts")
-    return (parts if isinstance(parts, dict) else {}).get(part, True) is not False
+    return (parts if isinstance(parts, dict) else {}).get(part, part not in ASKED) is not False
 
 
 def chosen(key):
@@ -284,13 +289,23 @@ def upkeep():
     last = backups()
     if has("backup") and CONFIG.is_dir() and (not last or time.time() - last[-1].stat().st_mtime > WEEK):
         backup()
+    import news
+    if news.due():
+        news.run()
+
+
+def searching():
+    if not has("news"):
+        return False
+    import news
+    return news.due()
 
 
 def start_upkeep():
     last = backups()
     fresh = lambda p, age: p.exists() and time.time() - p.stat().st_mtime < age
     import connect
-    if not connect.stale() and (not has("skills") or fresh(CATALOG, 86400)) and (not has("backup") or last and fresh(last[-1], WEEK)):
+    if not connect.stale() and (not has("skills") or fresh(CATALOG, 86400)) and (not has("backup") or last and fresh(last[-1], WEEK)) and not searching():
         return
     subprocess.Popen([sys.executable, str(ROOT / "scripts/setup.py"), "upkeep"], stdin=subprocess.DEVNULL,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)

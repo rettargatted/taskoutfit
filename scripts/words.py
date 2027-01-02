@@ -38,6 +38,8 @@ RESUME = re.compile(r"^(?:(?:please\s+)?(?:continue|resume|pick up)\s+(?:from\s+
                     r"|पिछली\s+(?:चैट|बातचीत)\s+जारी|continua\s+(?:l['’]ultima\s+chat|l['’]ultima\s+conversazione))", re.I)
 SWAP = re.compile(rf"^(?:{NAME}\s+(?:switch|replace|перенос|замени\w*)[\s.!]*$|(?:switch|move|migrate|перейти|перейди|переход)\s+(?:from|с|со)\s+\S.*\s+(?:to|на)\s+{NAME}\b)", re.I)
 
+NEWS = re.compile(rf"^{NAME}\s+(?:news|новости|новинки)(?:\s+(?P<do>keep|drop|оставить|оставь|убрать|убери)\s+(?P<n>\d+))?[\s.!]*$", re.I)
+
 
 def part_switch(msg):
     """"taskoutfit off memory", "turn off checks in taskoutfit", «выключи в taskoutfit память»: (part, on) or None."""
