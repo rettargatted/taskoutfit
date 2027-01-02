@@ -6,7 +6,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 os.environ["TASKOUTFIT_HISTORY"] = str(Path(tempfile.mkdtemp()) / "history.jsonl")  # never the list of the person who runs the tests
-from fields import HERE, HOW, PROFESSIONS, check_part, method, methods, profession, public_list, ready
+from fields import HERE, HOW, PROFESSIONS, check_part, method, methods, profession, public_list, ready, scheme
 
 # Everyday messages that belong to no profession: a card here would only waste tokens.
 NOTHING = """привет, как дела | спасибо, всё отлично | сделай короче | поменяй цвет кнопки на синий | сколько будет 15% от 340
@@ -69,6 +69,7 @@ for p in PROFESSIONS:
     }.items():
         if found:
             bad.append(f"{p['file']}: {problem}")
+AREAS = {n: a for f in (HERE / "areas").glob("*.json") for n, a in json.loads(f.read_text(encoding="utf-8")).items()}
 # Methods: three for each profession, short, and the fitting one is chosen by the words of the request.
 bad += [f"methods/{n}.md: a file without a profession, or the reverse" for n in {f.stem for f in (HERE / "methods").glob("*.md")} ^ names]
 for p in PROFESSIONS:
@@ -79,7 +80,14 @@ for p in PROFESSIONS:
     if re.search(r"[а-яё]", re.sub(r"<!--.*?-->", "", text), re.I) or re.search(r"/Users/|/home/|@\w+\.\w+", text):
         bad.append(f"methods/{p['name']}.md: text outside English, or personal data")
     longest = max(len(ready(p["name"], stems[0]).replace(str(HERE), "")) for _, stems, _ in found)
-    if longest > 3000:
+    spec, words = AREAS.get(p["name"], {}), scheme(p["name"], 3).replace(str(HERE), "")
+    if not 5 <= len(spec.get("steps", {})) <= 9 or len(spec["errors"]) < 3 or not 3 <= len(spec["accept"]) <= 7 or not all(spec.get(k) for k in ("against", "deep", "short", "rounds")) or words.count("- Strong: ") != 2 or words.count("- Weak: ") != 2:
+        bad.append(f"{p['name']}: the order of work or the examples are incomplete")
+    if re.search(r"[а-яё]", words, re.I) or re.search(r"/Users/|/home/|@\w+\.\w+", words):
+        bad.append(f"{p['name']}, order of work or examples: text outside English, or personal data")
+    if "- Strong: " in scheme(p["name"], 2) or "DO, in this order" in scheme(p["name"], 1) or "USUAL MISTAKES" not in scheme(p["name"], 1) or len(words) > 4500:
+        bad.append(f"{p['name']}: the order of work does not follow the level, or is too long")
+    if longest > 4300:
         bad.append(f"{p['name']}: a request would receive {longest} characters")
 packs = json.loads((ROOT / "tools/packs.json").read_text(encoding="utf-8"))["packs"]
 for k in packs:
@@ -98,6 +106,7 @@ import fields
 hit = lambda word, text: bool(re.search(fields.stem(word), text))
 assert hit("ad", "an ad campaign") and hit("ad", "two ads") and not hit("ad", "add my address") and not hit("cat", "the category") and not hit("то", "только это")
 assert hit("plan", "planning a move") and hit("3d", "a 3d model") and hit("b/у", "куплю b/у стол") and method("plumber", "zzz") is None
+assert set(AREAS) == names and len({json.dumps(a["steps"]) for a in AREAS.values()}) == len(names), "every profession has an order of work of its own"
 got = ready("plumber", "the kitchen tap is leaking")
 assert "METHOD, " in got and "Sources" not in got and "[1]" not in got and "Checks:" in got and "Other methods, open only" in got and "METHOD, " not in ready("plumber", "zzz")
 note = lambda *a: subprocess.run([sys.executable, "-B", str(HERE / "design/history.py"), *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout

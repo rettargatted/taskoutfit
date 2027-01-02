@@ -132,7 +132,9 @@ For version 0.5.0 two further sets of 50 new requests were run through the wordi
 
 ## Size of the professional rules
 
-A card with one method adds 1,882 characters to a request on average and 2,633 at most, without the paths to the files, measured over all 426 methods: about 470 tokens at four characters per token. Before version 0.14.0 it was 1,226 and 1,478; the difference is the choice of an approach and the list of places with current examples. In creative work up to five earlier directions are added once there are any. Simple questions receive neither. In version 0.4.0 the card was a separate file that the agent had to open. The effect on the total use of a task was not measured.
+A card with one method adds 1,882 characters to a request on average and 2,633 at most, without the paths to the files, measured over all 426 methods: about 470 tokens at four characters per token. Before version 0.14.0 it was 1,226 and 1,478; the difference is the choice of an approach and the list of places with current examples. In creative work up to five earlier directions are added once there are any. Simple questions receive neither.
+
+Version 0.15.0 adds the order of work. Measured over all 426 methods, without paths: card, method and order together are 2,738 characters on average at level 1 (4,126 at most), 3,536 at level 2 (5,412) and 5,115 at levels 3 and 4 (6,934), the last with two worked examples. At four characters per token that is about 680, 880 and 1,280 tokens, so more than before, once per task; no saving is claimed. In version 0.4.0 the card was a separate file that the agent had to open. The effect on the total use of a task was not measured.
 
 ## Different clients, different results
 
@@ -143,6 +145,17 @@ Design: a first run in a new chat showed that the model drawing a site did not o
 The collector of recent sites, `fields/design/fresh.mjs`, was run on macOS on three occasions: two subjects gave six sites each, and a third run with two given addresses left out a parked domain. Windows and Linux were not tried.
 
 The addresses in the cards were requested by a program on 1 January 2027. Most opened. About 70 refuse programs or did not answer; for these a copy in a public web archive was looked up, and a few remain unconfirmed. Whether a page is the best of its field is our judgement. Four teaching videos were read by their transcripts, not watched; in the other fields the approach rests on working practice and the sources of the card.
+
+## The order of work of each profession
+
+Each of the 142 orders was written for its profession, checked by a program for form and for lines repeated between professions, and gone through in thought on a typical task. **Twenty were tried on a real request, 122 were not.** Each trial was one or two short answers by Haiku without tools; nobody judged them blind.
+
+- Ten with the first drafts: accountant, nurse, teacher, graphic designer, electrician, lawyer, copywriter, data scientist, farmer, psychologist. Two faults were found and corrected: the copywriter stopped to ask and gave no slogan, the psychologist asked about safety but left out the routine that was requested. Both then gave a usable result.
+- Twelve with the final text, the nurse and the teacher again among them, each beside the previous version of the card: nurse, tax preparer, IT support, translator, event manager, carpenter, teacher, market researcher, truck driver, interior designer, solar installer, parent. **On these short questions the conclusions were the same with and without the order of work.** Differences seen: the event manager and the interior designer kept the person's own idea and corrected its weak place instead of replacing it, and answers more often named what had not been checked. In the tax question both answers named a wrong Polish form, and both marked it as unconfirmed.
+
+The examples of weak and strong work are invented, and their calculations were recomputed. A model edited the language; the strong examples and the stopping points in health, law, finance and construction were then compared with the text before the edit, and about a dozen distorted places were corrected. Practitioners of the professions did not review them. Before 0.15.0, when the chat itself did an important smaller task (level 2), the rules of the profession reached only the file for the checker and not the chat; a live trial showed this, and it was corrected. Whether the examples improve large tasks was not measured.
+
+The check of sources on 1 January 2027 found five addresses that no longer opened; four were replaced and the fifth opens in a browser. After that, of 701 addresses 580 opened and 121 refused programs or did not answer, so those 121 are unconfirmed.
 
 ## Command guard, shorter output and continuation
 
@@ -166,7 +179,7 @@ Live runs in Claude Code on Haiku: a forced push was held before it ran; the out
 - The choice of the model in the windows of Claude Code: only `claude -p` was tried, which draws no status line and no note.
 - The team files in a real company.
 - The skills and connectors from the checked list: pages, licences and access were read, the programs were not run.
-- The effect of the 142 profession cards and 426 methods on the quality of real work. Their structure and selection were tested, and the sources of the cards; neither was reviewed by practitioners of each profession.
+- The effect of the 142 profession cards, 426 methods and 142 orders of work on the quality of real work. Their structure and selection were tested, and the sources of the cards; neither was reviewed by practitioners of each profession.
 - The open skill sets listed by profession: they were read, and each installation command was run once in a separate profile without an error; the skills themselves were not used. Their constant load is an estimate.
 - Improving existing settings as a live conversation. The commands, refusals and return were tested automatically.
 - Eleven of the thirteen detailed standards on real work; only websites and 3D were tried. 3D speed on a real phone.

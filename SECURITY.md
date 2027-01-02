@@ -30,6 +30,7 @@ For the person who approves its installation. Every statement below can be verif
 | `~/.claude/taskoutfit` (without Claude Code: `~/.taskoutfit/data`) | your answers, corrections, state of tasks, the model chosen for each chat, copies of settings. Folders with copies can be opened only by your user |
 | the same folder, `last` | for each project folder the last request and the end of the last answer of up to three chats, for 30 days, readable only by your user. `taskoutfit off continuation` stops this |
 | the same folder, `history.jsonl` | for creative work: the name of the client or project and the direction chosen, in a few words, so that two clients do not receive the same solution. It stays on your computer; the last five entries of the same field are shown to the model with such a task. `fields/design/history.py forget <project>` removes a project |
+| the same folder, `taste.jsonl` | for creative work: what you or a client accepted or refused and why, in a few words, with the name of the project or client. It stays on your computer; the last twelve entries of your own taste are shown to the model with such a task, to be used only when the work is for yourself |
 | the temporary folder of your user | the full text of an output that was shortened |
 | `~/.agents/skills` | five skills, only if you connect another program. An existing skill with the same name is preserved |
 | the rules file of a connected program, for example `~/.codex/AGENTS.md` | one block between `taskoutfit:start` and `taskoutfit:end` |
