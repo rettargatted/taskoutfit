@@ -144,6 +144,12 @@ Design: a first run in a new chat showed that the model drawing a site did not o
 
 The collector of recent sites, `fields/design/fresh.mjs`, was run on macOS on three occasions: two subjects gave six sites each, and a third run with two given addresses left out a parked domain. Windows and Linux were not tried.
 
+**Version 0.16.0, design.** The list of strong sites, the comparison with them and the check for repeats were written outside taskoutfit and then added to it. There, on **one** website, the version with these steps was preferred to the version without them in all three blind comparisons, and cost $3.03 instead of $2.51. This is one trial, not proof that results are better in general.
+
+In taskoutfit the parts were tried one by one on macOS on 2 January 2027: the list gave 127 sites; five of them were put on one picture in 83 seconds; a demonstration page was compared with an earlier copy of itself and was reported as too close; the same page was placed among three strong sites without names. One site that showed only a question about age was let through at first; that was corrected and repeated. **Not tried:** a complete website from request to finished page with the new steps in the worker, and Windows and Linux. The score that ranks the sites is our own rule.
+
+The weekly search was run twice: two professions, $0.14 for three finds, one of them older than a year by its own words, after which the instruction was made stricter; and design, $0.02 for two devices. Both were started by hand. Whether the finds improve later work was not measured.
+
 The addresses in the cards were requested by a program on 1 January 2027. Most opened. About 70 refuse programs or did not answer; for these a copy in a public web archive was looked up, and a few remain unconfirmed. Whether a page is the best of its field is our judgement. Four teaching videos were read by their transcripts, not watched; in the other fields the approach rests on working practice and the sources of the card.
 
 ## The order of work of each profession

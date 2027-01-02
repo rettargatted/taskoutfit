@@ -1,15 +1,15 @@
 # Choosing a direction
 
-Read before drawing anything people will look at: a site, a page, slides, a poster, a picture. Takes a few minutes and decides most of the result. Keep the thinking silent; the person sees the work.
+Read before drawing anything people will look at: a site, a page, slides, a poster, a picture. Think silently.
 
 ## 1. What is it for
-Name to yourself: who looks, in what mood, on what screen; the one thing they should do or feel; the one real thing this client has that a competitor does not. A tool used every day needs comfort first: take sections 1, 4 and 5 and keep the rest quiet. If the person has a brand, a sample or an existing project, that decides the look; do not replace it.
+Name: who looks, in what mood, on what screen; the one thing they should do or feel; the one real thing this client has that a competitor does not. A tool used every day needs comfort first: take sections 1, 4 and 5 and keep the rest quiet. If the person has a brand, a sample or an existing project, that decides the look; do not replace it. If they brought an idea, it is the idea: study the best done with it anywhere and make theirs clearer, bolder and richer; sections 3 and 4 then serve that idea and the rule about dropping the first idea does not apply to it.
 
 ## 2. What was used before
-`python3 {here}/history.py last design --not "<this project>"`. The new direction must differ from each recent one in at least three of five: layout idea, type character, palette, kind of picture, signature movement. Same project: `history.py last design --only "<project>"` and keep its style.
+Printed by `craft.py plan`, or `python3 {here}/history.py last design --not "<project>"`. It must differ from each recent one in at least three of five: layout idea, type character, palette, kind of picture, signature movement. Same project: keep its style.
 
 ## 3. Look at fresh work
-`node {here}/fresh.mjs <subject> <empty folder>` (about a minute; it starts a browser with an empty profile and needs the network, so ask for permission if the program restricts that; `--list` shows subjects) makes one picture of recent sites from curated galleries. Look at it. For posters, logos, type and photos use `sources.md`. Take one subject from the client's field and, if it looks tame, one from a distant field. Write down three devices and why each works there: "name as wide as the screen, so the first screen needs no slogan". Take devices, never the code, texts, pictures, logo or the whole combination of one site. No access: say so and go on with the characters below.
+`node {here}/fresh.mjs <subject> <empty folder>` (about a minute; it starts a browser with an empty profile and needs the network, so ask for permission if the program restricts that; `--list` shows subjects) gives one picture of the strongest recent sites, chosen by awards, juries and age. Look at it. For posters, logos, type and photos use `sources.md`. Take one subject from the client's field and, if it looks tame, one from a distant field. Write down three devices and why each works there: "name as wide as the screen, so the first screen needs no slogan". Take devices, never the code, texts, pictures, logo or the whole combination of one site. No access: say so and go on with the characters below.
 
 ## 4. Choose
 Write down the first idea and its palette: everyone gets the same ones for this subject, so they are out unless the person asked for them. Then three directions that differ in the idea and the build of the page, not in colour. At least one starts from a device seen in step 3, not from the emblem or colour of the trade. Pick by the client, not by fashion:
@@ -33,7 +33,7 @@ Each needs a reason from this client, otherwise change it: cream background with
 - Type scale with a clear step (about 1.25 for text pages, far bolder for posters); large type tight, text 16 px or more with line height near 1.5 and lines of 45 to 75 characters.
 - One or two strong vertical lines that everything obeys, and one element that breaks them on purpose.
 - Neighbouring sections differ in construction, not only in background: full picture, plain text, dense table, a pause.
-- One main action, in the same words everywhere, as a filled button. The menu stays ordinary.
+- One main action, in the same words everywhere, as a filled button that stays in reach while a long scene scrolls, on a phone too.
 - Everything important is there without hover, without movement and on a phone. The first screen, picture included, is complete within a second.
 
 ## 7. Look and record

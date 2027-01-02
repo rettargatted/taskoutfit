@@ -246,6 +246,7 @@ Les fiches sur la santé, le droit, la finance et la construction contiennent de
 | **short output** | Raccourcit les longues sorties de tests et de compilation. Les erreurs restent entières et le texte complet est conservé dans un fichier |
 | **continuation** | Note où une conversation s'est arrêtée, pour que la suivante dans le même dossier puisse reprendre |
 | **backups** | Crée chaque semaine une copie locale des réglages de Claude |
+| **weekly search** | Désactivé tant que vous ne l'activez pas. Dans Claude Code, recherche une fois par semaine de nouvelles méthodes dans vos domaines de travail. Utilise votre forfait : au plus trois appels courts par semaine, chacun limité à 0,25 $ |
 
 Écrivez vos demandes en français ; les réponses seront aussi en français. Les commandes sont les mêmes dans toutes les langues :
 

@@ -6,6 +6,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 os.environ["TASKOUTFIT_HISTORY"] = str(Path(tempfile.mkdtemp()) / "history.jsonl")  # never the list of the person who runs the tests
+os.environ["TASKOUTFIT_HOME"] = tempfile.mkdtemp()
 from fields import HERE, HOW, PROFESSIONS, check_part, method, methods, profession, public_list, ready, scheme
 
 # Everyday messages that belong to no profession: a card here would only waste tokens.
@@ -106,7 +107,7 @@ import fields
 hit = lambda word, text: bool(re.search(fields.stem(word), text))
 assert hit("ad", "an ad campaign") and hit("ad", "two ads") and not hit("ad", "add my address") and not hit("cat", "the category") and not hit("то", "только это")
 assert hit("plan", "planning a move") and hit("3d", "a 3d model") and hit("b/у", "куплю b/у стол") and method("plumber", "zzz") is None
-assert set(AREAS) == names and len({json.dumps(a["steps"]) for a in AREAS.values()}) == len(names), "every profession has an order of work of its own"
+assert set(AREAS) == names | {"design"} and len({json.dumps(a["steps"]) for a in AREAS.values()}) == len(names) + 1, "every profession has an order of work of its own"
 got = ready("plumber", "the kitchen tap is leaking")
 assert "METHOD, " in got and "Sources" not in got and "[1]" not in got and "Checks:" in got and "Other methods, open only" in got and "METHOD, " not in ready("plumber", "zzz")
 note = lambda *a: subprocess.run([sys.executable, "-B", str(HERE / "design/history.py"), *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout
@@ -119,8 +120,21 @@ assert "Mill" not in note("last", "design", "--not", "mill café") and "forgotte
 import taskoutfit
 note("add", "design", "Mill Café", "flour dust, wide serif")
 draft = taskoutfit.orders(3, "T", {"websites"})
-assert str(HERE / "design") + "/direction.md" in draft and "Mill Café" in draft and "{design}" not in draft and "{earlier}" not in draft, "whoever draws the page chooses the direction"
-assert "direction.md" not in taskoutfit.orders(3, "T", {"data"})
+assert f'"{HERE}/craft.py" plan design --level 3' in draft and "{fields}" not in draft and "AFTER THE PAGE WORKS" in draft, "whoever draws the page chooses the direction"
+assert "craft.py" not in taskoutfit.orders(3, "T", {"data"})
+# The design area: who it is for, what was used before, and repeats that are not allowed even once
+craft = lambda *a: subprocess.run([sys.executable, "-B", str(HERE / "craft.py"), *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+plan = craft("plan", "design", "--level", "3", "--project", "Dock", "--subject", "food")
+assert "FOR WHOM is unknown" in plan and "Mill Café: flour dust" in plan and "{" not in plan and "comparison" in plan.partition("SKIPPED")[0]
+assert "FOR WHOM" not in craft("plan", "design", "--level", "3", "--project", "Dock", "--for", "client") and "FOR WHOM" not in craft("plan", "nurse", "--level", "3", "--project", "x")
+with tempfile.TemporaryDirectory() as t:
+    f = Path(t) / "traits.json"
+    look = lambda fonts, idea, *more: (f.write_text(json.dumps({"palette": ["#112233"], "fonts": fonts, "layout": [1, 2, 3, 4], "effects": ["still"], "idea": idea})), craft("work", "check", "design", "--project", *more, "--traits", str(f), "--save"))[1]
+    assert "no repeats" in look(["Syne"], "flour dust", "First")
+    again = look(["Syne"], "flour dust", "Second")
+    assert "TOO CLOSE" in again and 'CHANGE fonts: already used in "First"' in again
+    note("forget", "first")
+    assert '"First"' not in (Path(os.environ["TASKOUTFIT_HOME"]) / "works.jsonl").read_text(encoding="utf-8")
 for f in [*(HERE / "design").rglob("*")]:
     if f.is_file() and f.suffix != ".pyc" and re.search(r"[а-яё]|/Users/\w|/home/\w", f.read_text(encoding="utf-8"), re.I):
         bad.append(f"design/{f.name}: text outside English, or a personal path")

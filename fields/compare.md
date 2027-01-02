@@ -16,6 +16,8 @@ Not "good examples": the strongest that can be found. At least two of these, and
 
 In a field without pictures the same order holds: the results side by side without names, the same criteria, the same demand for proof.
 
+4. Impression is half of it. Check the purpose apart from the order: what should the visitor do here, and is the way to it in sight at every step, on a phone too? If not, that is an important remark even for a work in first place.
+
 ## Answer, up to 200 words
 ORDER: numbers from strongest to weakest, one reason of up to 8 words each
 WEAKER:

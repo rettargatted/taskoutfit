@@ -45,6 +45,7 @@ p_guard = Trattiene un comando che distruggerebbe del lavoro finché non si dà 
 p_output = Accorcia i lunghi output di test e build. Gli errori restano interi e il testo completo è conservato in un file
 p_continue = Annota dove si è fermata una chat, così la successiva nella stessa cartella può proseguire
 p_backups = Crea ogni settimana una copia locale delle impostazioni di Claude
+p_news = Disattivato finché non lo attiva. In Claude Code, una volta alla settimana cerca nuovi metodi nei settori in cui lavora. Usa il suo piano: al massimo tre chiamate brevi a settimana, ciascuna limitata a 0,25 $
 commands_note = Scrivere le richieste in italiano; anche le risposte saranno in italiano. I comandi sono uguali in tutte le lingue:
 message = Messaggio
 effect = Effetto

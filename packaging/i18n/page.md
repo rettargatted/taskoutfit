@@ -243,6 +243,7 @@ python3 ~/taskoutfit/install.py
 | **short output** | {p_output} |
 | **continuation** | {p_continue} |
 | **backups** | {p_backups} |
+| **weekly search** | {p_news} |
 
 {commands_note}
 

@@ -281,6 +281,7 @@ Cards for health, law, finance and construction contain general working rules. T
 | **short output** | Shortens long output of tests, builds and installers before the model reads it. Errors stay whole, and the full text is kept in a file |
 | **continuation** | Notes where a chat stopped, so that the next one in the same folder can go on |
 | **backups** | Creates a weekly local copy of the Claude settings |
+| **weekly search** | **Off until you switch it on.** In Claude Code, once a week looks for new methods in the fields you work in. Uses your plan: at most three short calls a week, each limited to $0.25. In creative work a find is used at once; in every other field it waits for your decision |
 
 Every component can be switched off and on in the chat:
 
@@ -293,6 +294,7 @@ Every component can be switched off and on in the chat:
 | `remember: <rule>` | Stores a rule for all later chats |
 | `continue the last chat` | Goes on where the previous chat in this folder stopped |
 | `taskoutfit only <folder>` / `taskoutfit only off` | Limits changes of files to one folder, or removes the limit |
+| `taskoutfit news` | Shows what the weekly search found; `taskoutfit news keep 3` or `drop 3` decides on a find |
 | `taskoutfit usage` | Shows the use of the last days by model and project, from local records |
 | `switch from <plugin> to taskoutfit` | Compares it with an installed plugin, then switches that one off after your approval. `switch my old plugins back on` reverses this |
 | `taskoutfit setup` | Changes the answers given during setup |

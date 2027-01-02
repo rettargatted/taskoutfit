@@ -104,6 +104,19 @@ The checking agents do not see the worker's reasoning. They get your request, th
 
 When a chat finishes an answer, `scripts/resume.py` stores the last request and the end of the answer for this folder, at most three chats, for 30 days. A new chat in the folder gets one line saying that such a note exists; `continue the last chat` brings the note itself. No model is called and no other history is kept. `taskoutfit off continuation` stops the notes.
 
+## Weekly search for new methods
+
+Off until you say `taskoutfit on weekly search`; `taskoutfit off weekly search` stops it. It works in Claude Code only, because it starts the `claude` command. `scripts/news.py` runs in the background at the start of a chat when a week has passed; no schedule is added to the computer.
+
+- **What is searched.** Only fields that your checked tasks of the last five weeks belonged to. While the search is on, the name of the field and the date are noted, not the task.
+- **Design.** Without a model: `fields/design/pool.mjs` renews the list of the strongest recent sites (awards, a second jury, jury score, age) and the pictures of up to four subjects you used. Then one short model call looks at one picture of the newest winners and notes one to three devices.
+- **Other professions.** At most two a week, the one that waited longest first: one short model call with web search for each. The call gets the name of the profession and the date, nothing about you or your work. A find needs the address of its page; if the page does not open by program, the find is dropped.
+- **Creative work** (the 27 professions whose results differ by client): a find is added to the next checked tasks of that field, marked as found by a search and not reviewed.
+- **Every other field**, among them health, law, money, building and code: a find only waits. Norms and the order of work are never changed by the search. `taskoutfit news` lists the finds with their pages, `taskoutfit news keep <number>` lets later work see one, `drop` removes it.
+- **Cost.** At most three calls a week, each stopped at $0.25. `taskoutfit news` shows the cost of the last search.
+
+Without the weekly search the list of the strongest sites can be made by hand: `node fields/design/pool.mjs`, about four minutes, no model. Without the list `fresh.mjs` takes the newest sites of two curated galleries.
+
 ## Improving existing settings
 
 `skills/improve` and `scripts/improve.py` review the user's own `CLAUDE.md`, rules, skills, agents and settings. The script reports signs (length, missing basic rules, vague wording, unclear skill descriptions); the assistant reads the files, selects at most five changes and prepares them. Each is shown as a difference with a code and applied only with that code after approval. Earlier versions are kept and can be restored. The complete list of limits is in [SECURITY.md](../SECURITY.md#changes-to-existing-files).
@@ -142,7 +155,8 @@ Ordinary messages that the plugin handles itself, without a model.
 | `taskoutfit usage`, `taskoutfit usage 30` | use of the last 7 or 30 days by model and project, from the records Claude Code keeps on this computer |
 | `taskoutfit switch` | compare with the plugins you have and [move](SWITCHING.md) |
 | `stop` | drop the checks of the current task |
-| `taskoutfit off memory` / `on memory` | one part, by its plain name: checks, briefs, professional rules, working rules, corrections, my skills, tool offers, planner, prompt writer, strict check, model choice, guard, short output, continuation, backups |
+| `taskoutfit off memory` / `on memory` | one part, by its plain name: checks, briefs, professional rules, working rules, corrections, my skills, tool offers, planner, prompt writer, strict check, model choice, guard, short output, continuation, backups, weekly search (off at first) |
+| `taskoutfit news`, `news keep 3`, `news drop 3` | what the weekly search found, and your decision on a find |
 | `taskoutfit status` | check the setup, see how many tasks ran |
 
 In a terminal, from the plugin's folder: `python3 scripts/setup.py` shows its own commands, among them `export <folder>` (skills for other agents), `rules` (the working rules as text for another agent's rules file), `connect` and `disconnect` (other AI programs), `chat <folder>` (instructions and skills for chats on websites), `team <folder>`, `backup` and `remove`.
@@ -197,11 +211,12 @@ See [For a team or a company](TEAMS.md).
 | `fields/*.md`, `fields.json` | 13 detailed standards, and the wording that selects them |
 | `fields/professions/*.md`, `professions.json` | 142 profession and task cards, and the wording that selects them |
 | `fields/methods/*.md` | 426 working methods, three for each profession, and the word stems that select them |
-| `fields/areas/*.json` | the order of work of each of the 142 professions, in 13 files by group |
+| `fields/areas/*.json` | the order of work of each of the 142 professions, in 13 files by group, and `design.json` for the look of sites, 3D and slides |
 | `fields/best/*.md` | two worked examples of weak and strong work for each profession, signs of the best work, sources |
 | `fields/craft.py`, `compare.md` | prints the steps a task of this size deserves and keeps the person's taste; rules for comparing with the best |
 | `packaging/sources.py` | opens every address named in `fields/` and lists those that are gone; runs weekly on GitHub, reports only |
-| `fields/design/` | for work people look at: how a direction is chosen, effects with tested code, pictures, galleries; `fresh.mjs` opens recent sites from public galleries in a browser with an empty profile and makes one picture of them; `history.py` keeps the directions given to earlier clients, on this computer only |
+| `fields/design/` | for work people look at: how a direction is chosen, effects with tested code, pictures, galleries; `pool.mjs` makes the list of the strongest recent sites by rule; `fresh.mjs` opens them in a browser with an empty profile and makes one picture; `work.mjs` compares a finished page with earlier works and puts it among the strongest without names; `history.py` keeps the directions given to earlier clients, on this computer only |
+| `scripts/news.py` | the weekly search, off by default |
 | `fields/measure.mjs` | measures a page: contrast, sideways scroll, press targets, LCP, CLS |
 | `fields/new-field.md`, `SOURCES.md` | how to add a field; where the rules come from |
 | `tests/logic.py` | free test of the code, no model calls |
@@ -211,6 +226,7 @@ See [For a team or a company](TEAMS.md).
 | `tests/professions.py` | free test of the 142 cards: structure, sources, and the choice of card and method on 427 messages |
 | `tests/commands.py`, `moving.py` | free test of the guard, shorter output, continuation, usage and moving |
 | `tests/plugins.py` | free test of the plugins for other programs with their documented events |
+| `tests/news.py` | free test of the weekly search: off by default, what only waits, what is refused |
 | `tests/languages.py` | free test of the page in other languages: complete, up to date, same figures, working links |
 | `tests/improve.py` | free test of changes to existing files: approval, refusal, return |
 | `assets/` | pictures for this page and their source |

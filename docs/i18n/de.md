@@ -246,6 +246,7 @@ Die Karten zu Gesundheit, Recht, Finanzen und Bau enthalten allgemeine Arbeitsre
 | **short output** | Kürzt lange Ausgaben von Tests und Builds. Fehler bleiben vollständig, der ganze Text wird in einer Datei aufbewahrt |
 | **continuation** | Hält fest, wo ein Chat aufgehört hat, damit der nächste im selben Ordner weitermachen kann |
 | **backups** | Legt wöchentlich eine lokale Kopie der Claude-Einstellungen an |
+| **weekly search** | Ausgeschaltet, bis Sie es einschalten. Sucht in Claude Code einmal pro Woche nach neuen Methoden in den Bereichen, in denen Sie arbeiten. Nutzt Ihr Kontingent: höchstens drei kurze Aufrufe pro Woche, jeder auf 0,25 $ begrenzt |
 
 Schreiben Sie Ihre Anfragen auf Deutsch; die Antworten kommen ebenfalls auf Deutsch. Die Befehle sind in allen Sprachen gleich:
 

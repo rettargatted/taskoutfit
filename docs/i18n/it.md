@@ -246,6 +246,7 @@ Le schede su salute, diritto, finanza ed edilizia contengono regole generali di 
 | **short output** | Accorcia i lunghi output di test e build. Gli errori restano interi e il testo completo è conservato in un file |
 | **continuation** | Annota dove si è fermata una chat, così la successiva nella stessa cartella può proseguire |
 | **backups** | Crea ogni settimana una copia locale delle impostazioni di Claude |
+| **weekly search** | Disattivato finché non lo attiva. In Claude Code, una volta alla settimana cerca nuovi metodi nei settori in cui lavora. Usa il suo piano: al massimo tre chiamate brevi a settimana, ciascuna limitata a 0,25 $ |
 
 Scrivere le richieste in italiano; anche le risposte saranno in italiano. I comandi sono uguali in tutte le lingue:
 

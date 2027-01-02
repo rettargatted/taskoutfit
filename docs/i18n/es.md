@@ -246,6 +246,7 @@ Las fichas de salud, derecho, finanzas y construcción contienen reglas generale
 | **short output** | Acorta las salidas largas de pruebas y compilaciones. Los errores se conservan enteros y el texto completo se guarda en un archivo |
 | **continuation** | Anota dónde se detuvo un chat para que el siguiente en la misma carpeta pueda continuar |
 | **backups** | Crea cada semana una copia local de la configuración de Claude |
+| **weekly search** | Desactivado hasta que usted lo active. En Claude Code, una vez por semana busca métodos nuevos en los campos en los que trabaja. Consume su plan: como máximo tres llamadas breves por semana, cada una limitada a 0,25 $ |
 
 Escriba sus solicitudes en español; las respuestas también serán en español. Los comandos son iguales en todos los idiomas:
 

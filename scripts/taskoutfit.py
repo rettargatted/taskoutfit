@@ -8,7 +8,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import connect, guard, home, intake, resume, usage
-from words import FORCE, INFO, KEEP, ONLY, RESUME, SETUP, SHORT_REPLY, STOP, SWAP, SWITCH, USAGE, asks_person, part_switch
+from words import FORCE, INFO, KEEP, NEWS, ONLY, RESUME, SETUP, SHORT_REPLY, STOP, SWAP, SWITCH, USAGE, asks_person, part_switch
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPTS = ROOT / "prompts"
@@ -173,19 +173,23 @@ def rules_part(rules, text, level):
     if cards:
         import fields
         parts += [fields.ready(n, text, level) for n in cards]
+    if home.has("news"):
+        import news
+        news.used(n for n, _, _ in rules)
+        parts += [x for x in map(news.lines, cards) if x]
     return "\n\n".join(parts)
 
 
-def artist(name):
+def artist():
     """The first draft decides the look, so the choice of a direction belongs to whoever draws it, not to the agent that checks."""
     import fields
-    return section("First draft").replace("{design}", str(fields.HERE / "design")).replace("{earlier}", fields.earlier(name).strip().replace("\n", " "))
+    return section("First draft").replace("{fields}", str(fields.HERE))
 
 
 def orders(level, task="", names=(), on=""):
     if level >= HEAVY:
         looks = {x.strip().lower() for x in option("first_draft_for", "websites, 3d, presentations").split(",")} & set(names)
-        how = (artist(min(looks)) + "\n\n" if looks else "") + section("Handover")
+        how = (artist() + "\n\n" if looks else "") + section("Handover")
     else:
         how = section("Alone") + ("\n" + section("Second look") if level == 2 else "")
     model = option("full_worker_model", "opus") if level == FULL else option("worker_model", "sonnet")
@@ -381,6 +385,11 @@ def on_session(data, sid):
         result["hookSpecificOutput"] = {"hookEventName": "SessionStart", "additionalContext": rules}
     if data.get("source") == "startup" and not home.answers().get("asked"):
         result["systemMessage"] = "taskoutfit is installed and active. A short setup of up to three questions follows your first message."
+    if home.has("news") and data.get("source") == "startup" and not result.get("systemMessage"):
+        import news
+        found = news.untold()
+        if found:
+            result["systemMessage"] = found
     on = re.search("haiku|sonnet|opus|fable", str(data.get("model") or ""))
     if on and chooses() and home.has("model"):
         home.write(home.CONFIG / "taskoutfit/model" / f"{sid}.on", on[0])
@@ -426,6 +435,10 @@ def on_prompt(data, sid):
     m = ONLY.match(msg)
     if m:
         say(guard.limit(STATE, sid, m[1].strip(), data.get("cwd")))
+    m = NEWS.match(msg)
+    if m:
+        import news
+        say(news.decide(int(m["n"]), bool(re.match("keep|ост", m["do"], re.I))) if m["do"] else news.report())
     m = USAGE.match(msg)
     if m:
         say(usage.report(m[1] or 7))
