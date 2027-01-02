@@ -17,6 +17,25 @@ PROFESSIONS = [{**p, "file": f"professions/{p['name']}.md"}
                for p in json.loads((HERE / "professions.json").read_text(encoding="utf-8"))["professions"]]
 MAKERS = {"graphic-designer", "illustrator", "photographer", "video-editor", "copywriter", "musician", "interior-designer", "social-media", "email-marketer", "paid-ads"}
 BUILT = {"websites", "3d", "apps", "code"}
+LONG = 100  # a longer message names things and people on the way, so its words alone pick the wrong profession more often than the right one
+
+
+def menu():
+    """The names and the work of all professions, for a model that chooses."""
+    return "\n".join(f"{p['name']}: {p['about']}" for p in PROFESSIONS)
+
+
+def named(answer):
+    """The profession a model named, "none", or "" if it named nothing known. A longer answer ends with its conclusion."""
+    found = re.findall(r"(?<![\w-])(" + "|".join(sorted((re.escape(p["name"]) for p in PROFESSIONS), key=len, reverse=True)) + r"|none)(?![\w-])", answer.lower())
+    return found[-1] if found else ""
+
+
+def chosen(message, name):
+    """The sets and the card when the profession is already known. A site or a program only mentioned in work of another kind brings no rules for building it."""
+    card = next((p for p in PROFESSIONS if p["name"] == name), None)
+    other = card and card["group"] not in ("Software and IT", "Design and media")
+    return [f for f in pick(message) if not (other and f["name"] in BUILT)] + ([card] if card else [])
 
 
 def plain(message):
@@ -121,7 +140,7 @@ def earlier(name):
         return ""
     finally:
         sys.path.remove(str(script.parent))
-    out = f"\nBefore drawing read {HERE / 'design/direction.md'}; for a picture also pictures.md beside it." if name in ("graphic-designer", "illustrator") else ""
+    out = f"\nBefore drawing read {HERE / 'design/direction.md'}; for a picture also pictures.md beside it. For the cover of a video: python3 \"{HERE / 'craft.py'}\" plan cover --level 2 --project \"<video>\" --subject \"<words a viewer types>\"" if name in ("graphic-designer", "illustrator") else ""
     if rows:
         out += "\nAlready used for others, choose a clearly different one (for the same client keep its own): " + "; ".join(f'{r["project"]}: {r["direction"]}' for r in rows)
     return out + f'\nWhen the work for a client or project is finished, record it: python3 "{script}" add {area} "<client>" "<direction in 5 to 12 words>"'
@@ -129,6 +148,24 @@ def earlier(name):
 
 def slug(group):
     return re.sub(r"\W+", "-", group.lower())
+
+
+def taste(name, spec):
+    """What the person accepted and refused before, and how to record the next word; only where taste decides."""
+    if "taste" not in spec["steps"]:
+        return ""
+    sys.path.insert(0, str(HERE))
+    try:
+        import craft
+        area, out = "design" if name in DESIGN else name, ""
+        liked = craft.show_taste(area, "me")
+        if liked:
+            out += "\nTASTE of the person, only if the work is for themselves (the latest word wins):\n" + "\n".join(liked)
+        return out + f'\nWhen the person or a client accepts or refuses a look, record it: python3 "{HERE / "craft.py"}" taste add {area} --who me|"<client>" --yes|--no --project "<project>" "<what and why>"'
+    except (Exception, SystemExit):
+        return ""
+    finally:
+        sys.path.remove(str(HERE))
 
 
 def scheme(name, level):
@@ -146,12 +183,7 @@ def scheme(name, level):
         if level < 2:
             lines = [x for x in lines if "Stop:" in x or "ONLY IF" in x and "Stop:" in lines[lines.index(x) - 1] or x.startswith(("USUAL MISTAKES", "ACCEPTED", "HONESTY"))]
         out = "\n".join(re.sub(r"^(\d+\.) \d+: ", r"\1 ", x) for x in lines)
-        if "taste" in spec["steps"]:
-            area, script = "design" if name in DESIGN else name, HERE / "craft.py"
-            liked = craft.show_taste(area, "me")
-            if liked:
-                out += "\nTASTE of the person, only if the work is for themselves (the latest word wins):\n" + "\n".join(liked)
-            out += f'\nWhen the person or a client accepts or refuses a look, record it: python3 "{script}" taste add {area} --who me|"<client>" --yes|--no --project "<project>" "<what and why>"'
+        out += taste(name, spec)
         if level > 2:
             best = (HERE / f"best/{group}.md").read_text(encoding="utf-8").partition(f"\n## {spec['title']}\n")[2].partition("\n## ")[0]
             out += "\n\nWEAK AND STRONG WORK (invented cases: take the reason, not the words or numbers):\n" + re.sub(r"\n{2,}", "\n", re.sub(r"\[([^\]]+)\]\((\S+?)\)", r"\1 \2", best)).strip()
@@ -185,6 +217,8 @@ def ready(name, message, level=1):
     card = re.sub(r"(?m)^## Approach: (.+)$", lambda m: f"Choose the approach: {HOW[m[1]]}.", card)
     card, _, look = card.partition("\n## Where to look\n")
     title, _, body = card[2:].partition("\n")
+    if level < 3:
+        return brief(name, title, body, message, level)
     out = f"FIELD RULES, {title} ({path}):\n" + re.sub(r"\n{2,}", "\n", body.replace("## Checks", "Checks:")).strip()
     if "## Approach: differs by client" in path.read_text(encoding="utf-8"):
         out += earlier(name)
@@ -200,6 +234,36 @@ def ready(name, message, level=1):
     if rest:
         out += f"\n\n{'Other methods' if best else 'Methods'}, open only if the task needs one: {'; '.join(rest)} ({HERE / 'methods' / (name + '.md')})"
     return out
+
+
+SILENT = """Use this as an expert's memory, in silence. In blind trials a retelling of such rules gave worse answers than no rules, so:
+1. First work out the answer from this person's own facts, numbers, plan and fears. What is particular to them gets the space; their idea stays and is made to work.
+2. Then go through the list for what you missed: a danger, a duty, a wrong sum, a step nobody has time for, a piece they still have to write themselves. Mend only that. What changes nothing for this person stays out, however correct.
+3. Hand over the finished pieces they need today: the text to send, the times, the amounts, the fallback if the first way fails. What they planned to do themselves and can do safely stays theirs.
+4. Nothing of this note shows in the answer: no rules, steps, checks, records or what you did not run. An unconfirmed fact is marked where it stands."""
+
+
+def brief(name, title, body, message, level):
+    """For an answer or one small thing: what an expert would not forget, without the paperwork of a project."""
+    rules = re.sub(r"\n{2,}", "\n", re.sub(r"(?m)^Choose the approach:.*\n?", "", body.partition("## Checks")[0])).strip()
+    checks = [f"{a} ({b})" for a, b in re.findall(r"(?m)^\| ([^|]+?) \| ([^|]+?) \|$", body.partition("## Checks")[2]) if a != "What" and set(a) != {"-"}]
+    file = HERE / f"areas/{slug(next(p['group'] for p in PROFESSIONS if p['name'] == name))}.json"
+    if file.exists():
+        spec = json.loads(file.read_text(encoding="utf-8"))[name]
+    else:  # the plugins for other programs carry the order of work at the end of the methods
+        text = (HERE / "methods" / f"{name}.md").read_text(encoding="utf-8")
+        part = lambda start, end: [(text.partition(start)[2].partition(end)[0]).strip()]
+        spec = {"steps": {}, "errors": part("\nUsual mistakes: ", ".\n"), "accept": part("\nReady when: ", ". A step not")}
+    best = method(name, message)
+    out = f"FIELD RULES, {title}\n{SILENT}\n\nWHAT A GOOD {title.upper()} KEEPS IN MIND:\n{rules}"
+    if best and level > 1:
+        out += f"\n- {best[0]}: {best[1]}"
+    out += "\nUSUAL MISTAKES: " + "; ".join(spec["errors"])
+    out += "\nLOOK AGAIN AT: " + "; ".join(checks)
+    out += "\nREADY WHEN: " + "; ".join(spec["accept"])
+    if name not in DESIGN and next(p["group"] for p in PROFESSIONS if p["name"] == name) != "Design and media":
+        return out
+    return out + earlier(name) + (taste(name, spec) if level > 1 else "")
 
 
 def by_group(line, head="## {}\n"):
@@ -222,13 +286,13 @@ def public_list():
     sets = "\n".join(f"| <a id=\"{k['name']}\"></a>[{k['name']}]({k['source']}) | {k['gives']} | {k['skills']} | {k['tokens']} | {k['licence']} | `{k['install'].split(' && ')[0]}`<br>`{k['install'].split(' && ')[1]}` |" for k in packs)
     return f"""# Professions and tasks
 
-{len(PROFESSIONS)} cards and {sum(len(methods(p["name"])) for p in PROFESSIONS)} working methods. Each holds working rules, the approaches used in the field and when each fits, a table of checks, places with current examples and the sources. A card is chosen automatically by the wording of a request; when the wording does not settle it, the model that sets the level of checking chooses from this list. The {len(FIELDS)} detailed rule sets for kinds of result (websites, code, data, documents and others) are in [fields](../fields) and apply alongside a card.
+{len(PROFESSIONS)} cards and {sum(len(methods(p["name"])) for p in PROFESSIONS)} working methods. Each holds working rules, the approaches used in the field and when each fits, a table of checks, places with current examples and the sources. A card is chosen automatically: by the wording of a short request, and by the least expensive model, which reads this list, for a longer one. The {len(FIELDS)} detailed rule sets for kinds of result (websites, code, data, documents and others) are in [fields](../fields) and apply alongside a card.
 
 Cards for health, law, finance and building give general working rules. They do not replace a licensed specialist.
 
 ## What a request receives
 
-The card of the profession and the one method that fits the request. The other methods are only named, with the path to their file. A request that belongs to no profession receives nothing.
+The card of the profession and the one method that fits the request, in a short form for an answer and in full for a large task, where the other methods are named with the path to their file. A request that belongs to no profession receives nothing.
 
 """ + rows + f"""
 
