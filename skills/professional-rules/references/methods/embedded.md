@@ -11,3 +11,20 @@ Budget: current × time for each state, sum per day, divide the usable capacity 
 ## Update in the field
 <!-- words: update, ota, bootloader, обновлени, загрузчик -->
 Two slots or a recovery image, signed image, version check. Switch only after a full download and a check sum; return to the old one if the new one does not report itself healthy. Test loss of power at each stage. Roll out to a few devices first.
+
+## Order of work
+
+A small job needs only the steps with "Stop", the mistakes and the signs of readiness. The person's own idea is developed, not replaced.
+
+1. Check the chip, its errata, clock, memory and what else uses the pin.
+2. Define the worst-case time and memory budget and what an interrupt does.
+3. Ensure a safe state in hardware at reset and on failure. Stop: none, with no power stage connected. (only if motor, heat, battery)
+4. First run the smallest possible program on the board and observe the signal on a logic analyzer.
+5. The device must survive a power cut mid-update. (only if update)
+6. Test long-run operation, heat and low voltage, and measure sleep current.
+
+Compare with: measured signals and current, the datasheet.
+
+Usual mistakes: Unprotected shared variable; Blocking inside an interrupt; Watchdog fed by a timer.
+
+Ready when: the answer holds a usable result, and what is missing is named beside it and does not replace it; It runs for days and recovers on its own after any power cut; Worst-case timing and memory use were calculated; The state at reset and on failure is safe without the firmware; Signals were measured, not assumed; It ran for days, including through power cuts. A step not carried out is named, not called checked.

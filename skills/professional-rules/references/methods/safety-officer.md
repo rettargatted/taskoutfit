@@ -11,3 +11,20 @@ Help and stop danger, keep the place as it is, notify within the legal term. Pho
 ## Briefing
 <!-- words: briefing, training, toolbox, instruction, инструктаж, обучен, памятк, инструкц -->
 One topic, 5–10 minutes, at the place. A real case, three dangers of today, what we do, when to stop work. Show, ask to show. In the language of those present. Signature is not proof of understanding: watch in an hour. Record date, topic and who attended.
+
+## Order of work
+
+A small job needs only the steps with "Stop", the mistakes and the signs of readiness. The person's own idea is developed, not replaced.
+
+1. Walk through the actual job with the people who do it; list what can kill or maim before minor hazards.
+2. For each hazard, try in order: elimination, substitution, engineering controls (enclosure), administrative controls, PPE.
+3. Check the country, number and clause at the official source. (only if a rule applies)
+4. Stop: work stays stopped until the control is in place. (only if deadly danger without control)
+5. Give aid and secure the scene, then establish the facts in time order, then why each step made sense; no blame. (only if after an accident)
+6. Owner, date, and an on-site check.
+
+Compare with: the law of the country, what is observed on site.
+
+Usual mistakes: Hard hats and paying attention named as the main control measure; A document copied from another site; The danger to visitors and cleaners is overlooked.
+
+Ready when: the answer holds a usable result, and what is missing is named beside it and does not replace it; A worker can say what may kill them here and what prevents it; Measures follow this order: eliminate, substitute, isolate, organize, personal protective equipment; Each hazard has an owner, a date and a residual risk; The people who do the work have been consulted; The applicable national regulation is cited by number; The emergency plan for injury or fire is known to everyone and has been tested in drills, not only written down. A step not carried out is named, not called checked.

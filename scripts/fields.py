@@ -127,7 +127,57 @@ def earlier(name):
     return out + f'\nWhen the work for a client or project is finished, record it: python3 "{script}" add {area} "<client>" "<direction in 5 to 12 words>"'
 
 
-def ready(name, message):
+def slug(group):
+    return re.sub(r"\W+", "-", group.lower())
+
+
+def scheme(name, level):
+    """The order of work of this profession for this level. A small job gets only what stops it, the usual mistakes and the sign of readiness; worked examples come from level 3."""
+    group = slug(next(p["group"] for p in PROFESSIONS if p["name"] == name))
+    sys.path.insert(0, str(HERE))
+    try:
+        import contextlib
+        import io
+        import craft
+        spec = craft.area(name)
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            craft.main(["plan", name, "--level", str(min(4, max(1, level))), "--project", "this task"])
+        lines = said.getvalue().strip().splitlines()
+        if level < 2:
+            lines = [x for x in lines if "Stop:" in x or "ONLY IF" in x and "Stop:" in lines[lines.index(x) - 1] or x.startswith(("USUAL MISTAKES", "ACCEPTED", "HONESTY"))]
+        out = "\n".join(re.sub(r"^(\d+\.) \d+: ", r"\1 ", x) for x in lines)
+        if "taste" in spec["steps"]:
+            area, script = "design" if name in DESIGN else name, HERE / "craft.py"
+            liked = craft.show_taste(area, "me")
+            if liked:
+                out += "\nTASTE of the person, only if the work is for themselves (the latest word wins):\n" + "\n".join(liked)
+            out += f'\nWhen the person or a client accepts or refuses a look, record it: python3 "{script}" taste add {area} --who me|"<client>" --yes|--no --project "<project>" "<what and why>"'
+        if level > 2:
+            best = (HERE / f"best/{group}.md").read_text(encoding="utf-8").partition(f"\n## {spec['title']}\n")[2].partition("\n## ")[0]
+            out += "\n\nWEAK AND STRONG WORK (invented cases: take the reason, not the words or numbers):\n" + re.sub(r"\n{2,}", "\n", re.sub(r"\[([^\]]+)\]\((\S+?)\)", r"\1 \2", best)).strip()
+        if level > 3:
+            out += f"\n\nThe reviewer who did not make the work compares it with the best by {HERE / 'compare.md'}"
+        return out
+    except (Exception, SystemExit):  # the order only helps: without it the card still works
+        return ""
+    finally:
+        sys.path.remove(str(HERE))
+
+
+def order(name):
+    """The order of work as a section for programs that read the methods from a file."""
+    import json
+    group = slug(next(p["group"] for p in PROFESSIONS if p["name"] == name))
+    spec = json.loads((HERE / f"areas/{group}.json").read_text(encoding="utf-8"))[name]
+    steps = [f"{x['do']} (only if {x['if']})" if x.get("if") else x["do"] for k, x in spec["steps"].items() if k != "taste"]
+    if "taste" in spec["steps"]:
+        steps.insert(0, "Is the work for the person or for a client? Ask once if it is unclear. The person's taste counts only for their own work; for a client, the client's task and taste.")
+    return ("\n## Order of work\n\nA small job needs only the steps with \"Stop\", the mistakes and the signs of readiness. The person's own idea is developed, not replaced.\n\n"
+            + "\n".join(f"{i}. {x}" for i, x in enumerate(steps, 1))
+            + f"\n\nCompare with: {spec['against']}.\n\nUsual mistakes: {'; '.join(spec['errors'])}.\n\nReady when: {'; '.join(spec['accept'])}. A step not carried out is named, not called checked.\n")
+
+
+def ready(name, message, level=1):
     """The card and one method as text: inserted into the request, so the model spends no step on opening files.
     Sources stay in the file; other methods are only named."""
     path = HERE / "professions" / f"{name}.md"
@@ -140,6 +190,9 @@ def ready(name, message):
         out += earlier(name)
     if look:
         out += "\nReferences as they are today, open one or two if the task needs them; take the principle, not the text, code or pictures; if a page does not open, search by its name:\n" + re.sub(r"\[([^\]]+)\]\((\S+?)\)", r"\1 \2", look).strip()
+    steps = scheme(name, level)
+    if steps:
+        out += f"\n\nORDER OF WORK:\n{steps}"
     best = method(name, message)
     if best:
         out += f"\n\nMETHOD, {best[0]}:\n{best[1]}"

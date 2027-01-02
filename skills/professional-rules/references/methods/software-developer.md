@@ -11,3 +11,20 @@ See the tests pass first; without tests, write a few on what the code does now. 
 ## Speed
 <!-- words: faster, slow, speed, optimize, optimise, performance, ускор, медлен, быстре, оптимиз, производительн -->
 Reproduce the slow case with realistic data and write down the time. Find where it goes with a profiler or the query plan, do not guess. Usual causes: a query inside a loop, a missing index, work done twice, too much loaded at once, waiting one after another. Change the largest one, measure again in the same way, keep the change only if the number moved. A cache comes last and has a rule for when it expires.
+
+## Order of work
+
+A small job needs only the steps with "Stop", the mistakes and the signs of readiness. The person's own idea is developed, not replaced.
+
+1. Establish the goal, the language, who will run it and what already exists.
+2. Reproduce it, read the full stack trace and prove the root cause before fixing it. (only if a bug)
+3. Use the simplest solution that works, following the project's conventions; prefer a well-known library to your own code.
+4. Do a dry run that shows what will happen. Stop: if there is no rollback, ask. (only if files or data are changed)
+5. Run it with typical, empty, large and invalid input; show the output.
+6. Explain how to start it with a single command.
+
+Compare with: output from a real run, tests.
+
+Usual mistakes: A made-up library function; An error silently swallowed; Half the project rewritten along the way.
+
+Ready when: the answer holds a usable result, and what is missing is named beside it and does not replace it; It starts with the given command on a clean machine and produces the result shown; The output of a real run is shown; Nothing can be lost without a test run and a rollback; It is the simplest thing that works, in keeping with the project's conventions; A single command starts it. A step not carried out is named, not called checked.
