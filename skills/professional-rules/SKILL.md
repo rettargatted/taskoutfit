@@ -4,7 +4,7 @@ description: Professional requirements and checks with numbers for making a webs
 ---
 # Professional rules
 
-Open the one file that fits the task, two at most, and the card of the profession whose work it is, if there is one: [professions.md](references/professions.md) lists them, each with a file of three working methods: use the one that fits. Read its rules before you start, and go through its table of checks on the finished result. The person's own words win over these rules. Nothing fits: [new-field.md](references/new-field.md) says how to find the rules yourself.
+Open the one file that fits the task, two at most, and the card of the profession whose work it is, if there is one: [professions.md](references/professions.md) lists them, each with a file of three working methods and the order of work: use the method that fits and follow the order. Read its rules before you start, and go through its table of checks on the finished result. The person's own words win over these rules. Nothing fits: [new-field.md](references/new-field.md) says how to find the rules yourself.
 
 | Task | Rules |
 |---|---|

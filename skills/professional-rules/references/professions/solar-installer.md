@@ -22,8 +22,8 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 
 ## Where to look
 
-- [PVWatts](https://pvwatts.nrel.gov/): yield by address
-- [NREL](https://www.nrel.gov/solar/): research and prices
+- [PVWatts](https://pvwatts.nlr.gov/): yield by address
+- [NLR, formerly NREL](https://www.nlr.gov/solar/): research and prices
 - [Global Solar Atlas](https://globalsolaratlas.info/): sun by country
 
 ## Sources
