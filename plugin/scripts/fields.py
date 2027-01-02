@@ -103,6 +103,26 @@ HOW = {"differs by client": "find what is particular to this client or reader, c
        "by the case, within the rules": "say in one line which one fits; the form is set by rules, do not vary it for novelty"}
 
 
+DESIGN = {"graphic-designer", "ux-designer", "illustrator"}
+
+
+def earlier(name):
+    """For work that differs by client: what other clients already got, and how to record this one. Read here, so that no step is spent on it."""
+    area, script = "design" if name in DESIGN else name, HERE / "design/history.py"
+    try:
+        sys.path.insert(0, str(script.parent))
+        import history
+        rows = [r for r in history.load(history.place()) if r["area"] == area][-5:]
+    except (ImportError, OSError, ValueError):
+        return ""
+    finally:
+        sys.path.remove(str(script.parent))
+    out = f"\nBefore drawing read {HERE / 'design/direction.md'}; for a picture also pictures.md beside it." if name in DESIGN - {"ux-designer"} else ""
+    if rows:
+        out += "\nAlready used for others, choose a clearly different one (for the same client keep its own): " + "; ".join(f'{r["project"]}: {r["direction"]}' for r in rows)
+    return out + f'\nWhen a finished work is accepted for a named client or project: python3 "{script}" add {area} "<client>" "<direction in 5 to 12 words>"'
+
+
 def ready(name, message):
     """The card and one method as text: inserted into the request, so the model spends no step on opening files.
     Sources stay in the file; other methods are only named."""
@@ -112,6 +132,8 @@ def ready(name, message):
     card, _, look = card.partition("\n## Where to look\n")
     title, _, body = card[2:].partition("\n")
     out = f"FIELD RULES, {title} ({path}):\n" + re.sub(r"\n{2,}", "\n", body.replace("## Checks", "Checks:")).strip()
+    if "## Approach: differs by client" in path.read_text(encoding="utf-8"):
+        out += earlier(name)
     if look:
         out += "\nReferences as they are today, open one or two if the task needs them; take the principle, not the text, code or pictures; if a page does not open, search by its name:\n" + re.sub(r"\[([^\]]+)\]\((\S+?)\)", r"\1 \2", look).strip()
     best = method(name, message)

@@ -1,10 +1,11 @@
 """Checks the profession cards without calling a model: the choice on example messages, the shape of each card, the public list. Run: python3 tests/professions.py"""
-import json, re, sys
+import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+os.environ["TASKOUTFIT_HISTORY"] = str(Path(tempfile.mkdtemp()) / "history.jsonl")  # never the list of the person who runs the tests
 from fields import HERE, HOW, PROFESSIONS, check_part, method, methods, profession, public_list, ready
 
 # Everyday messages that belong to no profession: a card here would only waste tokens.
@@ -64,8 +65,8 @@ for p in PROFESSIONS:
         bad.append(f"methods/{p['name']}.md: not three methods with words and a short text")
     if re.search(r"[а-яё]", re.sub(r"<!--.*?-->", "", text), re.I) or re.search(r"/Users/|/home/|@\w+\.\w+", text):
         bad.append(f"methods/{p['name']}.md: text outside English, or personal data")
-    longest = max(len(ready(p["name"], stems[0])) for _, stems, _ in found) - 3 * len(str(HERE))
-    if longest > 2600:
+    longest = max(len(ready(p["name"], stems[0]).replace(str(HERE), "")) for _, stems, _ in found)
+    if longest > 3000:
         bad.append(f"{p['name']}: a request would receive {longest} characters")
 packs = json.loads((ROOT / "tools/packs.json").read_text(encoding="utf-8"))["packs"]
 for k in packs:
@@ -86,6 +87,16 @@ assert hit("ad", "an ad campaign") and hit("ad", "two ads") and not hit("ad", "a
 assert hit("plan", "planning a move") and hit("3d", "a 3d model") and hit("b/у", "куплю b/у стол") and method("plumber", "zzz") is None
 got = ready("plumber", "the kitchen tap is leaking")
 assert "METHOD, " in got and "Sources" not in got and "[1]" not in got and "Checks:" in got and "Other methods, open only" in got and "METHOD, " not in ready("plumber", "zzz")
+note = lambda *a: subprocess.run([sys.executable, "-B", str(HERE / "design/history.py"), *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+assert "Already used" not in ready("photographer", "zzz") and "history.py" not in ready("accountant", "zzz"), "only work that may differ keeps a list"
+note("add", "design", "Mill Café", "flour dust, wide serif"), note("add", "photographer", "Harbour", "hard side light")
+with open(os.environ["TASKOUTFIT_HISTORY"], "a") as f:
+    f.write("damaged line\n")
+assert "Mill Café: flour dust, wide serif" in ready("illustrator", "zzz") and "Harbour" not in ready("illustrator", "zzz") and "Harbour: hard side light" in ready("photographer", "zzz")
+assert "Mill" not in note("last", "design", "--not", "mill café") and "forgotten: 1" in note("forget", "Mill Café") and "Mill" not in ready("illustrator", "zzz")
+for f in [*(HERE / "design").rglob("*")]:
+    if f.is_file() and f.suffix != ".pyc" and re.search(r"[а-яё]|/Users/\w|/home/\w", f.read_text(encoding="utf-8"), re.I):
+        bad.append(f"design/{f.name}: text outside English, or a personal path")
 if (ROOT / "docs/PROFESSIONS.md").read_text(encoding="utf-8") != public_list():
     bad.append("docs/PROFESSIONS.md is behind the cards: python3 scripts/fields.py --page")
 print("\n".join("WRONG: " + b for b in bad))
