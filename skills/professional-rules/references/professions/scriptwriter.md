@@ -6,6 +6,12 @@
 - Facts and figures have a source; paid or gifted things are named clearly and early [1].
 - End with one request that follows from the video.
 
+## Approach: differs by client
+
+- One question holds the viewer: what do they want to know by the end? Choose the form by it: a story of one person, a proof, a comparison, a demonstration, a conversation.
+- A known topic needs an unexpected entry; an unknown one a familiar picture.
+- Spoken by a person: their own words and breath. By a voice: shorter sentences.
+
 ## Checks
 
 | What | How |
@@ -13,6 +19,12 @@
 | Read aloud with a timer | Fits the length, no tongue-twisters |
 | Promise | The viewer gets what the title says |
 | Claims | Each checked or removed |
+
+## Where to look
+
+- [BBC Writers](https://www.bbc.co.uk/writers/scripts/): scripts that were really made
+- [Script Slug](https://www.scriptslug.com/): scripts of current films and series
+- [TED](https://www.ted.com/talks): openings and turns, with transcripts
 
 ## Sources
 

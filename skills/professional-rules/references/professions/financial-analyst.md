@@ -8,6 +8,11 @@ Not personal tax, credit or investment advice. Rates and limits change: check th
 - Profit is not cash: show both.
 - Compare the result with companies or history; explain why it should differ.
 
+## Approach: by the case, within the rules
+
+- Value of a steady business: cash flows, checked by comparison with similar ones. A young one: scenarios, not one figure. A project: cash by year and the point of return.
+- Three cases with their reasons; show which assumption decides the result.
+
 ## Checks
 
 | What | How |
@@ -15,6 +20,12 @@ Not personal tax, credit or investment advice. Rates and limits change: check th
 | Checks inside | Balance, cash and totals are tested by formulas |
 | Zero and double | Set an input to 0 and to ×2, the result moves sensibly |
 | By hand | Recount one period outside the table |
+
+## Where to look
+
+- [EDGAR](https://www.sec.gov/edgar/search/): reports of U.S. companies
+- [Damodaran](https://pages.stern.nyu.edu/~adamodar/): rates and multiples by industry, with date
+- [FRED](https://fred.stlouisfed.org/): interest, prices, output
 
 ## Sources
 

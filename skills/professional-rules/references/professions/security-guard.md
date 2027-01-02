@@ -6,6 +6,10 @@
 - Exits are never locked while people are inside; count people at events [1].
 - Cameras: signs, no private places, days of storage, who may look.
 
+## Approach: by the case, within the rules
+
+- Notice, report, keep people away; force is the last thing and only within the law. An event: crowd and exits. A building: entry and rounds at irregular times.
+
 ## Checks
 
 | What | How |
@@ -13,6 +17,12 @@
 | Trial | Alarm at night: minutes to answer |
 | Report | Time, place, facts, witnesses, without guesses |
 | Handover | Keys, events, open matters signed |
+
+## Where to look
+
+- [ASIS](https://www.asisonline.org/): practice
+- [CISA, physical security](https://www.cisa.gov/topics/physical-security): preparation
+- [Ready.gov](https://www.ready.gov/business): plans for emergencies
 
 ## Sources
 

@@ -30,6 +30,10 @@
 17. First line: the conclusion and the decision. A short plan: problem, buyer, solution, price, channels, costs, risks, the next 30 days. A long plan is for a bank or an investor [5].
 18. Taxes, licences, contracts: name the country and region, give an official source, mark "check with a specialist".
 
+## Approach: by the case
+- Nobody has paid yet: talks and sales by hand, no plan for three years. It sells: strengthen what brings the margin. A bank or a fund asks: their form, with your figures.
+- A local service, a shop, software and a hobby for income have different decisive numbers: occupancy, turnover of stock, leaving customers, hours of the owner. Choose the two that decide here.
+
 ## Checks
 | Criterion | How |
 |---|---|
@@ -39,6 +43,12 @@
 | Competitors, including "do nothing" | at least three, with a link and the date of the price |
 | The most dangerous assumption has a test and a threshold | yes |
 | The argument against the idea | the strongest one, honestly |
+
+## Where to look
+Examples as they are today. Take the principle, not the text, code or pictures.
+- [Y Combinator Library](https://www.ycombinator.com/library): advice by stage
+- [SBA business guide](https://www.sba.gov/business-guide): steps in the U.S.
+- [FRED](https://fred.stlouisfed.org/): interest, prices, output
 
 ## Sources
 1. Eric Migicovsky, How to Talk to Users, Y Combinator Startup School.

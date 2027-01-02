@@ -6,6 +6,10 @@
 - Look round the vehicle before the way: tyres, brakes, lights, load fixed.
 - No plan that needs breaking the rules; no messages while driving.
 
+## Approach: by the case, within the rules
+
+- Hours of rest first, then the road by height and weight, then weather and parking, then the shortest way. Late: call early, do not hurry.
+
 ## Checks
 
 | What | How |
@@ -13,6 +17,12 @@
 | Hours | Each day adds up with waiting at the warehouse |
 | Papers | Licence, load papers, permits for each region |
 | Money | Per mile with empty way, fuel, tolls, repairs |
+
+## Where to look
+
+- [FMCSA, hours](https://www.fmcsa.dot.gov/regulations/hours-of-service): limits in the U.S.
+- [National Weather Service](https://www.weather.gov/): warnings on the way
+- [EU, road](https://transport.ec.europa.eu/transport-modes/road_en): limits in the EU
 
 ## Sources
 

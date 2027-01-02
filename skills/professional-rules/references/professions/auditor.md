@@ -8,6 +8,10 @@ Not personal tax, credit or investment advice. Rates and limits change: check th
 - Test a control by samples from the whole period; write how they were chosen.
 - Talk with the owner of the process before the report; record their answer.
 
+## Approach: by the case, within the rules
+
+- Strong controls: test them and fewer documents. Weak: more documents. Signs of fraud: unexpected checks and another reviewer.
+
 ## Checks
 
 | What | How |
@@ -15,6 +19,12 @@ Not personal tax, credit or investment advice. Rates and limits change: check th
 | Evidence | Another person reaches the same conclusion from the file |
 | Conflict | The checker did not do the work being checked |
 | Follow-up | Each finding has an owner and a date |
+
+## Where to look
+
+- [IIA standards](https://www.theiia.org/en/standards/): internal audit
+- [IAASB](https://www.iaasb.org/publications): external audit standards
+- [COSO](https://www.coso.org/): frame of internal control
 
 ## Sources
 

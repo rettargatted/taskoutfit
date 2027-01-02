@@ -28,6 +28,10 @@
 15. Bold type and subheadings as decoration, leftovers of a conversation with an assistant.
 16. Cleaning is not the goal: the author's good passages, odd details and deliberately short sentences stay. A sample of the voice gives the manner, not facts.
 
+## Approach: by the case
+- The reader's state decides the form: in a hurry, the answer and a list of steps; in doubt, reasons and proof; hurt, acknowledgement first; curious, a story or a question.
+- A personal text grows from one real detail of its author, a business text from the decision it must bring about. A ready phrase that would suit any sender is replaced.
+
 ## Checks
 | Criterion | How |
 |---|---|
@@ -38,6 +42,12 @@
 | It reads aloud without a stumble | read it, rewrite the place of the stumble |
 | The length is within the limit | count in code |
 | The instruction can be followed | do it yourself as written |
+
+## Where to look
+Examples as they are today. Take the principle, not the text, code or pictures.
+- [GOV.UK style guides](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/): plain language
+- [NN/g, writing for the web](https://www.nngroup.com/topic/writing-web/): how people read on a screen
+- [Purdue OWL](https://owl.purdue.edu/): papers, letters, citations
 
 ## Sources
 1. coreyhaines31/marketingskills: copy-editing, copywriting, cold-email (MIT).

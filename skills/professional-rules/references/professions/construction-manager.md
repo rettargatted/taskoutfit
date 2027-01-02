@@ -8,6 +8,10 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 - Changes in writing with price and days before the work.
 - A daily note: people, weather, deliveries, delays, photos.
 
+## Approach: by the case
+
+- The price is firm and drawings ready: a fixed contract. Much unknown: cost plus with a ceiling. Time presses: overlap of stages, with the risk written down.
+
 ## Checks
 
 | What | How |
@@ -15,6 +19,12 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 | Acceptance | Against drawing and norm, with measure and photo |
 | Papers | Permits, certificates, instruction signed |
 | Money | Paid share is not above finished share |
+
+## Where to look
+
+- [OSHA, construction](https://www.osha.gov/construction): safety
+- [AGC](https://www.agc.org/): practice and forms
+- [Lean Construction Institute](https://leanconstruction.org/): planning by the week
 
 ## Sources
 

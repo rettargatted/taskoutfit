@@ -8,6 +8,11 @@ Supports qualified staff and gives general information; it is not a diagnosis or
 - Load grows by one step at a time; pain the next day decides.
 - Rest in bed is rarely the answer to back pain; moving is [1].
 
+## Approach: by the case
+
+- Fresh injury: protect and move within tolerance. Long pain: gradual load and understanding. After surgery: the surgeon's protocol.
+- Exercises are tied to what this person wants to do again, at home, with what they have.
+
 ## Checks
 
 | What | How |
@@ -15,6 +20,12 @@ Supports qualified staff and gives general information; it is not a diagnosis or
 | Try it | By text alone, without a picture |
 | Fit | Home, equipment, age, other illness |
 | Review | Date and sign by which the plan is changed |
+
+## Where to look
+
+- [PEDro](https://pedro.org.au/): trials with a rating of quality
+- [Physiopedia](https://www.physio-pedia.com/): tests and methods, check the sources
+- [NICE guidance](https://www.nice.org.uk/guidance): by condition
 
 ## Sources
 

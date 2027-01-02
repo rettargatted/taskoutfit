@@ -8,6 +8,11 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 - Shape follows the way of making: printing, cutting, bending, casting.
 - Use standard parts; keep units in one system [1].
 
+## Approach: by the case
+
+- One piece: milled or printed. Hundreds: sheet or casting. Thousands: moulding. The number decides the form before the drawing.
+- Breaks: first the kind of break, then load, then material.
+
 ## Checks
 
 | What | How |
@@ -15,6 +20,12 @@ Local building rules win over these. Work with mains electricity, gas and load-b
 | By hand | Main stress recounted with units |
 | Assembly | Tool reaches, one way to put it together, can be taken apart |
 | Worst case | Sizes at both ends of tolerance still fit |
+
+## Where to look
+
+- [Engineering ToolBox](https://www.engineeringtoolbox.com/): quick data, to be confirmed
+- [MatWeb](https://www.matweb.com/): properties of materials
+- [NIST, manufacturing](https://www.nist.gov/manufacturing): measurement and production
 
 ## Sources
 

@@ -1,0 +1,103 @@
+/* Effects for pages. Copy only the parts you use. Every part works without the script, on touch and with reduced motion.
+   <head>: <script>document.documentElement.classList.add('fx')</script>  then effects.js with defer. */
+:root {
+  --out: cubic-bezier(.16, 1, .3, 1);      /* arrives fast, settles slowly: entrances */
+  --both: cubic-bezier(.77, 0, .18, 1);    /* moves across the screen */
+  --fast: 180ms; --mid: 420ms; --slow: 900ms;
+}
+
+/* 1. Arrival while scrolling. data-fx="rise | wipe | grow | fade"; data-fx-group on a parent staggers its children */
+.fx [data-fx] { transition: opacity var(--slow) var(--out), transform var(--slow) var(--out), clip-path 1.1s var(--both); transition-delay: calc(var(--n, 0) * 70ms); }
+.fx [data-fx=rise]:not(.in) { opacity: 0; transform: translateY(2.5rem); }
+.fx [data-fx=fade]:not(.in) { opacity: 0; }
+.fx [data-fx=grow]:not(.in) { opacity: 0; transform: scale(.94); }
+.fx [data-fx=wipe]:not(.in) { clip-path: inset(0 0 100% 0); }
+.fx [data-fx=wipe] { overflow: clip; }
+.fx [data-fx=wipe] > img { transition: transform 1.4s var(--out); }
+.fx [data-fx=wipe]:not(.in) > img { transform: scale(1.18); }
+
+/* 2. Headline that comes up word by word from behind a line. data-words on the heading; the script wraps the words */
+.fx-w { display: inline-block; overflow: clip; overflow-clip-margin: .02em; padding: .12em .12em .22em; margin: -.12em -.12em -.22em; vertical-align: top; }
+.fx-w > span { display: inline-block; transition: transform 1s var(--out); transition-delay: calc(var(--i) * 45ms); }
+.fx [data-words]:not(.in) .fx-w > span { transform: translateY(125%); }
+
+/* the script did not come: show everything after 2.5 s */
+.fx:not(.fx-on) :is([data-fx], .fx-w > span) { animation: fx-safe 1ms 2.5s forwards; }
+@keyframes fx-safe { to { opacity: 1; transform: none; clip-path: none; } }
+
+/* 3. Scene: the screen stands still while scrolling plays it. --p goes 0 to 1.
+   <section data-scene style="--screens: 2.5"><div class="stage">…</div></section>  The state at --p: 1 must be complete by itself */
+[data-scene] { --p: 1; position: relative; }
+.fx-on [data-scene] { height: calc(var(--screens, 2) * 100vh); height: calc(var(--screens, 2) * 100svh); }
+.fx-on [data-scene] > .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+/*    a part of the way: from .2 to .6 of the scene → style="--from: .2; --to: .6", then use var(--q) */
+[data-scene] [style*="--from"] { --q: clamp(0, (var(--p) - var(--from)) / (var(--to) - var(--from)), 1); }
+/*    ready uses: a window that opens to the full screen; a strip that travels sideways; a layer that leaves */
+.fx-open { clip-path: inset(calc((1 - var(--q, var(--p))) * 28%) calc((1 - var(--q, var(--p))) * 34%) round calc((1 - var(--q, var(--p))) * 1.5rem)); }
+.fx-strip { display: flex; gap: var(--gap, 2rem); overflow-x: auto; }
+.fx-on [data-scene] .fx-strip { width: max-content; overflow: visible; transform: translateX(calc(var(--p) * (100vw - 100%))); }
+.fx-leave { transform: translateY(calc(var(--q, var(--p)) * -30%)); opacity: calc(1 - var(--q, var(--p))); }
+
+/* 4. Sentence that lights up as it is read. data-read on a paragraph */
+.fx-on [data-read] .fx-r { opacity: clamp(.18, calc(var(--p, 1) * (var(--count) + 4) - var(--i)), 1); }
+
+/* 5. Depth and progress without any script, where the browser can (elsewhere they simply stand still) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-depth { overflow: clip; }
+    .fx-depth > img { scale: 1.16; animation: fx-depth linear both; animation-timeline: view(); }
+    @keyframes fx-depth { from { translate: 0 -7%; } to { translate: 0 7%; } }
+    .fx-progress { position: fixed; inset: 0 0 auto; height: 3px; background: currentColor; transform-origin: 0 0; animation: fx-progress linear both; animation-timeline: scroll(root); z-index: 9; }
+    @keyframes fx-progress { from { transform: scaleX(0); } }
+  }
+}
+@supports not (animation-timeline: view()) { .fx-progress { display: none; } }
+
+/* 6. Pointer. Only for a real mouse; the same meaning is given on focus */
+[data-magnet] { transform: translate(var(--x, 0), var(--y, 0)); }
+[data-tilt] > * { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }  /* the card inside turns, the frame that catches the pointer does not */
+[data-spot] { position: relative; isolation: isolate; }
+[data-spot]::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--mid);
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), var(--spot, rgb(255 255 255 / .16)), transparent 70%); }
+.fx-peek { position: fixed; left: 0; top: 0; width: min(22rem, 30vw); aspect-ratio: 4 / 5; pointer-events: none; z-index: 8; overflow: clip; clip-path: inset(50% 0 50% 0); transition: clip-path var(--mid) var(--both); will-change: transform; }
+.fx-peek.on { clip-path: inset(0); }
+.fx-peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity var(--mid), transform var(--slow) var(--out); }
+.fx-peek img.on { opacity: 1; transform: none; }
+/*    label of a button that rolls: <a class="fx-roll" data-t="Book a table"><span>Book a table</span></a> */
+.fx-roll { overflow: clip; }
+.fx-roll > span { position: relative; display: block; transition: transform var(--mid) var(--both); }
+.fx-roll > span::after { content: attr(data-t); position: absolute; left: 0; top: 150%; }
+.fx-line { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size var(--mid) var(--both); }
+@media (hover: hover) and (pointer: fine) {
+  [data-spot]:hover::after { opacity: 1; }
+  .fx-roll:hover > span { transform: translateY(-150%); }
+  .fx-line:hover { background-size: 0 1px; background-position: 100% 100%; }
+}
+.fx-press { transition: transform var(--fast) var(--out); }
+.fx-press:active { transform: scale(.97); }
+
+/* 7. Running line. <div class="fx-run"><div>…words…</div></div>, the script doubles it and adds a pause button */
+.fx-run { display: flex; overflow: clip; position: relative; }
+.fx-run > div { flex: none; min-width: 100%; display: flex; justify-content: space-around; gap: var(--gap, 3rem); padding-right: var(--gap, 3rem); }
+.fx-on .fx-run > div { animation: fx-run var(--time, 30s) linear infinite; }
+.fx-run.stop > div, .fx-run.away > div { animation-play-state: paused; }
+.fx-run > button { position: absolute; right: .75rem; top: 50%; translate: 0 -50%; min-width: 44px; min-height: 44px; }
+@keyframes fx-run { to { transform: translateX(-100%); } }
+
+/* 8. Between pages of one site: same names on both pages join into one movement */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-old(root) { animation: 220ms var(--both) both fx-go; }
+::view-transition-new(root) { animation: 420ms var(--out) both fx-come; }
+@keyframes fx-go { to { opacity: 0; } }
+@keyframes fx-come { from { opacity: 0; transform: translateY(1.25rem); } }
+
+/* Calm version: nothing travels, everything is in place */
+@media (prefers-reduced-motion: reduce) {
+  .fx [data-fx], .fx [data-fx]:not(.in), .fx [data-words] .fx-w > span, .fx [data-words]:not(.in) .fx-w > span, .fx [data-fx] > img { transform: none; clip-path: none; transition: opacity var(--mid); }
+  .fx-on [data-scene], .fx-on [data-scene] > .stage { height: auto; position: relative; }
+  .fx-on [data-scene] .fx-strip { width: auto; max-width: 100%; overflow-x: auto; transform: none; }
+  .fx-on .fx-run > div { animation: none; }
+  .fx-run > button, .fx-peek { display: none; }
+  .fx-roll:hover > span { transform: none; }
+}
+@media print { .fx [data-fx], .fx-w > span { opacity: 1 !important; transform: none !important; clip-path: none !important; } }

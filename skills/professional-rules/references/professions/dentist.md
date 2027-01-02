@@ -8,6 +8,10 @@ Supports qualified staff and gives general information; it is not a diagnosis or
 - Price is told with everything included; changes are agreed before work.
 - Severe swelling, fever, trouble breathing or swallowing: urgent help at once.
 
+## Approach: by the case, within the rules
+
+- Pain and infection first, then the cause, then restoration, then looks. Offer options with life, cost and what happens without treatment.
+
 ## Checks
 
 | What | How |
@@ -15,6 +19,12 @@ Supports qualified staff and gives general information; it is not a diagnosis or
 | Plain | No term without an explanation |
 | Consent | Risks, options and refusal are described |
 | Claims | "painless", "forever" are removed |
+
+## Where to look
+
+- [ADA, evidence](https://www.ada.org/resources/research/science-and-research-institute/evidence-based-dental-research): recommendations
+- [SDCEP](https://www.sdcep.org.uk/published-guidance/): clinical guidance
+- [Cochrane](https://www.cochranelibrary.com/): reviews
 
 ## Sources
 
