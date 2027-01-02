@@ -162,10 +162,10 @@ os.environ["CLAUDE_PLUGIN_OPTION_MODE"] = "manual"; assert ev("p", prompt="make 
 os.environ["CLAUDE_PLUGIN_OPTION_BRIEF"] = "false"
 told = lambda msg: ev("p", prompt=msg)["hookSpecificOutput"]["additionalContext"]
 task_file = lambda text: Path(text.split("TASK IN FILE (read it whole first): ")[1].split("\n")[0]).read_text(encoding="utf-8")
-light, second, heavy = (told(f"taskoutfit {n}: make me a landing page") for n in (1, 2, 3))
-assert "websites.md" in second and "websites.md" not in heavy  # whoever works sees the rules: the chat at level 2, the agent at level 3
 card = told("taskoutfit 2: make a logo for a ceramics studio in Lisbon, my idea is a cracked tile")
 assert "ORDER OF WORK" in card or "READ FIRST, whole: " in card, card
+light, second, heavy = (told(f"taskoutfit {n}: make me a landing page") for n in (1, 2, 3))
+assert "websites.md" in second and "websites.md" not in heavy  # whoever works sees the rules: the chat at level 2, the agent at level 3
 assert "do it yourself in this chat" in light and "taskoutfit:worker" not in light and "websites.md" in light and "`taskoutfit:checker`" not in light
 os.environ["CLAUDE_PLUGIN_OPTION_MODE"] = "auto"; assert all("HOW TO WORK" in told(f"taskoutfit {n}: make me a landing page") for n in (1, 3)); os.environ["CLAUDE_PLUGIN_OPTION_MODE"] = "manual"  # the rules of work come with the job
 assert "`taskoutfit:checker` once" in second and "{" not in light + second + heavy
