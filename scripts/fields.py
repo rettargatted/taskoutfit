@@ -103,7 +103,7 @@ HOW = {"differs by client": "find what is particular to this client or reader, c
        "by the case, within the rules": "say in one line which one fits; the form is set by rules, do not vary it for novelty"}
 
 
-DESIGN = {"graphic-designer", "ux-designer", "illustrator"}
+DESIGN = {"graphic-designer", "ux-designer", "illustrator", "websites", "3d", "presentations"}  # one list of directions for everything people look at
 
 
 def earlier(name):
@@ -117,10 +117,10 @@ def earlier(name):
         return ""
     finally:
         sys.path.remove(str(script.parent))
-    out = f"\nBefore drawing read {HERE / 'design/direction.md'}; for a picture also pictures.md beside it." if name in DESIGN - {"ux-designer"} else ""
+    out = f"\nBefore drawing read {HERE / 'design/direction.md'}; for a picture also pictures.md beside it." if name in ("graphic-designer", "illustrator") else ""
     if rows:
         out += "\nAlready used for others, choose a clearly different one (for the same client keep its own): " + "; ".join(f'{r["project"]}: {r["direction"]}' for r in rows)
-    return out + f'\nWhen a finished work is accepted for a named client or project: python3 "{script}" add {area} "<client>" "<direction in 5 to 12 words>"'
+    return out + f'\nWhen the work for a client or project is finished, record it: python3 "{script}" add {area} "<client>" "<direction in 5 to 12 words>"'
 
 
 def ready(name, message):

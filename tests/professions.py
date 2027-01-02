@@ -94,6 +94,11 @@ with open(os.environ["TASKOUTFIT_HISTORY"], "a") as f:
     f.write("damaged line\n")
 assert "Mill Café: flour dust, wide serif" in ready("illustrator", "zzz") and "Harbour" not in ready("illustrator", "zzz") and "Harbour: hard side light" in ready("photographer", "zzz")
 assert "Mill" not in note("last", "design", "--not", "mill café") and "forgotten: 1" in note("forget", "Mill Café") and "Mill" not in ready("illustrator", "zzz")
+import taskoutfit
+note("add", "design", "Mill Café", "flour dust, wide serif")
+draft = taskoutfit.orders(3, "T", {"websites"})
+assert str(HERE / "design") + "/direction.md" in draft and "Mill Café" in draft and "{design}" not in draft and "{earlier}" not in draft, "whoever draws the page chooses the direction"
+assert "direction.md" not in taskoutfit.orders(3, "T", {"data"})
 for f in [*(HERE / "design").rglob("*")]:
     if f.is_file() and f.suffix != ".pyc" and re.search(r"[а-яё]|/Users/\w|/home/\w", f.read_text(encoding="utf-8"), re.I):
         bad.append(f"design/{f.name}: text outside English, or a personal path")
