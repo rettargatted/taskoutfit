@@ -146,14 +146,14 @@ def offer(text):
         return ""
 
 
-def write_task(folder, text, brief, rules):
+def write_task(folder, text, brief, rules, level):
     """The worker reads the task from a file: the chat does not spend its expensive tokens on retelling it."""
     now = int(time.time())
     parts = [f"REQUEST OF THE PERSON (word for word):\n{text}", brief, own_rules()]
     if rules:
         check = folder / f"check-{now}.md"
         check.write_text("\n\n".join(f"# {n}: thresholds\n{c}" for n, _, c in rules) + "\n", encoding="utf-8")
-        parts += [rules_part(rules, text), f"FOR THE CHECKERS: {check}"]
+        parts += [rules_part(rules, text, level), f"FOR THE CHECKERS: {check}"]
     task = folder / f"task-{now}.md"
     task.write_text("\n\n".join(p for p in parts if p) + "\n", encoding="utf-8")
     return task
@@ -165,14 +165,14 @@ def own_rules():
     return "THE PERSON'S OWN RULES (read before you start): " + ", ".join(map(str, files)) if files else ""
 
 
-def rules_part(rules, text):
+def rules_part(rules, text, level):
     """Detailed sets are long: the model opens them by path. A profession card and its one method are short: they are given at once."""
     sets = [str(p) for _, p, _ in rules if p.parent.name != "professions"]
     cards = [n for n, p, _ in rules if p.parent.name == "professions"]
     parts = ["FIELD RULES (read before you start): " + ", ".join(sets)] if sets else []
     if cards:
         import fields
-        parts += [fields.ready(n, text) for n in cards]
+        parts += [fields.ready(n, text, level) for n in cards]
     return "\n\n".join(parts)
 
 
@@ -540,17 +540,21 @@ def on_prompt(data, sid):
                      + (f"\n\nTHE PERSON'S SKILL FOR THIS (read it and work by it): {skill}" if skill else ""))
     made, task, rules = bool(brief), "", field_rules(text, said[0] if said else "")
     if level >= 2:  # whoever works or checks reads the request there: the chat does not spend its tokens on retelling it
-        task = write_task(chat.dir, text, brief, rules)
+        task = write_task(chat.dir, text, brief, rules, level)
+    if level >= HEAVY:
         shown = brief if brief.startswith("First learn") else ""  # the chat asks the question, the brief is in the file
-    else:
-        shown = "\n\n".join(p for p in (brief, own_rules(), rules_part(rules, text)) if p)
+    else:  # the chat does the work itself, so the rules must be before its eyes
+        shown = "\n\n".join(p for p in (brief, own_rules(), rules_part(rules, text, level)) if p)
     s.update(active=True, level=level, done=[], blocks=0, need="", same=0, worker=False, t=int(time.time()))
     chat.save()
     journal(what="start", chat=sid, level=level, labels=why, brief=made, fields=[n for n, _, _ in rules])
     tidy()
     extra = offer(text)
-    tell(f"TASKOUTFIT, level {level} ({LEVELS[level]['name']}).{note}\n\n" + (home.work_rules() + "\n\n" if chooses() and home.work_rules() else "") + (shown + "\n\n" if shown else "")
-         + orders(level, task, [n for n, _, _ in rules], runs_on(chat)) + ("\n\n" + extra if extra else ""), **({"systemMessage": failed} if failed else {}))
+    first = f"TASKOUTFIT, level {level} ({LEVELS[level]['name']}).{note}\n\n" + (home.work_rules() + "\n\n" if chooses() and home.work_rules() else "")
+    last = orders(level, task, [n for n, _, _ in rules], runs_on(chat)) + ("\n\n" + extra if extra else "")
+    if level == 2 and len(first + shown + last) > 9800:  # Claude Code cuts an addition to a message at 10,000 characters
+        shown = (brief + "\n\n" if brief.startswith("First learn") else "") + f"READ FIRST, whole: {task}. It holds the request, the brief and the FIELD RULES."
+    tell(first + (shown + "\n\n" if shown else "") + last, **({"systemMessage": failed} if failed else {}))
 
 
 def refuse(chat, need):
