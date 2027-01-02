@@ -12,17 +12,15 @@ Python 3.9+, no packages, no network.
 import argparse, datetime, json, os, sys
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+
 
 def place():
-    """The folder of the person's data as the rest of taskoutfit sees it; without the scripts beside it, the usual one."""
+    """The folder of the person's data as the rest of taskoutfit sees it."""
     if os.environ.get("TASKOUTFIT_HISTORY"):
         return Path(os.environ["TASKOUTFIT_HISTORY"]).expanduser()
-    try:
-        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-        import home
-        return home.HOME / "history.jsonl"
-    except ImportError:
-        return Path("~/.claude/taskoutfit/history.jsonl")
+    import craft
+    return craft.HOME / "history.jsonl"
 
 
 def same(a, b):
@@ -77,7 +75,16 @@ def main(argv=None):
         keep = [r for r in rows if not same(r["project"], o.project)]
         if len(keep) < len(rows):
             t = f.with_name(f.name + ".new"); t.write_text("".join(map(line, keep)), "utf-8"); os.replace(t, f)
-        print(f"forgotten: {len(rows) - len(keep)}")
+        import craft
+        kept = craft.HOME / "works.jsonl"  # colours, fonts and the picture of its pages
+        works = craft.rows(kept)
+        gone = [r for r in works if same(str(r.get("project", "")), o.project)]
+        if gone:
+            t = kept.with_name(kept.name + ".new"); t.write_text("".join(line(r) for r in works if r not in gone), "utf-8"); os.replace(t, kept)
+            for r in gone:
+                if r.get("picture") and Path(r["picture"]).parent == craft.HOME / "works":
+                    Path(r["picture"]).unlink(missing_ok=True)
+        print(f"forgotten: {len(rows) - len(keep) + len(gone)}")
     return 0
 
 

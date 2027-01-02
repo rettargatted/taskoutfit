@@ -3,7 +3,7 @@
 A number in brackets [n] points to a source below. A rule without one is a working habit, not a norm.
 
 ## Approach: differs by client
-- People come to look (a place, a product, an event): choose the direction with `design/direction.md` before the first line, and one signature movement from `design/effects.md`. They come to work or read: ordinary layout, reactions of controls only.
+- People come to look (a place, a product, an event): choose the direction with `design/direction.md` before the first line (`python3 craft.py plan design --level 2 --project "…" --for me|client --subject …` prints the steps for a task of this size), and one signature movement from `design/effects.md`. They come to work or read: ordinary layout, reactions of controls only.
 - The first idea would suit any business of this field: drop it and take the next one from the client's material, tool or place.
 - There are no photos: carry the page by type, shape or one well-made drawing, and leave properly sized places for photos. Do not fill them with generic pictures.
 - Another client already has this look (`history.py last design`): change at least three of five: layout idea, type, palette, pictures, movement.
